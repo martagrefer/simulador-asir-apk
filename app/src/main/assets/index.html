@@ -679,38 +679,107 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
   .home-pick-txt small { font-size: .75rem; opacity: .8; }
   .home-pick-ok { font-weight: 800; }
   .home-pick-new { justify-content: center; border: 1px dashed rgba(255,255,255,.35); font-weight: 700; font-size: .85rem; }
-  .home-gear { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.3); border-radius: 14px; width: 46px; height: 46px; font-size: 1.35rem; flex-shrink: 0; }
-  .home-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+  .home-gear { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.3); border-radius: 14px; width: 46px; height: 46px; font-size: 1.35rem; flex-shrink: 0; transition: background .15s ease, transform .12s ease; }
+  .home-gear:hover { background: rgba(255,255,255,.28); }
+  .home-gear:active { transform: scale(.95); }
+  .home-goal { margin-top: 14px; padding: 10px 12px; border-radius: 14px; background: rgba(15,23,42,.22); border: 1px solid rgba(255,255,255,.18); }
+  .home-goal-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; font-size: .78rem; }
+  .home-goal-label { font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+  .home-goal-label small { font-weight: 600; opacity: .88; }
+  .home-streak { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: .72rem; font-weight: 700; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.24); }
+  .home-streak.is-done { background: rgba(16,185,129,.28); border-color: rgba(110,231,183,.55); }
+  .home-goal-bar { position: relative; height: 7px; border-radius: 999px; background: rgba(255,255,255,.22); margin-top: 8px; overflow: visible; }
+  .home-goal-fill { display: block; height: 100%; border-radius: 999px; background: #fff; transition: width .25s ease; }
+  .home-goal-fill.is-met { background: #6ee7b7; }
+  .home-goal-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; border-radius: 2px; background: rgba(255,255,255,.9); box-shadow: 0 0 6px rgba(15,23,42,.45); }
+  .home-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  @media (max-width: 420px) { .home-stats { grid-template-columns: repeat(2, 1fr); } }
   .home-stats > div { background: rgba(255,255,255,.14); border-radius: 14px; padding: 10px 8px; text-align: center; }
   .home-stats b { display: block; font-size: 1.15rem; font-weight: 800; }
   .home-stats span { font-size: .72rem; opacity: .85; }
   .home-continue { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; border-radius: 20px; padding: 16px;
-   background: #fff; border: 2px solid #06b6d4; color: inherit; }
+   background: #fff; border: 2px solid #06b6d4; color: inherit; transition: transform .12s ease, box-shadow .15s ease; }
   .dark .home-continue { background: #0f172a; }
+  .home-continue:hover { box-shadow: 0 6px 20px rgba(6,182,212,.18); }
+  .home-continue:active { transform: scale(.985); }
   .home-continue-icon { font-size: 1.8rem; }
   .home-continue-text { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
   .home-continue-text b { font-size: 1.05rem; }
   .home-continue-text > span { font-size: .82rem; opacity: .75; }
   .home-progress { display: block; height: 6px; border-radius: 99px; background: rgba(100,116,139,.25); overflow: hidden; margin-top: 4px; }
   .home-progress > span { display: block; height: 100%; background: #06b6d4; }
-  .home-plan { border-radius: 20px; padding: 16px; background: rgba(99,102,241,.10); border: 1px solid rgba(99,102,241,.3); }
-  .home-plan-head { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #4f46e5; }
+  .home-plan { border-radius: 20px; padding: 16px; background: rgba(99,102,241,.09); border: 1px solid rgba(99,102,241,.28); display: flex; flex-direction: column; gap: 10px; }
+  .home-plan-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #4f46e5; }
   .dark .home-plan-head { color: #a5b4fc; }
-  .home-plan-text { margin: 6px 0 10px; font-size: .95rem; line-height: 1.45; }
-  .home-plan-text b { color: #0891b2; font-family: ui-monospace, monospace; }
-  .dark .home-plan-text b { color: #22d3ee; }
-  .home-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  @media (min-width: 640px) { .home-grid { grid-template-columns: repeat(3, 1fr); } }
-  .home-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; border-radius: 20px; padding: 16px;
-   min-height: 118px; background: #fff; border: 1px solid #e2e8f0; color: inherit; box-shadow: 0 1px 2px rgba(0,0,0,.04); transition: transform .12s ease, border-color .12s ease; }
+  .home-plan-hint { font-size: .72rem; font-weight: 600; text-transform: none; letter-spacing: 0; opacity: .78; }
+  .home-plan-text { font-size: .94rem; line-height: 1.45; }
+  .home-plan-list { display: flex; flex-direction: column; gap: 8px; }
+  .home-plan-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 10px; width: 100%; text-align: left;
+   padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.85); border: 1px solid rgba(99,102,241,.22);
+   color: inherit; transition: transform .12s ease, border-color .15s ease, background .15s ease; }
+  .dark .home-plan-item { background: rgba(15,23,42,.72); border-color: rgba(129,140,248,.24); }
+  .home-plan-item:hover { border-color: #06b6d4; background: #fff; }
+  .dark .home-plan-item:hover { border-color: #22d3ee; background: rgba(15,23,42,.95); }
+  .home-plan-item:active { transform: scale(.985); }
+  .home-plan-main { display: flex; align-items: center; gap: 8px; min-width: min(210px, 100%); flex: 1; }
+  .home-plan-tag { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .76rem; font-weight: 800; padding: 3px 7px; border-radius: 8px;
+   background: rgba(6,182,212,.14); color: #0891b2; flex-shrink: 0; }
+  .dark .home-plan-tag { background: rgba(34,211,238,.14); color: #22d3ee; }
+  .home-plan-name { font-size: .9rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .home-plan-meta { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .home-plan-pill { font-size: .73rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; background: rgba(100,116,139,.14); }
+  .home-plan-pill.is-ok { background: rgba(16,185,129,.16); color: #047857; }
+  .dark .home-plan-pill.is-ok { color: #6ee7b7; }
+  .home-plan-pill.is-warn { background: rgba(245,158,11,.18); color: #b45309; }
+  .dark .home-plan-pill.is-warn { color: #fcd34d; }
+  .home-plan-pill.is-fail { background: rgba(244,63,94,.16); color: #be123c; }
+  .dark .home-plan-pill.is-fail { color: #fda4af; }
+  .home-plan-go { font-weight: 800; opacity: .55; font-size: .9rem; }
+  .home-plan-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .home-sec-label { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; opacity: .6; padding: 2px 4px 0; }
+  .home-primary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 639px) { .home-primary-grid { grid-template-columns: 1fr; } }
+  .home-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 640px) { .home-grid { grid-template-columns: repeat(4, 1fr); } }
+  .home-tile { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; border-radius: 20px; padding: 16px;
+   min-height: 112px; background: #fff; border: 1px solid #e2e8f0; color: inherit; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+   transition: transform .12s ease, border-color .15s ease, box-shadow .15s ease; }
   .dark .home-tile { background: #0f172a; border-color: #1e293b; }
+  .home-tile:hover { border-color: #06b6d4; box-shadow: 0 6px 18px rgba(15,23,42,.08); }
+  .dark .home-tile:hover { border-color: #22d3ee; box-shadow: 0 8px 22px rgba(2,6,23,.45); }
   .home-tile:active { transform: scale(.97); border-color: #06b6d4; }
+  .home-tile:focus-visible, .home-plan-item:focus-visible, .home-foot-btn:focus-visible, .home-continue:focus-visible { outline: 2px solid #06b6d4; outline-offset: 2px; }
+  .home-tile.is-primary { min-height: 126px; border-width: 1.5px; border-color: rgba(8,145,178,.35);
+   background: linear-gradient(160deg, rgba(6,182,212,.08), rgba(255,255,255,.98) 55%); }
+  .dark .home-tile.is-primary { border-color: rgba(34,211,238,.28);
+   background: linear-gradient(160deg, rgba(6,182,212,.14), #0f172a 60%); }
+  .home-tile.is-exam { border-color: rgba(99,102,241,.38);
+   background: linear-gradient(160deg, rgba(99,102,241,.09), rgba(255,255,255,.98) 55%); }
+  .dark .home-tile.is-exam { border-color: rgba(129,140,248,.32);
+   background: linear-gradient(160deg, rgba(99,102,241,.16), #0f172a 60%); }
+  .home-tile.is-alert { border-color: rgba(244,63,94,.45);
+   background: linear-gradient(160deg, rgba(244,63,94,.10), rgba(255,255,255,.98) 55%); }
+  .dark .home-tile.is-alert { border-color: rgba(251,113,133,.40);
+   background: linear-gradient(160deg, rgba(244,63,94,.16), #0f172a 60%); }
+  .home-tile.is-calm { border-color: rgba(16,185,129,.30); opacity: .9; }
+  .home-tile.is-compact { min-height: 98px; padding: 14px; border-radius: 16px; }
+  .home-tile-badge { position: absolute; top: 12px; right: 12px; padding: 3px 9px; border-radius: 999px; font-size: .72rem; font-weight: 800;
+   background: #e11d48; color: #fff; box-shadow: 0 3px 10px rgba(225,29,72,.35); }
+  .home-tile-badge.is-ok { background: rgba(16,185,129,.18); color: #047857; box-shadow: none; }
+  .dark .home-tile-badge.is-ok { color: #6ee7b7; }
   .home-tile-icon { font-size: 1.9rem; line-height: 1; margin-bottom: 4px; }
+  .home-tile.is-compact .home-tile-icon { font-size: 1.5rem; margin-bottom: 2px; }
   .home-tile-title { font-weight: 800; font-size: 1.02rem; }
-  .home-tile-sub { font-size: .78rem; opacity: .7; line-height: 1.3; }
+  .home-tile.is-compact .home-tile-title { font-size: .94rem; }
+  .home-tile-sub { font-size: .78rem; opacity: .72; line-height: 1.3; }
+  .home-foot-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-top: 4px; }
+  .home-foot-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 999px; font-size: .84rem; font-weight: 700;
+   background: rgba(100,116,139,.11); border: 1px solid rgba(100,116,139,.25); color: inherit; transition: border-color .15s ease, background .15s ease; }
+  .home-foot-btn:hover { border-color: #06b6d4; background: rgba(6,182,212,.10); }
   .home-btn { border-radius: 12px; padding: 8px 14px; font-size: .85rem; font-weight: 700; background: rgba(100,116,139,.15); border: 1px solid rgba(100,116,139,.3); color: inherit; white-space: nowrap; }
   .home-btn:disabled { opacity: .5; }
   .home-btn-primary { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+  .home-btn-primary:hover { background: #4338ca; }
   .home-update { border-radius: 20px; padding: 16px; background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.45); }
   .home-update-title { font-weight: 800; color: #047857; }
   .dark .home-update-title { color: #6ee7b7; }
@@ -19338,6 +19407,22 @@ function appHomeGo(action) {
   if (action === 'exam') { document.getElementById('setup-count').value = '50'; toggleCustomRangeUI(); }
   return;
  }
+ if (action === 'quickexam') {
+  const r = document.querySelector('input[name="setup-mode"][value="exam"]');
+  if (r) { r.checked = true; toggleExamOptionsUI(); }
+  const cnt = document.getElementById('setup-count');
+  if (cnt) { cnt.value = '25'; toggleCustomRangeUI(); }
+  const tm = document.getElementById('setup-timer-mins');
+  if (tm && !(parseInt(tm.value, 10) > 0)) tm.value = '30';
+  if (st.mode === 'exam' && !st.examSubmitted) {
+   openSetupModal();
+   showToast('Tienes un simulacro en curso: confírmalo en "Iniciar Sesión" si quieres empezar otro.');
+   return;
+  }
+  applySessionSetup();
+  showToast('⚡ Simulacro rápido de 25 preguntas iniciado');
+  return;
+ }
  if (action === 'plan') { rvStartPlan(); return; }
  if (action === 'fails') { if (getRecentFails(10).length) rvStartRecentFails(); else showToast('No tienes fallos pendientes 👏'); return; }
  if (action === 'progress') { toggleUserProfileModal(true); return; }
@@ -19379,6 +19464,23 @@ function appHomePickerHtml() {
  }).join('')}<button type="button" class="home-pick home-pick-new" onclick="appHomePick('newuser')">➕ Nuevo usuario</button></div>`;
 }
 
+function computeHomeStreak(studyDays) {
+ const set = new Set(Array.isArray(studyDays) ? studyDays : []);
+ const todayStr = getTodayDateStr();
+ const studiedToday = set.has(todayStr);
+ let streak = 0;
+ const d = new Date();
+ d.setHours(12, 0, 0, 0);
+ if (!studiedToday) d.setDate(d.getDate() - 1);
+ while (streak < 3650) {
+  const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  if (!set.has(key)) break;
+  streak++;
+  d.setDate(d.getDate() - 1);
+ }
+ return { studiedToday, streak };
+}
+
 function renderAppHome() {
  const box = document.getElementById('app-home-body');
  if (!box) return;
@@ -19386,7 +19488,7 @@ function renderAppHome() {
  const cfg = getCurrentSubjectConfig();
  const st = getState();
  const sp = getSubjProfile();
- const goal = up.targetScore || 75;
+ const goal = Math.max(10, Math.min(100, Number(up.targetScore) || 75));
  const mods = computeModuleReview();
  const plan = computeTodayPlan(mods, goal);
  const fails = getRecentFails(50).length;
@@ -19394,8 +19496,20 @@ function renderAppHome() {
  const seen = getActiveBankQuestions().filter(q => sp.questionStats && sp.questionStats[q.id] && sp.questionStats[q.id].attempts > 0).length;
  const total = getActiveBankQuestions().length;
  const days = Array.isArray(up.studyDays) ? up.studyDays.length : 0;
+ const { studiedToday, streak } = computeHomeStreak(up.studyDays);
  const hour = new Date().getHours();
  const hello = hour < 13 ? 'Buenos días' : (hour < 21 ? 'Buenas tardes' : 'Buenas noches');
+
+ // Progreso hacia la meta + racha/actividad de hoy
+ const pctNum = Math.max(0, Math.min(100, Number(summ.pct) || 0));
+ const goalMet = seen > 0 && pctNum >= goal;
+ const goalGap = Math.max(0, Math.round((goal - pctNum) * 10) / 10);
+ const goalStatus = seen === 0
+  ? 'Empieza para medir tu progreso'
+  : (goalMet ? '¡Objetivo superado!' : `A ${formatPctEs(goalGap)} de tu meta`);
+ const streakLabel = studiedToday
+  ? (streak >= 2 ? `🔥 Racha: ${streak} días · Hoy ✓` : '✓ Hoy estudiado')
+  : (streak >= 1 ? `🔥 Racha: ${streak} día${streak > 1 ? 's' : ''} · Pendiente hoy` : '📅 Pendiente hoy');
 
  // Sesión en curso
  const answered = st.sessionIds.filter(id => { const q = getQuestionById(id); return q && isQuestionAnswered(q); }).length;
@@ -19404,12 +19518,30 @@ function renderAppHome() {
  const showContinue = answered > 0 && !finished;
  const pctSess = st.sessionIds.length ? Math.round(answered / st.sessionIds.length * 100) : 0;
 
- const planText = plan.length
-  ? plan.map(m => `<b>${reviewModuleTag(m.module)}</b> ${escapeHtml(m.name)}`).join(' · ')
-  : '¡Todo al día! Un simulacro para mantenerlo.';
+ // Plan de repaso de hoy: chips clicables por tema con % actual y fallos
+ const planBodyHtml = plan.length
+  ? `<div class="home-plan-list">${plan.map(m => {
+     const pctChip = m.pct !== null
+      ? `<span class="home-plan-pill ${m.pct >= goal ? 'is-ok' : 'is-warn'}">${formatPctEs(m.pct)}</span>`
+      : '<span class="home-plan-pill">Sin evaluar</span>';
+     const extraChip = m.fails > 0
+      ? `<span class="home-plan-pill is-fail">${m.fails} fallo${m.fails > 1 ? 's' : ''}</span>`
+      : (m.unseen > 0 ? `<span class="home-plan-pill">${m.unseen} sin ver</span>` : '');
+     return `<button type="button" class="home-plan-item" onclick="rvPracticeModule(${Number(m.module)})">
+      <span class="home-plan-main"><span class="home-plan-tag">${reviewModuleTag(m.module)}</span><span class="home-plan-name">${escapeHtml(m.name)}</span></span>
+      <span class="home-plan-meta">${pctChip}${extraChip}<span class="home-plan-go" aria-hidden="true">→</span></span>
+     </button>`;
+    }).join('')}</div>
+    <div class="home-plan-actions"><button type="button" class="home-btn home-btn-primary" onclick="appHomeGo('plan')">▶ Empezar el plan</button></div>`
+  : `<div class="home-plan-text">🎉 ¡Todo al día! Todos tus temas están por encima de tu objetivo (${goal}%).</div>
+    <div class="home-plan-actions"><button type="button" class="home-btn home-btn-primary" onclick="appHomeGo('quickexam')">⚡ Simulacro rápido (25 preg.)</button></div>`;
 
- const tile = (action, icon, title, sub, cls = '') =>
-  `<button type="button" class="home-tile ${cls}" onclick="appHomeGo('${action}')"><span class="home-tile-icon">${icon}</span><span class="home-tile-title">${title}</span><span class="home-tile-sub">${sub}</span></button>`;
+ const tile = (action, icon, title, sub, cls = '', badgeHtml = '') =>
+  `<button type="button" class="home-tile ${cls}" onclick="appHomeGo('${action}')">${badgeHtml}<span class="home-tile-icon">${icon}</span><span class="home-tile-title">${title}</span><span class="home-tile-sub">${sub}</span></button>`;
+
+ const failsBadge = fails > 0
+  ? `<span class="home-tile-badge">${fails} pendiente${fails > 1 ? 's' : ''}</span>`
+  : '<span class="home-tile-badge is-ok">Al día ✓</span>';
 
  box.innerHTML = `
   <div class="home-hero">
@@ -19421,9 +19553,19 @@ function renderAppHome() {
       <button type="button" class="home-chip ${appHomePicker === 'user' ? 'is-open' : ''}" onclick="appHomeGo('user')" aria-expanded="${appHomePicker === 'user'}">👤 Cambiar usuario ${appHomePicker === 'user' ? '▴' : '▾'}</button>
      </div>
     </div>
-    <button type="button" class="home-gear" onclick="appHomeGo('settings')" aria-label="Ajustes de la app">⚙️</button>
+    <button type="button" class="home-gear" onclick="appHomeGo('settings')" aria-label="${IS_ANDROID_APP ? 'Ajustes de la app' : 'Ajustes'}">⚙️</button>
    </div>
    ${appHomePickerHtml()}
+   <div class="home-goal">
+    <div class="home-goal-row">
+     <span class="home-goal-label">🎯 Meta ${goal}% <small>· ${escapeHtml(goalStatus)}</small></span>
+     <span class="home-streak ${studiedToday ? 'is-done' : ''}">${escapeHtml(streakLabel)}</span>
+    </div>
+    <div class="home-goal-bar" role="progressbar" aria-valuenow="${Math.round(pctNum)}" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso hacia tu meta del ${goal}%">
+     <span class="home-goal-fill ${goalMet ? 'is-met' : ''}" style="width:${pctNum}%"></span>
+     <span class="home-goal-mark" style="left:${goal}%" title="Tu objetivo: ${goal}%"></span>
+    </div>
+   </div>
    <div class="home-stats">
     <div><b>${formatPctEs(summ.pct)}</b><span>acierto</span></div>
     <div><b>${summ.mastered}/${summ.total}</b><span>dominadas</span></div>
@@ -19438,20 +19580,28 @@ function renderAppHome() {
      <span class="home-progress"><span style="width:${pctSess}%"></span></span></span>
    </button>` : ''}
   <div class="home-plan">
-   <div class="home-plan-head">📅 Plan de repaso de hoy</div>
-   <div class="home-plan-text">${planText}</div>
-   ${plan.length ? `<button type="button" class="home-btn home-btn-primary" onclick="appHomeGo('plan')">Empezar el plan</button>` : ''}
+   <div class="home-plan-head">
+    <span>📅 Plan de repaso de hoy</span>
+    ${plan.length ? '<span class="home-plan-hint">Toca un tema para repasarlo</span>' : ''}
+   </div>
+   ${planBodyHtml}
   </div>
+  <div class="home-sec-label">Estudiar ahora</div>
+  <div class="home-primary-grid">
+   ${tile('practice', '🎯', 'Practicar', 'Corrección al momento', 'is-primary')}
+   ${tile('exam', '📝', 'Simulacro', 'Con reloj y nota final', 'is-primary is-exam')}
+   ${tile('fails', '🔁', 'Mis fallos', fails ? 'Repasa los últimos errores' : 'Sin fallos pendientes', fails ? 'is-primary is-alert' : 'is-primary is-calm', failsBadge)}
+  </div>
+  <div class="home-sec-label">Consulta y seguimiento</div>
   <div class="home-grid">
-   ${tile('practice', '🎯', 'Practicar', 'Corrección al momento')}
-   ${tile('exam', '📝', 'Simulacro', 'Con reloj y nota final')}
-   ${tile('fails', '🔁', 'Mis fallos', fails ? `${fails} por dominar` : 'Sin fallos pendientes')}
-   ${tile('progress', '📊', 'Mi progreso', 'Plan, temas, historial')}
-   ${tile('topics', '📈', '% por tema', 'Acierto de cada tema')}
-   ${tile('cheats', '📖', 'Chuletas', 'Siglas, puertos, comandos')}
-   ${tile('questions', '🗂️', 'Todas las preguntas', 'Ir a la sesión actual')}
-   ${tile('settings', '⚙️', IS_ANDROID_APP ? 'Ajustes de la app' : 'Ajustes', IS_ANDROID_APP ? 'Avisos, tema, copias' : 'Tema, tour, copias')}
-   ${tile('help', '❓', 'Ayuda', 'Cómo funciona')}
+   ${tile('progress', '📊', 'Mi progreso', 'Plan, temas, historial', 'is-compact')}
+   ${tile('topics', '📈', '% por tema', 'Acierto de cada tema', 'is-compact')}
+   ${tile('cheats', '📖', 'Chuletas', 'Siglas, puertos, comandos', 'is-compact')}
+   ${tile('questions', '🗂️', 'Todas las preguntas', 'Ir a la sesión actual', 'is-compact')}
+  </div>
+  <div class="home-foot-actions">
+   <button type="button" class="home-foot-btn" onclick="appHomeGo('settings')">⚙️ ${IS_ANDROID_APP ? 'Ajustes de la app' : 'Ajustes'}</button>
+   <button type="button" class="home-foot-btn" onclick="appHomeGo('help')">❓ Ayuda</button>
   </div>`;
 }
 
