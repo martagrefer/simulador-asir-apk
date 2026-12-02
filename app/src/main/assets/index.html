@@ -667,6 +667,18 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
   .home-hello { font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
   .home-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .home-chip { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.3); color: #fff; border-radius: 999px; padding: 6px 12px; font-size: .85rem; font-weight: 700; }
+  .home-chip.is-open { background: rgba(255,255,255,.34); border-color: #fff; }
+  .home-picker { margin-top: 12px; background: rgba(15,23,42,.55); border: 1px solid rgba(255,255,255,.25); border-radius: 16px; padding: 6px; display: grid; gap: 4px; }
+  .home-pick { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; color: #fff; padding: 10px 12px; border-radius: 12px; border: 1px solid transparent; min-height: 48px; }
+  .home-pick:active { background: rgba(255,255,255,.12); }
+  .home-pick.is-on { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.4); }
+  .home-pick-ic { font-size: 1.3rem; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .home-pick-av { border-radius: 10px; font-size: .9rem; font-weight: 800; }
+  .home-pick-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+  .home-pick-txt b { font-size: .95rem; }
+  .home-pick-txt small { font-size: .75rem; opacity: .8; }
+  .home-pick-ok { font-weight: 800; }
+  .home-pick-new { justify-content: center; border: 1px dashed rgba(255,255,255,.35); font-weight: 700; font-size: .85rem; }
   .home-gear { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.3); border-radius: 14px; width: 46px; height: 46px; font-size: 1.35rem; flex-shrink: 0; }
   .home-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
   .home-stats > div { background: rgba(255,255,255,.14); border-radius: 14px; padding: 10px 8px; text-align: center; }
@@ -19260,8 +19272,11 @@ if (IS_ANDROID_APP) {
   _baseRenderAllApp2();
   try {
    const st = getState();
-   if (lastSessionStartSeen !== null && st.sessionStartedAt !== lastSessionStartSeen && isAppHomeOpen()) hideAppHome();
-   lastSessionStartSeen = st.sessionStartedAt;
+   // Clave por usuario+asignatura: cambiar de asignatura/usuario desde Inicio no debe sacar de Inicio
+   const seenKey = getUserProfile().id + '|' + getCurrentSubjectConfig().id + '|' + st.sessionStartedAt;
+   const ctxKey = getUserProfile().id + '|' + getCurrentSubjectConfig().id + '|';
+   if (lastSessionStartSeen !== null && lastSessionStartSeen.startsWith(ctxKey) && seenKey !== lastSessionStartSeen && isAppHomeOpen()) hideAppHome();
+   lastSessionStartSeen = seenKey;
    if (isAppHomeOpen()) renderAppHome();
   } catch (e) { /* no crítico */ }
  };
@@ -19319,8 +19334,38 @@ function appHomeGo(action) {
  if (action === 'cheats') { toggleCheatSheetModal(true); return; }
  if (action === 'settings') { toggleAppSettingsModal(true); return; }
  if (action === 'help') { toggleHelpModal(true); return; }
- if (action === 'subject') { toggleSubjectDropdown(); return; }
- if (action === 'user') { toggleUserDropdown(); return; }
+ // Selector propio dentro de Inicio (el desplegable de la cabecera queda tapado por Inicio
+ // y además se cerraba al instante con el mismo toque)
+ if (action === 'subject' || action === 'user') {
+  appHomePicker = appHomePicker === action ? null : action;
+  renderAppHome();
+  return;
+ }
+}
+
+let appHomePicker = null;
+function appHomePick(kind, id) {
+ appHomePicker = null;
+ if (kind === 'subject') { if (id !== getCurrentSubjectConfig().id) switchSubject(id); else renderAppHome(); }
+ else if (kind === 'user') { if (id !== getUserProfile().id) switchUser(id); else renderAppHome(); }
+ else if (kind === 'newuser') { toggleUserProfileModal(true); toggleCreateUserPanel(true); }
+ if (isAppHomeOpen()) renderAppHome();
+}
+
+function appHomePickerHtml() {
+ if (!appHomePicker) return '';
+ if (appHomePicker === 'subject') {
+  const cur = getCurrentSubjectConfig().id;
+  return `<div class="home-picker" role="listbox" aria-label="Elegir asignatura">${Object.values(SUBJECTS_DB).map(s =>
+   `<button type="button" class="home-pick ${s.id === cur ? 'is-on' : ''}" onclick="appHomePick('subject','${safeAttrId(s.id)}')"><span class="home-pick-ic">${s.icon}</span><span class="home-pick-txt"><b>${escapeHtml(s.shortName)}</b><small>${s.questions.length} preguntas</small></span>${s.id === cur ? '<span class="home-pick-ok">✓</span>' : ''}</button>`
+  ).join('')}</div>`;
+ }
+ const up = getUserProfile();
+ const cfg = getCurrentSubjectConfig();
+ return `<div class="home-picker" role="listbox" aria-label="Elegir usuario">${getAllUsersList().map(u => {
+  const s = computeUserSubjectSummary(u.id, cfg.id);
+  return `<button type="button" class="home-pick ${u.id === up.id ? 'is-on' : ''}" onclick="appHomePick('user','${safeAttrId(u.id)}')"><span class="home-pick-ic home-pick-av bg-gradient-to-br ${getUserAvatarStyle(u.id)}">${escapeHtml(u.displayName.charAt(0).toUpperCase())}</span><span class="home-pick-txt"><b>${escapeHtml(u.displayName)}</b><small>${formatPctEs(s.pct)} · ${s.mastered}/${s.total} dominadas</small></span>${u.id === up.id ? '<span class="home-pick-ok">✓</span>' : ''}</button>`;
+ }).join('')}<button type="button" class="home-pick home-pick-new" onclick="appHomePick('newuser')">➕ Nuevo usuario</button></div>`;
 }
 
 function renderAppHome() {
@@ -19361,12 +19406,13 @@ function renderAppHome() {
     <div>
      <div class="home-hello">${hello}, ${escapeHtml(up.userName)} 👋</div>
      <div class="home-chips">
-      <button type="button" class="home-chip" onclick="appHomeGo('subject')">${cfg.icon} ${escapeHtml(cfg.shortName)} ▾</button>
-      <button type="button" class="home-chip" onclick="appHomeGo('user')">👤 Cambiar usuario ▾</button>
+      <button type="button" class="home-chip ${appHomePicker === 'subject' ? 'is-open' : ''}" onclick="appHomeGo('subject')" aria-expanded="${appHomePicker === 'subject'}">${cfg.icon} ${escapeHtml(cfg.shortName)} ${appHomePicker === 'subject' ? '▴' : '▾'}</button>
+      <button type="button" class="home-chip ${appHomePicker === 'user' ? 'is-open' : ''}" onclick="appHomeGo('user')" aria-expanded="${appHomePicker === 'user'}">👤 Cambiar usuario ${appHomePicker === 'user' ? '▴' : '▾'}</button>
      </div>
     </div>
     <button type="button" class="home-gear" onclick="appHomeGo('settings')" aria-label="Ajustes de la app">⚙️</button>
    </div>
+   ${appHomePickerHtml()}
    <div class="home-stats">
     <div><b>${formatPctEs(summ.pct)}</b><span>acierto</span></div>
     <div><b>${summ.mastered}/${summ.total}</b><span>dominadas</span></div>
