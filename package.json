@@ -1,0 +1,11 @@
+{
+  "name": "simulador-asir",
+  "version": "2.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Web preview server for Simulador ASIR serving app/src/main/assets/index.html",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}

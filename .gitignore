@@ -9,3 +9,6 @@ app/build/
 .gradle/
 local.properties
 *.apk
+
+# Servidor web de vista previa
+node_modules/

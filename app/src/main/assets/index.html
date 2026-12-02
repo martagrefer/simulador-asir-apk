@@ -19155,11 +19155,13 @@ function toggleAppSettingsModal(show) {
 
 function renderAppSettingsPanel() {
  const box = document.getElementById('app-settings-body');
- if (!box || !IS_ANDROID_APP) return;
+ if (!box) return;
  let rem = { enabled: false, hour: 17, minute: 0 };
- try { rem = JSON.parse(AndroidBridge.getReminder()); } catch (e) { /* valores por defecto */ }
+ if (IS_ANDROID_APP) {
+  try { rem = JSON.parse(AndroidBridge.getReminder()); } catch (e) { /* valores por defecto */ }
+ }
  const hh = String(rem.hour).padStart(2, '0'), mm = String(rem.minute).padStart(2, '0');
- const ver = apkAppVersion();
+ const ver = IS_ANDROID_APP ? apkAppVersion() : null;
  const isDark = document.documentElement.classList.contains('dark');
  let updLine = 'Pulsa el botón para comprobarlo.';
  if (apkUpdateChecking) updLine = '⏳ Comprobando…';
@@ -19167,17 +19169,17 @@ function renderAppSettingsPanel() {
  else if (apkUpdateInfo && apkUpdateInfo.status === 'error') updLine = '✕ No se pudo comprobar (¿sin Internet?).';
  else if (apkUpdateInfo && apkUpdateInfo.status === 'unconfigured') updLine = '⚠️ Esta versión aún no tiene configurado de dónde descargar las actualizaciones.';
  box.innerHTML = `
-  <section class="set-sec">
+  ${IS_ANDROID_APP ? `<section class="set-sec">
    <h4>🔔 Recordatorio diario</h4>
    <label class="set-row"><span>Avisarme cada día con mi plan de repaso<small>Notificación con los temas que te toca repasar.</small></span>
     <input type="checkbox" id="app-rem-enabled" ${rem.enabled ? 'checked' : ''} class="set-check"></label>
    <div class="set-row"><span>Hora del aviso</span>
     <input type="time" id="app-rem-time" value="${hh}:${mm}" class="set-input"></div>
-  </section>
+  </section>` : ''}
   <section class="set-sec">
    <h4>🎛️ Experiencia</h4>
-   <label class="set-row"><span>Vibrar al corregir<small>Corta si aciertas, doble si fallas.</small></span>
-    <input type="checkbox" id="app-vibe-enabled" ${appVibrationEnabled() ? 'checked' : ''} class="set-check"></label>
+   ${IS_ANDROID_APP ? `<label class="set-row"><span>Vibrar al corregir<small>Corta si aciertas, doble si fallas.</small></span>
+    <input type="checkbox" id="app-vibe-enabled" ${appVibrationEnabled() ? 'checked' : ''} class="set-check"></label>` : ''}
    <div class="set-row"><span>Tema de la app<small>${isDark ? 'Oscuro' : 'Claro'}</small></span>
     <button type="button" class="home-btn" onclick="toggleTheme(); renderAppSettingsPanel(); renderAppHome();">${isDark ? '☀️ Usar claro' : '🌙 Usar oscuro'}</button></div>
    <div class="set-row"><span>Tour de bienvenida<small>Repasa para qué sirve cada botón.</small></span>
@@ -19185,30 +19187,34 @@ function renderAppSettingsPanel() {
   </section>
   <section class="set-sec">
    <h4>💾 Copias de seguridad</h4>
-   <p class="set-text">Cada vez que sales de la app se guarda una copia de cada usuario en <strong>Descargas/SimuladorASIR/Copias automaticas</strong> (se conservan los últimos 7 días). Para pasar tu progreso a otro dispositivo usa <em>Perfil → Exportar Usuario (.json)</em>.</p>
+   <p class="set-text">${IS_ANDROID_APP
+    ? 'Cada vez que sales de la app se guarda una copia de cada usuario en <strong>Descargas/SimuladorASIR/Copias automaticas</strong> (se conservan los últimos 7 días). Para pasar tu progreso a otro dispositivo usa <em>Perfil → Exportar Usuario (.json)</em>.'
+    : 'Tu progreso se guarda en este navegador. Para hacer una copia o pasarlo a otro dispositivo usa <em>Exportar .json</em> o <em>Perfil → Importar respaldo</em>.'}</p>
    <div class="set-row"><span>Exportar copia de ${escapeHtml(getUserProfile().userName)}</span>
     <button type="button" class="home-btn" onclick="exportUserProfileBackup()">⬇️ Exportar .json</button></div>
   </section>
-  <section class="set-sec">
+  ${IS_ANDROID_APP ? `<section class="set-sec">
    <h4>🆕 Actualizaciones</h4>
    <div class="set-row"><span>Versión instalada<small>${escapeHtml(ver.versionName)} (${escapeHtml(String(ver.versionCode))}) · ${escapeHtml(updLine)}</small></span>
     <button type="button" class="home-btn" ${apkUpdateChecking ? 'disabled' : ''} onclick="apkCheckUpdates(true)">🔄 Buscar ahora</button></div>
    ${apkUpdateBannerHtml(true)}
-  </section>`;
- const save = () => {
-  const [h, m] = (document.getElementById('app-rem-time').value || '17:00').split(':').map(n => parseInt(n, 10) || 0);
-  const en = document.getElementById('app-rem-enabled').checked;
-  try {
-   AndroidBridge.setReminder(en, h, m, apkPlanSummary());
-   showToast(en ? `🔔 Recordatorio diario a las ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}` : 'Recordatorio diario desactivado');
-  } catch (e) { showToast('✕ No se pudo programar el recordatorio'); }
- };
- document.getElementById('app-rem-enabled').addEventListener('change', save);
- document.getElementById('app-rem-time').addEventListener('change', () => { if (document.getElementById('app-rem-enabled').checked) save(); });
- document.getElementById('app-vibe-enabled').addEventListener('change', e => {
-  try { localStorage.setItem(APP_VIBRATION_KEY, e.target.checked ? 'on' : 'off'); } catch (err) { /* sin espacio */ }
-  if (e.target.checked) appVibrate('40');
- });
+  </section>` : ''}`;
+ if (IS_ANDROID_APP) {
+  const save = () => {
+   const [h, m] = (document.getElementById('app-rem-time').value || '17:00').split(':').map(n => parseInt(n, 10) || 0);
+   const en = document.getElementById('app-rem-enabled').checked;
+   try {
+    AndroidBridge.setReminder(en, h, m, apkPlanSummary());
+    showToast(en ? `🔔 Recordatorio diario a las ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}` : 'Recordatorio diario desactivado');
+   } catch (e) { showToast('✕ No se pudo programar el recordatorio'); }
+  };
+  document.getElementById('app-rem-enabled').addEventListener('change', save);
+  document.getElementById('app-rem-time').addEventListener('change', () => { if (document.getElementById('app-rem-enabled').checked) save(); });
+  document.getElementById('app-vibe-enabled').addEventListener('change', e => {
+   try { localStorage.setItem(APP_VIBRATION_KEY, e.target.checked ? 'on' : 'off'); } catch (err) { /* sin espacio */ }
+   if (e.target.checked) appVibrate('40');
+  });
+ }
 }
 
 // En la app no hay teclado físico: se ocultan los atajos y sus menciones
@@ -19264,36 +19270,36 @@ if (IS_ANDROID_APP) {
    if (Date.now() - lastPlanPush > 60000) { lastPlanPush = Date.now(); AndroidBridge.updatePlanSummary(apkPlanSummary()); }
   } catch (e) { /* no crítico */ }
  };
-
- // Al empezar cualquier sesión nueva (práctica, simulacro, plan, fallos…) se sale de Inicio
- let lastSessionStartSeen = null;
- const _baseRenderAllApp2 = renderAll;
- renderAll = function() {
-  _baseRenderAllApp2();
-  try {
-   const st = getState();
-   // Clave por usuario+asignatura: cambiar de asignatura/usuario desde Inicio no debe sacar de Inicio
-   const seenKey = getUserProfile().id + '|' + getCurrentSubjectConfig().id + '|' + st.sessionStartedAt;
-   const ctxKey = getUserProfile().id + '|' + getCurrentSubjectConfig().id + '|';
-   if (lastSessionStartSeen !== null && lastSessionStartSeen.startsWith(ctxKey) && seenKey !== lastSessionStartSeen && isAppHomeOpen()) hideAppHome();
-   lastSessionStartSeen = seenKey;
-   if (isAppHomeOpen()) renderAppHome();
-  } catch (e) { /* no crítico */ }
- };
- const _baseJumpToFilteredIndexApp = jumpToFilteredIndex;
- jumpToFilteredIndex = function(idx) { hideAppHome(); _baseJumpToFilteredIndexApp(idx); };
-
- // En la app el tour solo se ve si se pide (la pantalla de Inicio ya explica las opciones)
- const _baseStartTourApp = startInteractiveTour;
- startInteractiveTour = function(force) {
-  if (!force) return;
-  hideAppHome();
-  _baseStartTourApp(true);
- };
 }
 
+// Al empezar cualquier sesión nueva (práctica, simulacro, plan, fallos…) se sale de Inicio (app y web)
+let lastSessionStartSeen = null;
+const _baseRenderAllApp2 = renderAll;
+renderAll = function() {
+ _baseRenderAllApp2();
+ try {
+  const st = getState();
+  // Clave por usuario+asignatura: cambiar de asignatura/usuario desde Inicio no debe sacar de Inicio
+  const seenKey = getUserProfile().id + '|' + getCurrentSubjectConfig().id + '|' + st.sessionStartedAt;
+  const ctxKey = getUserProfile().id + '|' + getCurrentSubjectConfig().id + '|';
+  if (lastSessionStartSeen !== null && lastSessionStartSeen.startsWith(ctxKey) && seenKey !== lastSessionStartSeen && isAppHomeOpen()) hideAppHome();
+  lastSessionStartSeen = seenKey;
+  if (isAppHomeOpen()) renderAppHome();
+ } catch (e) { /* no crítico */ }
+};
+const _baseJumpToFilteredIndexApp = jumpToFilteredIndex;
+jumpToFilteredIndex = function(idx) { hideAppHome(); _baseJumpToFilteredIndexApp(idx); };
+
+// El tour solo se ve si se pide (la pantalla de Inicio ya explica las opciones)
+const _baseStartTourApp = startInteractiveTour;
+startInteractiveTour = function(force) {
+ if (!force) return;
+ hideAppHome();
+ _baseStartTourApp(true);
+};
+
 // ---------------------------------------------------------------------------
-// App: pantalla de INICIO (lo primero que se ve al abrir la app)
+// App y web: pantalla de INICIO (lo primero que se ve al abrir el simulador)
 // ---------------------------------------------------------------------------
 function isAppHomeOpen() {
  const h = document.getElementById('app-home');
@@ -19301,14 +19307,15 @@ function isAppHomeOpen() {
 }
 
 function showAppHome() {
- if (!IS_ANDROID_APP) return;
  const h = document.getElementById('app-home');
  if (!h) return;
  closeAllHeaderDropdowns();
  renderAppHome();
  h.classList.remove('hidden');
  h.scrollTop = 0;
- try { AndroidBridge.setKeepScreenOn(false); } catch (e) { /* no crítico */ }
+ if (IS_ANDROID_APP) {
+  try { AndroidBridge.setKeepScreenOn(false); } catch (e) { /* no crítico */ }
+ }
 }
 
 function hideAppHome() {
@@ -19370,7 +19377,7 @@ function appHomePickerHtml() {
 
 function renderAppHome() {
  const box = document.getElementById('app-home-body');
- if (!box || !IS_ANDROID_APP) return;
+ if (!box) return;
  const up = getUserProfile();
  const cfg = getCurrentSubjectConfig();
  const st = getState();
@@ -19439,7 +19446,7 @@ function renderAppHome() {
    ${tile('topics', '📈', '% por tema', 'Acierto de cada tema')}
    ${tile('cheats', '📖', 'Chuletas', 'Siglas, puertos, comandos')}
    ${tile('questions', '🗂️', 'Todas las preguntas', 'Ir a la sesión actual')}
-   ${tile('settings', '⚙️', 'Ajustes de la app', 'Avisos, tema, copias')}
+   ${tile('settings', '⚙️', IS_ANDROID_APP ? 'Ajustes de la app' : 'Ajustes', IS_ANDROID_APP ? 'Avisos, tema, copias' : 'Tema, tour, copias')}
    ${tile('help', '❓', 'Ayuda', 'Cómo funciona')}
   </div>`;
 }
@@ -19460,13 +19467,11 @@ function apkHandleBack() {
  return false;
 }
 
-if (IS_ANDROID_APP) {
- // El icono del escudo de la cabecera lleva a Inicio
- const brand = document.getElementById('brand-icon');
- if (brand) { brand.style.cursor = 'pointer'; brand.setAttribute('role', 'button'); brand.setAttribute('aria-label', 'Ir a Inicio'); brand.addEventListener('click', showAppHome); }
- // Al abrir la app se muestra Inicio
- setTimeout(showAppHome, 50);
-}
+// El icono del escudo de la cabecera lleva a Inicio (app y web)
+const brand = document.getElementById('brand-icon');
+if (brand) { brand.style.cursor = 'pointer'; brand.setAttribute('role', 'button'); brand.setAttribute('aria-label', 'Ir a Inicio'); brand.addEventListener('click', showAppHome); }
+// Al abrir se muestra Inicio
+setTimeout(showAppHome, 50);
 
 // Exportar TODAS las funciones actualizadas a window para los atributos HTML onclick/onchange/oninput
 Object.assign(window, {
@@ -19563,6 +19568,7 @@ document.addEventListener('keydown', (e) => {
   if (isZoomOpen) { toggleExhibitZoomModal(false); return; }
   toggleCheatSheetModal(false);
   toggleHelpModal(false);
+  toggleAppSettingsModal(false);
   if (isTourOpen) endInteractiveTour(true);
   closeSetupModal();
   toggleNavModal(false);
@@ -19586,10 +19592,12 @@ document.addEventListener('keydown', (e) => {
   return;
  }
 
+ if (isAppHomeOpen()) return;
+
  const openModalIds = [
   'setup-modal', 'nav-modal', 'module-stats-modal', 'user-profile-modal',
   'cheatsheet-modal', 'help-modal', 'submit-exam-modal', 'import-backup-modal',
-  'confirm-modal', 'exhibit-zoom-modal', 'app-confirm-modal'
+  'confirm-modal', 'exhibit-zoom-modal', 'app-confirm-modal', 'app-settings-modal'
  ];
  if (openModalIds.some(id => {
   const el = document.getElementById(id);
@@ -19677,6 +19685,7 @@ function initApp() {
    resumeTimer();
   }
   renderAll();
+  showAppHome();
   setTimeout(() => startInteractiveTour(false), 350);
   if (storageRecoveredFromCorrupt) {
  setTimeout(() => showToast('⚠️ Se detectó un guardado dañado. Se conservó una copia en este navegador (clave ' + STORAGE_KEY + '_corrupt_backup) antes de empezar de cero.', 10000), 800);

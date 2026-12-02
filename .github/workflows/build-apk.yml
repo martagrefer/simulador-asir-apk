@@ -1,29 +1,9 @@
-name: Compilar y publicar APK Simulador ASIR
+name: Compilar APK Simulador ASIR
 
-# - Cada push a main: compila la APK firmada y la deja como artefacto (para probar, no se publica).
-# - Una etiqueta vX.Y (o publicar una Release vX.Y desde la web): compila, firma y adjunta la APK
-#   a la Release. La app de la tablet la detecta sola como actualización.
-# La firma sale de los secretos del repositorio (nadie puede leerlos, solo se usan aquí):
-#   KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
 on:
   push:
-    branches: [ main ]
-    tags: [ 'v*' ]
-  release:
-    types: [ published ]
+    branches: [ main, master ]
   workflow_dispatch:
-
-permissions:
-  contents: write
-
-concurrency:
-  group: apk-${{ github.event.release.tag_name || github.ref_name }}
-  cancel-in-progress: false
-
-env:
-  # Huella pública del certificado de firma. Si la APK no sale firmada con ESTA clave, no se publica
-  # (una APK con otra firma no se puede instalar encima de la app y obligaría a desinstalar y perder datos).
-  EXPECTED_CERT_SHA256: 96055f3b448fce2035cbde8a86c4b3ef4973b1ad0b56bf14fddafb26cfd54973
 
 jobs:
   build:
@@ -32,28 +12,6 @@ jobs:
     steps:
       - name: Descargar código del repositorio
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.release.tag_name || github.ref }}
-
-      - name: ¿Es una publicación?
-        id: info
-        run: |
-          TAG="${{ github.event.release.tag_name }}"
-          if [ -z "$TAG" ] && [[ "$GITHUB_REF" == refs/tags/v* ]]; then TAG="$GITHUB_REF_NAME"; fi
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          if [ -n "$TAG" ]; then echo "publish=true" >> "$GITHUB_OUTPUT"; else echo "publish=false" >> "$GITHUB_OUTPUT"; fi
-
-      - name: Comprobar que la versión coincide con la etiqueta
-        if: steps.info.outputs.publish == 'true'
-        run: |
-          TAG="${{ steps.info.outputs.tag }}"
-          VN=$(grep -oP 'versionName\s+"\K[^"]+' app/build.gradle)
-          VC=$(grep -oP 'versionCode\s+\K[0-9]+' app/build.gradle)
-          echo "Etiqueta: $TAG · versionName: $VN · versionCode: $VC"
-          if [ "${TAG#v}" != "$VN" ]; then
-            echo "::error::La etiqueta $TAG no coincide con versionName \"$VN\" de app/build.gradle. Sube versionName (y versionCode +1) antes de publicar."
-            exit 1
-          fi
 
       - name: Configurar Java 17
         uses: actions/setup-java@v4
@@ -66,60 +24,11 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Preparar la firma desde los secretos
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
-            echo "::error::Faltan los secretos de firma (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD)."
-            exit 1
-          fi
-          mkdir -p keystore
-          echo "$KEYSTORE_BASE64" | base64 -d > keystore/simulador-asir-release.jks
-          printf 'storeFile=keystore/simulador-asir-release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
-            "$KEYSTORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > keystore.properties
+      - name: Compilar APK (Debug)
+        run: gradle assembleDebug --no-daemon
 
-      - name: Compilar APK firmada (release)
-        run: gradle assembleRelease --no-daemon
-
-      - name: Borrar la clave del equipo de compilación
-        if: always()
-        run: rm -f keystore/simulador-asir-release.jks keystore.properties
-
-      - name: Comprobar la firma
-        run: |
-          APK=app/build/outputs/apk/release/app-release.apk
-          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
-          SHA=$("$APKSIGNER" verify --print-certs "$APK" | grep -oP 'certificate SHA-256 digest: \K[0-9a-f]+' | head -1)
-          echo "Huella de la APK: $SHA"
-          if [ "$SHA" != "$EXPECTED_CERT_SHA256" ]; then
-            echo "::error::La APK no está firmada con la clave de la app. No se publica."
-            exit 1
-          fi
-
-      - name: Poner nombre a la APK
-        id: apk
-        run: |
-          TAG="${{ steps.info.outputs.tag }}"
-          if [ -z "$TAG" ]; then TAG="v$(grep -oP 'versionName\s+"\K[^"]+' app/build.gradle)-prueba-${GITHUB_SHA::7}"; fi
-          NAME="SimuladorASIR-$TAG.apk"
-          cp app/build/outputs/apk/release/app-release.apk "$NAME"
-          echo "name=$NAME" >> "$GITHUB_OUTPUT"
-
-      - name: Guardar la APK como artefacto descargable
+      - name: Subir APK como artefacto descargable
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ steps.apk.outputs.name }}
-          path: ${{ steps.apk.outputs.name }}
-
-      - name: Adjuntar la APK a la Release
-        if: steps.info.outputs.publish == 'true'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ steps.info.outputs.tag }}
-          files: ${{ steps.apk.outputs.name }}
-          make_latest: true
-          generate_release_notes: ${{ github.event_name != 'release' }}
+          name: Simulador-ASIR-APK
+          path: app/build/outputs/apk/debug/app-debug.apk

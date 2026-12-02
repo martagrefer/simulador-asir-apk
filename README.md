@@ -20,16 +20,5 @@ App Android que empaqueta el simulador `simulador_asir_marta_cleiton_luis-v12_4.
 ## Compilar
 - **Release firmada (recomendada):** `gradle assembleRelease` con JDK 17 y Android SDK 34
   → `app/build/outputs/apk/release/app-release.apk` (requiere `keystore.properties`).
-- **GitHub Actions** (`.github/workflows/build-apk.yml`): compila la APK **firmada** con la clave guardada en los
-  *secrets* del repositorio (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) y comprueba que la
-  firma es la de la app antes de publicar nada.
-  - Cada push a `main` → APK de prueba en *Actions → ejecución → Artifacts* (no se publica).
-  - Publicar una versión: sube `versionName` y `versionCode` (+1) en `app/build.gradle`, y crea la Release `vX.Y`
-    (desde *Releases → Draft a new release*, etiqueta nueva `vX.Y`) o empuja la etiqueta `vX.Y`.
-    En ~2 minutos la APK queda adjunta a la Release y la app avisa de la actualización.
-    Si la etiqueta no coincide con `versionName`, no se publica.
-
-## Para asistentes de IA que editen este repositorio
-- El simulador está en `app/src/main/assets/index.html` (un único HTML; se puede probar en navegador).
-- **No tocar** la firma de `app/build.gradle`, ni crear keystores, ni subir APKs, ni modificar el flujo de GitHub Actions.
-- Para publicar una versión basta con subir `versionName`/`versionCode` y crear la Release; la APK la compila GitHub.
+- **GitHub Actions:** el flujo actual compila la versión *debug* (firma distinta en cada ejecución; no sirve para actualizar
+  encima de la release). Para firmar en GitHub habría que añadir la clave como *secret* del repositorio.
