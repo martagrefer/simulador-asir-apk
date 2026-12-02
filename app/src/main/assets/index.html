@@ -19290,10 +19290,14 @@ renderAll = function() {
 const _baseJumpToFilteredIndexApp = jumpToFilteredIndex;
 jumpToFilteredIndex = function(idx) { hideAppHome(); _baseJumpToFilteredIndexApp(idx); };
 
-// El tour solo se ve si se pide (la pantalla de Inicio ya explica las opciones)
+// En la app el tour solo se ve si se pide (la pantalla de Inicio ya explica las opciones).
+// En la web sigue saliendo solo la primera vez, como siempre; Inicio se cierra para no taparlo.
 const _baseStartTourApp = startInteractiveTour;
 startInteractiveTour = function(force) {
- if (!force) return;
+ if (!force) {
+  if (IS_ANDROID_APP) return;
+  try { if (localStorage.getItem(TOUR_STORAGE_KEY) === 'true') return; } catch (e) { /* sin almacenamiento */ }
+ }
  hideAppHome();
  _baseStartTourApp(true);
 };
