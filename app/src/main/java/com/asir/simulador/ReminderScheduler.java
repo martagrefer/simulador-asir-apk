@@ -34,7 +34,7 @@ public final class ReminderScheduler {
             if (nm != null && nm.getNotificationChannel(CHANNEL_ID) == null) {
                 NotificationChannel ch = new NotificationChannel(
                         CHANNEL_ID, "Recordatorio diario de estudio", NotificationManager.IMPORTANCE_DEFAULT);
-                ch.setDescription("Aviso diario con tu plan de repaso del Simulador ASIR");
+                ch.setDescription("Aviso diario con tu plan de repaso de Nodo for ASIR");
                 nm.createNotificationChannel(ch);
             }
         }

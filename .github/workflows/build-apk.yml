@@ -1,4 +1,4 @@
-name: Compilar y publicar APK Simulador ASIR
+name: Compilar y publicar APK Nodo for ASIR
 
 # - Cada push a main: compila la APK firmada y la deja como artefacto (para probar, no se publica).
 # - Una etiqueta vX.Y (o publicar una Release vX.Y desde la web): compila, firma y adjunta la APK
@@ -105,7 +105,7 @@ jobs:
         run: |
           TAG="${{ steps.info.outputs.tag }}"
           if [ -z "$TAG" ]; then TAG="v$(grep -oP 'versionName\s+"\K[^"]+' app/build.gradle)-prueba-${GITHUB_SHA::7}"; fi
-          NAME="SimuladorASIR-$TAG.apk"
+          NAME="NodoASIR-$TAG.apk"
           cp app/build/outputs/apk/release/app-release.apk "$NAME"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
 

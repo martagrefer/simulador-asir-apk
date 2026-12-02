@@ -167,7 +167,7 @@ const PREVIEW_BRIDGE_JS = String.raw`(function () {
   function loadPreviewState() {
     var def = {
       reminder: { enabled: false, hour: 17, minute: 0 },
-      planSummary: 'Repasa unos minutos tu plan de hoy en el Simulador ASIR',
+      planSummary: 'Repasa unos minutos tu plan de hoy en Nodo for ASIR',
       lastUpdateCheck: 0
     };
     try {
@@ -437,7 +437,7 @@ const PREVIEW_BRIDGE_JS = String.raw`(function () {
 
       downloadUpdate: function (url, version) {
         if (url === '#preview-simulated-update') {
-          appToast('⬇️ [Simulación] En Android se descargaría SimuladorASIR-v' + String(version || 'nueva') + '.apk y se abriría el instalador.', 5500);
+          appToast('⬇️ [Simulación] En Android se descargaría NodoASIR-v' + String(version || 'nueva') + '.apk y se abriría el instalador.', 5500);
           return;
         }
         if (typeof url === 'string' && /^https:\/\//i.test(url)) {
@@ -562,7 +562,7 @@ const PREVIEW_BRIDGE_JS = String.raw`(function () {
     var notifTop = document.createElement('div');
     notifTop.className = 'notif-top';
     var notifApp = document.createElement('span');
-    notifApp.textContent = 'Simulador ASIR · Recordatorio diario';
+    notifApp.textContent = 'Nodo for ASIR · Recordatorio diario';
     var notifTime = document.createElement('span');
     notifTop.appendChild(notifApp);
     notifTop.appendChild(notifTime);
@@ -997,5 +997,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Simulador ASIR web preview running at http://${HOST}:${PORT}`);
+  console.log(`Nodo for ASIR web preview running at http://${HOST}:${PORT}`);
 });

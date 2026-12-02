@@ -1,4 +1,6 @@
-# Simulador ASIR — App Android (v2.0)
+# Nodo for ASIR — App Android
+
+App de estudio para 2º ASIR (antes «Simulador ASIR»). El paquete interno sigue siendo `com.asir.simulador` para que las actualizaciones se instalen encima sin perder datos.
 
 App Android que empaqueta el simulador `simulador_asir_marta_cleiton_luis-v12_4.html`
 (copiado como `app/src/main/assets/index.html`) e integra funciones nativas.

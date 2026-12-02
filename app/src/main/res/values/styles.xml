@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Tema de arranque: muestra el escudo mientras carga el simulador -->
+    <!-- Tema de arranque: muestra el logo mientras carga la app -->
     <style name="AppTheme.Launch" parent="android:Theme.Material.NoActionBar">
         <item name="android:statusBarColor">@color/app_background</item>
         <item name="android:navigationBarColor">@color/app_background</item>

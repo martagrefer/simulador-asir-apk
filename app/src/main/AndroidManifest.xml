@@ -28,7 +28,7 @@
             </intent-filter>
 
             <!-- Abrir un respaldo .json desde Archivos, Drive, correo... -->
-            <intent-filter android:label="Importar en Simulador ASIR">
+            <intent-filter android:label="Importar en Nodo for ASIR">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
@@ -38,7 +38,7 @@
             </intent-filter>
 
             <!-- Compartir un respaldo .json con la app -->
-            <intent-filter android:label="Importar en Simulador ASIR">
+            <intent-filter android:label="Importar en Nodo for ASIR">
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="application/json" />

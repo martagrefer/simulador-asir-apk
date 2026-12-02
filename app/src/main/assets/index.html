@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Simulador ASIR v12 (ASO + Seguridad ES/EN) — Marta, Cleiton y Luis</title>
+ <title>Nodo for ASIR — ASO + Seguridad (ES/EN)</title>
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
@@ -1770,7 +1770,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
  <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
  <div>
  <h3 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
- <span>❓ Guía de Ayuda — Cómo funciona el Simulador ASIR</span>
+ <span>❓ Guía de Ayuda — Cómo funciona Nodo for ASIR</span>
  </h3>
  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Explicación completa de cada sección, modo de estudio, perfiles independientes y atajos.</p>
  </div>
@@ -1788,7 +1788,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
  <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300">
  <!-- Intro Banner -->
  <div class="p-4 rounded-2xl bg-gradient-to-r from-cyan-500/10 to-indigo-500/10 border border-cyan-500/30">
- <p class="font-semibold text-slate-900 dark:text-white mb-1">👋 ¡Bienvenido/a al Simulador Multi-Asignatura de 2º ASIR!</p>
+ <p class="font-semibold text-slate-900 dark:text-white mb-1">👋 ¡Bienvenido/a a Nodo for ASIR, tu app de estudio de 2º ASIR!</p>
  <p class="text-xs text-slate-600 dark:text-slate-300">Esta herramienta funciona 100% en tu navegador sin necesidad de conexión ni servidores externos. Todo tu progreso se guarda automáticamente en local en tu dispositivo.</p>
  </div>
 
@@ -14092,7 +14092,7 @@ const TOUR_N = {
 const TOUR_STEPS = [
  {
  target: null,
- title: '👋 ¡Bienvenido/a al Simulador ASIR (v12)!',
+ title: '👋 ¡Bienvenido/a a Nodo for ASIR!',
  desc: 'Repaso rápido por todas las funciones: perfiles independientes, Seguridad (' + TOUR_N.secM + ' módulos con pistas), ASO (' + TOUR_N.asoM + ' temas completos), media proporcional en preguntas múltiples y simulacros tipo test.'
  },
  {
@@ -19125,7 +19125,7 @@ function apkPlanSummary() {
   const plan = computeTodayPlan(computeModuleReview(), up.targetScore || 75);
   if (!plan.length) return `${up.userName}: ¡todo al día en ${cfg.shortName}! Un simulacro rápido para mantenerlo 💪`;
   return `${up.userName} · Hoy toca: ` + plan.map(m => `${reviewModuleTag(m.module)} ${m.name}${m.fails ? ` (${m.fails} fallo${m.fails > 1 ? 's' : ''})` : ''}`).join(' y ');
- } catch (e) { return 'Repasa unos minutos tu plan de hoy en el Simulador ASIR'; }
+ } catch (e) { return 'Repasa unos minutos tu plan de hoy en Nodo for ASIR'; }
 }
 
 // Acciones lanzadas desde la notificación o los accesos directos del icono
