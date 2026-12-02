@@ -33,3 +33,6 @@ App Android que empaqueta el simulador `simulador_asir_marta_cleiton_luis-v12_4.
 - El simulador está en `app/src/main/assets/index.html` (un único HTML; se puede probar en navegador).
 - **No tocar** la firma de `app/build.gradle`, ni crear keystores, ni subir APKs, ni modificar el flujo de GitHub Actions.
 - Para publicar una versión basta con subir `versionName`/`versionCode` y crear la Release; la APK la compila GitHub.
+- **Antes de subir cambios, parte siempre de la última versión de `main`.** Nunca sustituyas `.github/workflows/`,
+  `README.md` ni `app/build.gradle` por copias antiguas, y no añadas `gradlew` ni `gradle/wrapper/` (GitHub usa Gradle 8.7).
+- La vista previa web es `npm run dev` (`server.js`, puerto 3000): inyecta un AndroidBridge simulado solo al servir la página.
