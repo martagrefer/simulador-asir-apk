@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Primer plano del icono adaptativo: escudo con check, centrado dentro de la zona segura (72dp de 108dp) -->
+<!-- Primer plano del icono adaptativo: la "A" de ASIR hecha de nodos de red, con la firma "by MGref".
+     Todo queda dentro de la zona visible (72dp centrales de 108dp). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -8,13 +9,40 @@
     <group
         android:pivotX="54"
         android:pivotY="54"
-        android:scaleX="0.78"
-        android:scaleY="0.78">
+        android:scaleX="0.84"
+        android:scaleY="0.84">
+
+        <!-- Enlaces de la red (la A) -->
         <path
-            android:fillColor="#06B6D4"
-            android:pathData="M54,18 L82,30 V54 C82,72 69,85 54,91 C39,85 26,72 26,54 V30 Z" />
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="6.5"
+            android:strokeLineCap="round"
+            android:pathData="M54,26 L34,70 M54,26 L74,70 M43.1,50 L64.9,50" />
+
+        <!-- Nodos: cian en los vértices, lila en el travesaño, con un anillo del color del fondo -->
         <path
-            android:fillColor="#FFFFFF"
-            android:pathData="M48,64 L37,53 L41.5,48.5 L48,55 L66.5,36.5 L71,41 Z" />
+            android:fillColor="#22D3EE"
+            android:strokeColor="#1E1B4B"
+            android:strokeWidth="2.5"
+            android:pathData="M47.5,26 a6.5,6.5 0 1,0 13,0 a6.5,6.5 0 1,0 -13,0 M27.5,70 a6.5,6.5 0 1,0 13,0 a6.5,6.5 0 1,0 -13,0 M67.5,70 a6.5,6.5 0 1,0 13,0 a6.5,6.5 0 1,0 -13,0" />
+        <path
+            android:fillColor="#A5B4FC"
+            android:strokeColor="#1E1B4B"
+            android:strokeWidth="2.5"
+            android:pathData="M38.1,50 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M59.9,50 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+
+        <!-- Firma de autora: "by MGref" -->
+        <group
+            android:translateX="39.2"
+            android:translateY="84"
+            android:scaleX="0.7"
+            android:scaleY="0.7">
+            <path
+                android:strokeColor="#C7D2FE"
+                android:strokeWidth="1.4"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M0,-7 L0,0 M0,-2.5 A2.2,2.5 0 1,0 4.4,-2.5 A2.2,2.5 0 1,0 0,-2.5 M5.6,-5 L7.8,0 M10,-5 L7,2.5 M14,0 L14,-7 L17,-3 L20,-7 L20,0 M27.17,-5.97 A3.5,3.5 0 1,0 28.2,-3.5 L25.2,-3.5 M29.4,-5 L29.4,0 M29.4,-3 A2.5,2.5 0 0,1 32.4,-5.2 M33.4,-2.5 L38,-2.5 A2.3,2.5 0 1,0 37.33,-0.73 M42.2,-6.8 Q40,-7.4 40,-5 L40,0 M38.8,-4.6 L41.8,-4.6" />
+        </group>
     </group>
 </vector>

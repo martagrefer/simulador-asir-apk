@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icono monocromo para la barra de notificaciones -->
+<!-- Icono monocromo para la barra de notificaciones: la "A" de nodos de red (sin firma, es demasiado pequeño) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="9"
+        android:strokeLineCap="round"
+        android:pathData="M54,22 L28,82 M54,22 L80,82 M40.2,54 L67.8,54" />
+    <path
         android:fillColor="#FFFFFFFF"
-        android:fillType="evenOdd"
-        android:pathData="M54,18 L82,30 V54 C82,72 69,85 54,91 C39,85 26,72 26,54 V30 Z M48,64 L71,41 L66.5,36.5 L48,55 L41.5,48.5 L37,53 Z" />
+        android:pathData="M44,22 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0 M18,82 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0 M70,82 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0" />
 </vector>
