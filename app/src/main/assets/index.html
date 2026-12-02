@@ -18700,16 +18700,17 @@ async function startReviewSession(ids, label) {
  document.getElementById('filter-history').value = 'all';
  document.getElementById('search-input').value = '';
  saveState();
+ if (typeof hideAppHome === 'function') hideAppHome();
  renderAll();
  window.scrollTo({ top: 0, behavior: 'smooth' });
  showToast(`🎯 ${label}`);
 }
 
 function rvPracticeModule(m) {
- const r = computeModuleReview().find(x => x.module === m);
+ const r = computeModuleReview().find(x => String(x.module) === String(m));
  if (!r) return;
  const ids = r.failIds.length ? [...r.failIds, ...r.trapIds] : r.allIds;
- startReviewSession(ids, `Repaso ${reviewModuleTag(m)}: ${r.name} (${new Set(ids).size} preg.)`);
+ startReviewSession(ids, `Repaso ${reviewModuleTag(r.module)}: ${r.name} (${new Set(ids).size} preg.)`);
 }
 
 function rvStartPlan() {
@@ -18972,11 +18973,13 @@ applySessionSetup = function() {
   }
   closeSetupModal();
   saveState();
+  if (typeof hideAppHome === 'function') hideAppHome();
   renderAll();
   return;
  }
 
  _baseApplySessionSetup();
+ if (typeof hideAppHome === 'function') hideAppHome();
  if (countOption === 'range' && !groupByTopic) {
   const st = getState();
   st.sessionIds = shuffleArray(st.sessionIds);
@@ -19137,14 +19140,16 @@ function apkRunAction(action) {
   else if (action === 'fails') {
    if (getRecentFails(10).length) rvStartRecentFails(); else showToast('No tienes fallos pendientes 👏');
   } else if (action === 'exam50') {
+   openSetupModal();
    document.querySelector('input[name="setup-mode"][value="exam"]').checked = true;
    toggleExamOptionsUI();
    document.getElementById('setup-count').value = '50';
    toggleCustomRangeUI();
    if (!(parseInt(document.getElementById('setup-timer-mins').value, 10) > 0)) document.getElementById('setup-timer-mins').value = '60';
    const st = getState();
-   if (st.mode === 'exam' && !st.examSubmitted) { openSetupModal(); showToast('Tienes un simulacro en curso: confírmalo en "Iniciar Sesión" si quieres empezar otro.'); return; }
+   if (st.mode === 'exam' && !st.examSubmitted) { showToast('Tienes un simulacro en curso: confírmalo en "Iniciar Sesión" si quieres empezar otro.'); return; }
    applySessionSetup();
+   hideAppHome();
    showToast('📝 Simulacro de 50 preguntas iniciado');
   }
  } catch (e) { console.warn('apkRunAction', e); }
@@ -19408,6 +19413,7 @@ function appHomeGo(action) {
   return;
  }
  if (action === 'quickexam') {
+  openSetupModal();
   const r = document.querySelector('input[name="setup-mode"][value="exam"]');
   if (r) { r.checked = true; toggleExamOptionsUI(); }
   const cnt = document.getElementById('setup-count');
@@ -19415,11 +19421,11 @@ function appHomeGo(action) {
   const tm = document.getElementById('setup-timer-mins');
   if (tm && !(parseInt(tm.value, 10) > 0)) tm.value = '30';
   if (st.mode === 'exam' && !st.examSubmitted) {
-   openSetupModal();
    showToast('Tienes un simulacro en curso: confírmalo en "Iniciar Sesión" si quieres empezar otro.');
    return;
   }
   applySessionSetup();
+  hideAppHome();
   showToast('⚡ Simulacro rápido de 25 preguntas iniciado');
   return;
  }
@@ -19527,7 +19533,7 @@ function renderAppHome() {
      const extraChip = m.fails > 0
       ? `<span class="home-plan-pill is-fail">${m.fails} fallo${m.fails > 1 ? 's' : ''}</span>`
       : (m.unseen > 0 ? `<span class="home-plan-pill">${m.unseen} sin ver</span>` : '');
-     return `<button type="button" class="home-plan-item" onclick="rvPracticeModule(${Number(m.module)})">
+     return `<button type="button" class="home-plan-item" onclick="rvPracticeModule(${escapeHtml(JSON.stringify(m.module))})">
       <span class="home-plan-main"><span class="home-plan-tag">${reviewModuleTag(m.module)}</span><span class="home-plan-name">${escapeHtml(m.name)}</span></span>
       <span class="home-plan-meta">${pctChip}${extraChip}<span class="home-plan-go" aria-hidden="true">→</span></span>
      </button>`;
