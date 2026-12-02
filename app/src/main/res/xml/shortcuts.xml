@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Accesos directos al mantener pulsado el icono de la app -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="plan"
+        android:enabled="true"
+        android:icon="@drawable/ic_notification"
+        android:shortcutShortLabel="@string/shortcut_plan_short"
+        android:shortcutLongLabel="@string/shortcut_plan_long">
+        <intent
+            android:action="com.asir.simulador.ACTION_PLAN"
+            android:targetPackage="com.asir.simulador"
+            android:targetClass="com.asir.simulador.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="fails"
+        android:enabled="true"
+        android:icon="@drawable/ic_notification"
+        android:shortcutShortLabel="@string/shortcut_fails_short"
+        android:shortcutLongLabel="@string/shortcut_fails_long">
+        <intent
+            android:action="com.asir.simulador.ACTION_FAILS"
+            android:targetPackage="com.asir.simulador"
+            android:targetClass="com.asir.simulador.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="exam50"
+        android:enabled="true"
+        android:icon="@drawable/ic_notification"
+        android:shortcutShortLabel="@string/shortcut_exam_short"
+        android:shortcutLongLabel="@string/shortcut_exam_long">
+        <intent
+            android:action="com.asir.simulador.ACTION_EXAM50"
+            android:targetPackage="com.asir.simulador"
+            android:targetClass="com.asir.simulador.MainActivity" />
+    </shortcut>
+</shortcuts>

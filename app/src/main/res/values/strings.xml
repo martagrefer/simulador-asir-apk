@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Simulador ASIR</string>
+    <!-- Repositorio de GitHub donde se publican las versiones (Releases) con la APK. Formato: usuario/repositorio -->
+    <string name="update_repo" translatable="false">martagrefer/simulador-asir-apk</string>
+    <string name="shortcut_plan_short">Plan de hoy</string>
+    <string name="shortcut_plan_long">Empezar el plan de repaso de hoy</string>
+    <string name="shortcut_fails_short">Mis fallos</string>
+    <string name="shortcut_fails_long">Repasar mis últimos fallos</string>
+    <string name="shortcut_exam_short">Simulacro 50</string>
+    <string name="shortcut_exam_long">Simulacro de 50 preguntas</string>
+</resources>

@@ -1,0 +1,11 @@
+# Firma privada de la APK (no subir nunca)
+keystore/
+keystore.properties
+*.jks
+
+# Compilación
+build/
+app/build/
+.gradle/
+local.properties
+*.apk
