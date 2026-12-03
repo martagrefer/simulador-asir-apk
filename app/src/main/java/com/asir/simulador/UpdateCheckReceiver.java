@@ -55,7 +55,7 @@ public class UpdateCheckReceiver extends BroadcastReceiver {
         if (rel.optString("url", "").isEmpty() || UpdateManager.compareVersions(version, current) <= 0) return;
         SharedPreferences p = ReminderScheduler.prefs(c);
         if (version.equals(p.getString(KEY_NOTIFIED_VERSION, ""))) return; // ya avisada
-        if (notifyUpdate(c, version, current)) p.edit().putString(KEY_NOTIFIED_VERSION, version).apply();
+        if (notifyUpdate(c, version, current, rel.optString("notes", ""))) p.edit().putString(KEY_NOTIFIED_VERSION, version).apply();
     }
 
     static void ensureChannel(Context c) {
@@ -70,8 +70,19 @@ public class UpdateCheckReceiver extends BroadcastReceiver {
         }
     }
 
-    private static boolean notifyUpdate(Context c, String version, String current) {
+    // Título de la notificación: primera línea de las notas de la Release (sin # ni **), si la hay
+    private static String headline(String notes) {
+        if (notes == null) return "";
+        for (String line : notes.split("\\r?\\n")) {
+            String s = line.replaceAll("^[#>\\-*\\s]+", "").replace("**", "").trim();
+            if (!s.isEmpty()) return s.length() > 80 ? s.substring(0, 77) + "…" : s;
+        }
+        return "";
+    }
+
+    private static boolean notifyUpdate(Context c, String version, String current, String notes) {
         ensureChannel(c);
+        String head = headline(notes);
         Intent open = new Intent(c, MainActivity.class)
                 .setAction(MainActivity.ACTION_UPDATE)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -82,7 +93,7 @@ public class UpdateCheckReceiver extends BroadcastReceiver {
                 ? new Notification.Builder(c, CHANNEL_ID)
                 : new Notification.Builder(c);
         b.setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle("⬆️ Nueva actualización de Nodo for ASIR")
+                .setContentTitle(head.isEmpty() ? "⬆️ Nueva actualización de Nodo for ASIR" : head)
                 .setContentText(text)
                 .setStyle(new Notification.BigTextStyle().bigText(text))
                 .setContentIntent(pi)
