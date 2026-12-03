@@ -19656,6 +19656,7 @@ function renderAppHome() {
     <div>
      <div class="home-hello">${hello}, ${escapeHtml(up.userName)} 👋</div>
      <div class="home-chips">
+      <button type="button" class="home-chip" onclick="showSubjectsHome()" aria-label="Volver al selector de asignaturas">← Asignaturas</button>
       <button type="button" class="home-chip ${appHomePicker === 'subject' ? 'is-open' : ''}" onclick="appHomeGo('subject')" aria-expanded="${appHomePicker === 'subject'}">${cfg.icon} ${escapeHtml(cfg.shortName)} ${appHomePicker === 'subject' ? '▴' : '▾'}</button>
       <button type="button" class="home-chip ${appHomePicker === 'user' ? 'is-open' : ''}" onclick="appHomeGo('user')" aria-expanded="${appHomePicker === 'user'}">👤 Cambiar usuario ${appHomePicker === 'user' ? '▴' : '▾'}</button>
      </div>
@@ -19712,14 +19713,6 @@ function renderAppHome() {
    <span class="home-notes-txt"><b>Mis apuntes</b><span>${(() => { const n = typeof notesCountForCurrent === 'function' ? notesCountForCurrent() : null; return n ? `${n} apunte${n > 1 ? 's' : ''} de ${escapeHtml(cfg.shortName)}, ordenados por ${cfg.id === 'aso' ? 'tema' : 'módulo'}` : 'Añade tus .docx y se ordenan solos por temas'; })()}</span></span>
    <span class="home-notes-go">Abrir →</span>
   </button>
-  <div class="home-sec-label">Tus asignaturas</div>
-  <button type="button" class="home-notes home-builder" onclick="appHomeGo('builder')">
-   <span class="home-notes-ic">✨</span>
-   <span class="home-notes-txt"><b>Nueva asignatura desde tus apuntes</b><span>Sube tus .docx y Nodo crea los módulos y las preguntas</span></span>
-   <span class="home-notes-go">Crear →</span>
-   <span class="home-builder-badge">BETA</span>
-  </button>
-  ${typeof sbManageListHtml === 'function' ? sbManageListHtml() : ''}
   <div class="home-foot-actions">
    <button type="button" class="home-foot-btn" onclick="appHomeGo('settings')">⚙️ ${IS_ANDROID_APP ? 'Ajustes de la app' : 'Ajustes'}</button>
    <button type="button" class="home-foot-btn" onclick="appHomeGo('help')">❓ Ayuda</button>
@@ -19745,6 +19738,7 @@ function apkHandleBack() {
   return true;
  }
  if (!isAppHomeOpen()) { showAppHome(); return true; }
+ if (typeof appHomeView !== 'undefined' && appHomeView === 'subject') { showSubjectsHome(); return true; }
  return false;
 }
 
@@ -21237,17 +21231,6 @@ function sbEnsureStyles() {
   .home-builder .home-builder-badge { position: absolute; top: 10px; right: 12px; font-size: .62rem; font-weight: 800; letter-spacing: .06em; padding: 2px 7px; border-radius: 999px; background: rgba(168,85,247,.18); color: #c084fc; }
   .home-del-subj { display: block; margin: 8px auto 0; font-size: .78rem; opacity: .7; text-decoration: underline; background: none; color: inherit; cursor: pointer; }
   .home-del-subj:hover { opacity: 1; color: #f43f5e; }
-  .sb-manage { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-  .sb-manage-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; border: 1px solid #e2e8f0; background: #fff; }
-  .dark .sb-manage-row { background: #0f172a; border-color: #1e293b; }
-  .sb-manage-row.is-on { border-color: rgba(6,182,212,.6); }
-  .sb-manage-ic { font-size: 1.4rem; }
-  .sb-manage-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-  .sb-manage-txt b { font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .sb-manage-txt small { font-size: .75rem; opacity: .65; }
-  .sb-manage-btn { padding: 7px 12px; border-radius: 10px; font-size: .8rem; font-weight: 700; background: rgba(100,116,139,.13); border: 1px solid rgba(100,116,139,.25); color: inherit; white-space: nowrap; }
-  .sb-manage-btn:hover { border-color: #06b6d4; }
-  .sb-manage-btn.is-danger:hover, .sb-manage-btn.is-danger:active { border-color: #f43f5e; color: #f43f5e; }
   @media (max-width: 560px) { .nt-del-lbl { display: none; } }
  `;
  document.head.appendChild(st);
@@ -21375,6 +21358,7 @@ async function sbCreate() {
  }
  sbDraft = null;
  toggleSubjectBuilder(false);
+ if (typeof appHomeView !== 'undefined') appHomeView = 'subject';
  switchSubject(subject.id);
  if (typeof isAppHomeOpen === 'function' && isAppHomeOpen()) renderAppHome();
  showToast(`✨ «${subject.shortName}» creada: ${subject.questions.length} preguntas en ${subject.maxAllModule} módulos` + (notesSaved ? ` · ${notesSaved} apuntes guardados` : ''), 6000);
@@ -21410,20 +21394,6 @@ async function sbDeleteSubject(sid) {
  showToast(`🗑️ «${s.shortName}» eliminada`);
 }
 
-// Lista de Inicio para gestionar (abrir o eliminar) las asignaturas creadas
-function sbManageListHtml() {
- const list = Object.values(SUBJECTS_DB).filter(s => s.custom);
- if (!list.length) return '';
- const cur = getCurrentSubjectConfig().id;
- return `<div class="sb-manage">${list.map(s => `
-  <div class="sb-manage-row${s.id === cur ? ' is-on' : ''}">
-   <span class="sb-manage-ic">${s.icon || '📘'}</span>
-   <span class="sb-manage-txt"><b>${escapeHtml(s.shortName)}</b><small>${s.questions.length} preguntas · ${s.maxAllModule} módulos${s.id === cur ? ' · abierta' : ''}</small></span>
-   ${s.id === cur ? '' : `<button type="button" class="sb-manage-btn" onclick="switchSubject('${safeAttrId(s.id)}'); renderAppHome();">Abrir</button>`}
-   <button type="button" class="sb-manage-btn is-danger" onclick="sbDeleteSubject('${safeAttrId(s.id)}')" aria-label="Eliminar ${escapeHtml(s.shortName)}">🗑️ Eliminar</button>
-  </div>`).join('')}</div>`;
-}
-
 // Añade las asignaturas creadas a los desplegables fijos (nuevo usuario, ajustes…)
 function sbSyncSelects() {
  ['new-user-subject-select', 'app-default-subject-select'].concat(Array.from(document.querySelectorAll('select')).filter(s => s.querySelector('option[value="aso"]') && s.querySelector('option[value="cyberops"]')).map(s => s.id)).forEach(id => {
@@ -21441,6 +21411,138 @@ function sbSyncSelects() {
 function sbInit() { sbEnsureStyles(); sbSyncSelects(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sbInit); else sbInit();
 
+</script>
+<style>
+ /* ---------- Selector de asignaturas (primera pantalla) ---------- */
+ .sh-sub { font-size: .95rem; opacity: .85; margin-top: 4px; }
+ .sh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+ .sh-card { position: relative; display: flex; flex-direction: column; gap: 12px; text-align: left; padding: 16px 18px; border-radius: 20px; cursor: pointer;
+  border: 1px solid #e2e8f0; background: #fff; color: inherit; transition: border-color .15s ease, transform .12s ease; }
+ .dark .sh-card { background: #0f172a; border-color: #1e293b; }
+ .sh-card:hover { border-color: #06b6d4; }
+ .sh-card:active { transform: scale(.99); }
+ .sh-card.is-on { border-color: rgba(6,182,212,.7); box-shadow: 0 0 0 1px rgba(6,182,212,.35); }
+ .sh-top { display: flex; align-items: flex-start; gap: 12px; }
+ .sh-ic { font-size: 1.9rem; line-height: 1; }
+ .sh-name { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+ .sh-name b { font-size: 1.05rem; }
+ .sh-name small { font-size: .78rem; opacity: .65; }
+ .sh-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+ .sh-tag { font-size: .66rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: rgba(100,116,139,.15); }
+ .sh-tag.is-on { background: rgba(6,182,212,.16); color: #0891b2; }
+ .dark .sh-tag.is-on { color: #67e8f9; }
+ .sh-tag.is-own { background: rgba(168,85,247,.16); color: #9333ea; }
+ .dark .sh-tag.is-own { color: #c084fc; }
+ .sh-bar { height: 8px; border-radius: 999px; background: rgba(100,116,139,.18); overflow: hidden; }
+ .sh-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #06b6d4, #6366f1); }
+ .sh-bar span.is-ok { background: linear-gradient(90deg, #10b981, #34d399); }
+ .sh-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: .74rem; opacity: .8; }
+ .sh-stats b { display: block; font-size: 1rem; opacity: 1; }
+ .sh-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+ .sh-go { font-size: .8rem; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: rgba(6,182,212,.14); color: #0891b2; }
+ .dark .sh-go { color: #67e8f9; }
+ .sh-del { font-size: .78rem; font-weight: 700; padding: 6px 10px; border-radius: 10px; background: rgba(100,116,139,.12); border: 1px solid rgba(100,116,139,.25); color: inherit; }
+ .sh-del:hover, .sh-del:active { border-color: #f43f5e; color: #f43f5e; }
+ .sh-new { border-style: dashed; border-color: rgba(6,182,212,.55); justify-content: center; }
+ .sh-new .sh-ic { font-size: 1.7rem; }
+</style>
+<script>
+// ---------------------------------------------------------------------------
+// Primera pantalla: selector de asignaturas con el progreso de cada una.
+// Inicio tiene dos vistas en el mismo contenedor (#app-home):
+//   'subjects' → todas tus asignaturas · 'subject' → Inicio de la asignatura abierta
+// ---------------------------------------------------------------------------
+let appHomeView = 'subjects';
+
+function showSubjectsHome() {
+ appHomeView = 'subjects';
+ appHomePicker = null;
+ showAppHome();
+}
+
+function openSubjectHome(sid) {
+ if (!SUBJECTS_DB[sid]) return;
+ appHomeView = 'subject';
+ appHomePicker = null;
+ if (sid !== getCurrentSubjectConfig().id) switchSubject(sid);
+ showAppHome();
+}
+
+function subjectsHomeCardHtml(s, up, cur, goal) {
+ const sum = computeUserSubjectSummary(up.id, s.id);
+ const u = appStore.users[up.id] || {};
+ const sp = u.subjects && u.subjects[s.id];
+ const seen = sp && sp.questionStats ? Object.values(sp.questionStats).filter(x => x && x.attempts > 0).length : 0;
+ const pct = Math.max(0, Math.min(100, Number(sum.pct) || 0));
+ const sid = safeAttrId(s.id);
+ const desc = s.custom ? `${s.maxAllModule} módulos · creada desde tus apuntes` : (s.fullName || '');
+ return `<div class="sh-card ${s.id === cur ? 'is-on' : ''}" role="button" tabindex="0" onclick="openSubjectHome('${sid}')" onkeydown="if (event.key === 'Enter') openSubjectHome('${sid}')">
+  <div class="sh-top">
+   <span class="sh-ic">${s.icon || '📘'}</span>
+   <span class="sh-name"><b>${escapeHtml(s.shortName)}</b><small>${escapeHtml(desc)}</small></span>
+  </div>
+  ${(s.id === cur || s.custom) ? `<div class="sh-tags">${s.id === cur ? '<span class="sh-tag is-on">Última abierta</span>' : ''}${s.custom ? '<span class="sh-tag is-own">Tus apuntes</span>' : ''}</div>` : ''}
+  <div class="sh-bar" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100" aria-label="Acierto en ${escapeHtml(s.shortName)}"><span class="${seen && pct >= goal ? 'is-ok' : ''}" style="width:${seen ? pct : 0}%"></span></div>
+  <div class="sh-stats">
+   <span><b>${seen ? formatPctEs(sum.pct) : '—'}</b>acierto</span>
+   <span><b>${sum.mastered}/${sum.total}</b>dominadas</span>
+   <span><b>${seen}/${s.questions.length}</b>vistas</span>
+  </div>
+  <div class="sh-foot">
+   <span class="sh-go">${seen ? 'Continuar →' : 'Empezar →'}</span>
+   ${s.custom ? `<button type="button" class="sh-del" onclick="event.stopPropagation(); sbDeleteSubject('${sid}')" aria-label="Eliminar ${escapeHtml(s.shortName)}">🗑️ Eliminar</button>` : ''}
+  </div>
+ </div>`;
+}
+
+function renderSubjectsHome() {
+ const box = document.getElementById('app-home-body');
+ if (!box) return;
+ const up = getUserProfile();
+ const cur = getCurrentSubjectConfig().id;
+ const goal = Math.max(10, Math.min(100, Number(up.targetScore) || 75));
+ const hour = new Date().getHours();
+ const hello = hour < 13 ? 'Buenos días' : (hour < 21 ? 'Buenas tardes' : 'Buenas noches');
+ const subjects = Object.values(SUBJECTS_DB);
+ box.innerHTML = `
+  <div class="home-hero">
+   <div class="home-hero-top">
+    <div>
+     <div class="home-hello">${hello}, ${escapeHtml(up.userName)} 👋</div>
+     <div class="sh-sub">¿Qué quieres estudiar hoy?</div>
+     <div class="home-chips">
+      <button type="button" class="home-chip ${appHomePicker === 'user' ? 'is-open' : ''}" onclick="appHomeGo('user')" aria-expanded="${appHomePicker === 'user'}">👤 ${escapeHtml(up.userName)} · Cambiar usuario ${appHomePicker === 'user' ? '▴' : '▾'}</button>
+     </div>
+    </div>
+    <button type="button" class="home-gear" onclick="appHomeGo('settings')" aria-label="${IS_ANDROID_APP ? 'Ajustes de la app' : 'Ajustes'}">⚙️</button>
+   </div>
+   ${appHomePicker === 'user' ? appHomePickerHtml() : ''}
+  </div>
+  ${typeof apkUpdateBannerHtml === 'function' ? apkUpdateBannerHtml(false) : ''}
+  <div class="home-sec-label">Tus asignaturas</div>
+  <div class="sh-grid">
+   ${subjects.map(s => subjectsHomeCardHtml(s, up, cur, goal)).join('')}
+   <button type="button" class="sh-card sh-new" onclick="toggleSubjectBuilder(true)">
+    <span class="sh-top"><span class="sh-ic">✨</span><span class="sh-name"><b>Nueva asignatura</b><small>Sube tus apuntes en .docx y Nodo crea los módulos y las preguntas</small></span></span>
+    <span class="sh-tags"><span class="sh-tag is-own">Beta</span></span>
+   </button>
+  </div>
+  <div class="home-foot-actions">
+   <button type="button" class="home-foot-btn" onclick="appHomeGo('settings')">⚙️ ${IS_ANDROID_APP ? 'Ajustes de la app' : 'Ajustes'}</button>
+   <button type="button" class="home-foot-btn" onclick="appHomeGo('help')">❓ Ayuda</button>
+  </div>`;
+}
+
+(function initSubjectsHome() {
+ const baseRender = renderAppHome;
+ renderAppHome = function () {
+  if (appHomeView === 'subjects') return renderSubjectsHome();
+  return baseRender.apply(this, arguments);
+ };
+ // Al salir de Inicio para estudiar, la próxima vez que se vuelva a Inicio se ve el de la asignatura
+ const baseHide = hideAppHome;
+ hideAppHome = function () { appHomeView = 'subject'; return baseHide.apply(this, arguments); };
+})();
 </script>
 </body>
 </html>
