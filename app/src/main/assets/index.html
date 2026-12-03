@@ -19366,9 +19366,11 @@ function renderAppSettingsPanel() {
    <h4>💾 Copias de seguridad</h4>
    <p class="set-text">${IS_ANDROID_APP
     ? 'Cada vez que sales de la app se guarda una copia de cada usuario en <strong>Descargas/SimuladorASIR/Copias automaticas</strong> (se conservan los últimos 7 días). Para pasar tu progreso a otro dispositivo usa <em>Perfil → Exportar Usuario (.json)</em>.'
-    : 'Tu progreso se guarda en este navegador. Para hacer una copia o pasarlo a otro dispositivo usa <em>Exportar .json</em> o <em>Perfil → Importar respaldo</em>.'}</p>
+    : 'Tu progreso se guarda en este navegador. Para hacer una copia o pasarlo a otro dispositivo exporta un <em>.json</em> aquí y, en el otro, impórtalo con <em>Importar .json</em>.'}</p>
    <div class="set-row"><span>Exportar copia de ${escapeHtml(getUserProfile().userName)}</span>
     <button type="button" class="home-btn" onclick="exportUserProfileBackup()">⬇️ Exportar .json</button></div>
+   <div class="set-row"><span>Importar copia de seguridad<small>Restaura el progreso desde un archivo .json exportado antes.</small></span>
+    <label class="home-btn" style="cursor:pointer">⬆️ Importar .json<input type="file" accept=".json,application/json" class="hidden" onchange="toggleAppSettingsModal(false); importUserProfileBackup(event)"></label></div>
   </section>
   ${IS_ANDROID_APP ? `<section class="set-sec">
    <h4>🆕 Actualizaciones</h4>
