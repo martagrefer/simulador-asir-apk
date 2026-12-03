@@ -19719,7 +19719,7 @@ function renderAppHome() {
    <span class="home-notes-go">Crear →</span>
    <span class="home-builder-badge">BETA</span>
   </button>
-  ${cfg.custom ? `<button type="button" class="home-del-subj" onclick="sbDeleteSubject('${safeAttrId(cfg.id)}')">🗑️ Eliminar la asignatura «${escapeHtml(cfg.shortName)}»</button>` : ''}
+  ${typeof sbManageListHtml === 'function' ? sbManageListHtml() : ''}
   <div class="home-foot-actions">
    <button type="button" class="home-foot-btn" onclick="appHomeGo('settings')">⚙️ ${IS_ANDROID_APP ? 'Ajustes de la app' : 'Ajustes'}</button>
    <button type="button" class="home-foot-btn" onclick="appHomeGo('help')">❓ Ayuda</button>
@@ -19998,6 +19998,7 @@ if (document.readyState === 'loading') {
     <label class="nt-btn nt-btn-primary" title="Añadir uno o varios apuntes en formato Word (.docx)">➕ Añadir .docx
      <input id="nt-file" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple class="hidden" onchange="notesImportFiles(this.files); this.value='';">
     </label>
+    <button type="button" id="nt-del-all" class="nt-btn nt-btn-danger hidden" onclick="notesDeleteAll()" title="Eliminar todos los apuntes de esta asignatura" aria-label="Borrar todos los apuntes">🗑️<span class="nt-del-lbl"> Borrar todos</span></button>
     <button type="button" class="nt-close" onclick="toggleNotesModal(false)" aria-label="Cerrar apuntes">✕</button>
    </div>
   </div>
@@ -20574,6 +20575,22 @@ async function notesDelete(id) {
  if (typeof isAppHomeOpen === 'function' && isAppHomeOpen()) renderAppHome();
 }
 
+async function notesDeleteAll() {
+ const cfg = getCurrentSubjectConfig();
+ const n = notesDocs.length;
+ if (!n) return;
+ const ok = await showConfirmDialog({ title: `¿Borrar los ${n} apunte${n > 1 ? 's' : ''} de «${cfg.shortName}»?`, message: 'Se borrarán de la app todos tus apuntes de esta asignatura (solo los de tu perfil). La asignatura, las preguntas y tu progreso se mantienen, y tus archivos .docx originales no se tocan.', confirmText: 'Borrar apuntes' });
+ if (!ok) return;
+ const ids = notesDocs.map(d => d.id);
+ await notesDbRun('readwrite', store => { ids.forEach(id => store.delete(id)); });
+ notesSelectedId = null;
+ await notesLoad(true);
+ notesRender();
+ updateHintNotesButton();
+ if (typeof isAppHomeOpen === 'function' && isAppHomeOpen()) renderAppHome();
+ showToast(`🗑️ ${n} apunte${n > 1 ? 's' : ''} borrado${n > 1 ? 's' : ''}`);
+}
+
 function notesSelect(id) {
  notesSelectedId = id;
  notesRender();
@@ -20596,6 +20613,8 @@ function notesRender() {
  if (!modal || modal.classList.contains('hidden')) return;
  const cfg = getCurrentSubjectConfig();
  document.getElementById('nt-sub').textContent = `${cfg.icon} ${cfg.shortName} · ${getUserProfile().userName}`;
+ const delAll = document.getElementById('nt-del-all');
+ if (delAll) delAll.classList.toggle('hidden', !notesDocs.length);
  const listEl = document.getElementById('nt-list');
  const readerEl = document.getElementById('nt-reader');
  const panel = modal.querySelector('.nt-panel');
@@ -21218,6 +21237,18 @@ function sbEnsureStyles() {
   .home-builder .home-builder-badge { position: absolute; top: 10px; right: 12px; font-size: .62rem; font-weight: 800; letter-spacing: .06em; padding: 2px 7px; border-radius: 999px; background: rgba(168,85,247,.18); color: #c084fc; }
   .home-del-subj { display: block; margin: 8px auto 0; font-size: .78rem; opacity: .7; text-decoration: underline; background: none; color: inherit; cursor: pointer; }
   .home-del-subj:hover { opacity: 1; color: #f43f5e; }
+  .sb-manage { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .sb-manage-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; border: 1px solid #e2e8f0; background: #fff; }
+  .dark .sb-manage-row { background: #0f172a; border-color: #1e293b; }
+  .sb-manage-row.is-on { border-color: rgba(6,182,212,.6); }
+  .sb-manage-ic { font-size: 1.4rem; }
+  .sb-manage-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .sb-manage-txt b { font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sb-manage-txt small { font-size: .75rem; opacity: .65; }
+  .sb-manage-btn { padding: 7px 12px; border-radius: 10px; font-size: .8rem; font-weight: 700; background: rgba(100,116,139,.13); border: 1px solid rgba(100,116,139,.25); color: inherit; white-space: nowrap; }
+  .sb-manage-btn:hover { border-color: #06b6d4; }
+  .sb-manage-btn.is-danger:hover, .sb-manage-btn.is-danger:active { border-color: #f43f5e; color: #f43f5e; }
+  @media (max-width: 560px) { .nt-del-lbl { display: none; } }
  `;
  document.head.appendChild(st);
 }
@@ -21354,6 +21385,7 @@ async function sbDeleteSubject(sid) {
  if (!s || !s.custom) return;
  const ok = await showConfirmDialog({ title: `¿Eliminar «${s.shortName}»?`, message: 'Se borrarán la asignatura, sus preguntas, tu progreso en ella y sus apuntes guardados en la app. Tus archivos .docx originales no se tocan.', confirmText: 'Eliminar asignatura' });
  if (!ok) return;
+ const wasCurrent = getCurrentSubjectConfig().id === sid;
  Object.values(appStore.users || {}).forEach(u => {
   if (u.activeSubject === sid) u.activeSubject = 'aso';
   if (u.subjects) delete u.subjects[sid];
@@ -21369,13 +21401,27 @@ async function sbDeleteSubject(sid) {
    req.onerror = () => res();
   }));
  } catch (e) { /* sin apuntes */ }
- switchSubject('aso');
+ if (wasCurrent) switchSubject('aso');
  delete SUBJECTS_DB[sid];
  sbSyncSelects();
  saveState();
  renderCustomHeaderDropdowns();
  if (typeof isAppHomeOpen === 'function' && isAppHomeOpen()) renderAppHome();
  showToast(`🗑️ «${s.shortName}» eliminada`);
+}
+
+// Lista de Inicio para gestionar (abrir o eliminar) las asignaturas creadas
+function sbManageListHtml() {
+ const list = Object.values(SUBJECTS_DB).filter(s => s.custom);
+ if (!list.length) return '';
+ const cur = getCurrentSubjectConfig().id;
+ return `<div class="sb-manage">${list.map(s => `
+  <div class="sb-manage-row${s.id === cur ? ' is-on' : ''}">
+   <span class="sb-manage-ic">${s.icon || '📘'}</span>
+   <span class="sb-manage-txt"><b>${escapeHtml(s.shortName)}</b><small>${s.questions.length} preguntas · ${s.maxAllModule} módulos${s.id === cur ? ' · abierta' : ''}</small></span>
+   ${s.id === cur ? '' : `<button type="button" class="sb-manage-btn" onclick="switchSubject('${safeAttrId(s.id)}'); renderAppHome();">Abrir</button>`}
+   <button type="button" class="sb-manage-btn is-danger" onclick="sbDeleteSubject('${safeAttrId(s.id)}')" aria-label="Eliminar ${escapeHtml(s.shortName)}">🗑️ Eliminar</button>
+  </div>`).join('')}</div>`;
 }
 
 // Añade las asignaturas creadas a los desplegables fijos (nuevo usuario, ajustes…)
