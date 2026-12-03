@@ -736,7 +736,102 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
   .dark .home-plan-pill.is-fail { color: #fda4af; }
   .home-plan-go { font-weight: 800; opacity: .55; font-size: .9rem; }
   .home-plan-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  .home-sec-label { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; opacity: .6; padding: 2px 4px 0; }
+ 
+  /* ---------- Mis apuntes ---------- */
+  .home-notes { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 16px 18px; border-radius: 20px;
+   border: 1px solid #e2e8f0; background: #fff; color: inherit; transition: border-color .15s ease, box-shadow .15s ease; }
+  .dark .home-notes { background: #0f172a; border-color: #1e293b; }
+  .home-notes:hover, .home-notes:active { border-color: #06b6d4; }
+  .home-notes-ic { font-size: 1.7rem; line-height: 1; }
+  .home-notes-txt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+  .home-notes-txt b { font-size: 1rem; }
+  .home-notes-txt span { font-size: .82rem; opacity: .7; }
+  .home-notes-go { font-size: .8rem; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: rgba(6,182,212,.14); color: #0891b2; white-space: nowrap; }
+  .dark .home-notes-go { color: #67e8f9; }
+  #notes-modal { position: fixed; inset: 0; z-index: 58; align-items: center; justify-content: center; padding: 16px; background: rgba(2,6,23,.75); backdrop-filter: blur(4px); }
+  #notes-modal.hidden { display: none; }
+  #notes-modal.flex { display: flex; }
+  .nt-panel { width: 100%; max-width: 1100px; height: min(92vh, 900px); display: flex; flex-direction: column; border-radius: 20px; overflow: hidden;
+   background: #fff; color: #0f172a; border: 1px solid #e2e8f0; box-shadow: 0 25px 50px -12px rgba(0,0,0,.5); }
+  .dark .nt-panel { background: #0b1222; color: #e2e8f0; border-color: #1e293b; }
+  .nt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid rgba(100,116,139,.25); }
+  .nt-head h3 { font-size: 1.1rem; font-weight: 800; }
+  .nt-head p { font-size: .78rem; opacity: .65; margin-top: 2px; }
+  .nt-head-actions { display: flex; align-items: center; gap: 8px; }
+  .nt-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 12px; font-size: .82rem; font-weight: 700; cursor: pointer;
+   background: rgba(100,116,139,.13); border: 1px solid rgba(100,116,139,.25); color: inherit; }
+  .nt-btn:hover { border-color: #06b6d4; }
+  .nt-btn-primary { background: #0891b2; border-color: #0891b2; color: #fff; }
+  .nt-btn-primary:hover { background: #06b6d4; }
+  .nt-btn-danger:hover { border-color: #f43f5e; color: #f43f5e; }
+  .nt-close { width: 38px; height: 38px; border-radius: 12px; font-size: 1.05rem; background: rgba(100,116,139,.13); color: inherit; }
+  .nt-body { flex: 1; display: flex; min-height: 0; }
+  .nt-list { width: 320px; flex-shrink: 0; overflow-y: auto; padding: 12px; border-right: 1px solid rgba(100,116,139,.2); }
+  .nt-list:empty { display: none; }
+  .nt-reader { flex: 1; overflow-y: auto; padding: 18px 22px 40px; min-width: 0; }
+  .nt-cover { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; opacity: .55; padding: 2px 4px 10px; }
+  .nt-group { margin-bottom: 14px; }
+  .nt-group-head { display: flex; align-items: flex-start; gap: 8px; font-size: .78rem; font-weight: 700; opacity: .85; padding: 0 4px 6px; }
+  .nt-tag { flex-shrink: 0; font-family: ui-monospace, monospace; font-size: .72rem; padding: 1px 7px; border-radius: 7px; background: rgba(6,182,212,.15); color: #0891b2; }
+  .dark .nt-tag { color: #67e8f9; }
+  .nt-item { display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 6px; border-radius: 12px;
+   border: 1px solid rgba(100,116,139,.2); background: rgba(100,116,139,.06); color: inherit; }
+  .nt-item:hover { border-color: #06b6d4; }
+  .nt-item.is-on { border-color: #06b6d4; background: rgba(6,182,212,.12); }
+  .nt-item-title { font-size: .88rem; font-weight: 700; }
+  .nt-item-sub { font-size: .72rem; opacity: .55; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nt-empty { padding: 30px 10px; text-align: center; font-size: .9rem; opacity: .75; }
+  .nt-empty-big { max-width: 560px; margin: 20px auto; text-align: left; opacity: 1; line-height: 1.55; }
+  .nt-empty-big b { font-size: 1.05rem; }
+  .nt-empty-big ul { list-style: disc; padding-left: 20px; margin: 8px 0; font-size: .88rem; }
+  .nt-empty-big code { font-size: .8rem; padding: 1px 5px; border-radius: 5px; background: rgba(100,116,139,.18); }
+  .nt-empty-ic { font-size: 2.4rem; margin-bottom: 6px; }
+  .nt-muted { font-size: .8rem; opacity: .6; }
+  .nt-spin { width: 28px; height: 28px; margin: 0 auto 10px; border-radius: 50%; border: 3px solid rgba(6,182,212,.25); border-top-color: #06b6d4; animation: ntspin 1s linear infinite; }
+  @keyframes ntspin { to { transform: rotate(360deg); } }
+  .nt-read-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .nt-read-title { flex: 1 1 260px; font-size: 1.25rem; font-weight: 800; min-width: 0; }
+  .nt-read-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nt-select { max-width: 260px; padding: 8px 10px; border-radius: 12px; font-size: .8rem; background: rgba(100,116,139,.1); border: 1px solid rgba(100,116,139,.3); color: inherit; }
+  .dark .nt-select option { background: #0f172a; }
+  .nt-back { display: none; padding: 7px 12px; border-radius: 10px; font-size: .82rem; font-weight: 700; background: rgba(100,116,139,.13); color: inherit; }
+  .nt-toc { margin: 0 0 16px; padding: 10px 14px; border-radius: 14px; background: rgba(100,116,139,.08); border: 1px solid rgba(100,116,139,.2); }
+  .nt-toc summary { cursor: pointer; font-size: .82rem; font-weight: 800; }
+  .nt-toc button { display: block; width: 100%; text-align: left; padding: 4px 0; font-size: .84rem; color: #0891b2; }
+  .dark .nt-toc button { color: #67e8f9; }
+  .nt-toc .nt-toc-l2 { padding-left: 14px; } .nt-toc .nt-toc-l3 { padding-left: 28px; font-size: .8rem; }
+  .nt-doc { font-size: 1rem; line-height: 1.65; overflow-wrap: anywhere; }
+  .nt-doc h2 { font-size: 1.35rem; font-weight: 800; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid rgba(6,182,212,.35); }
+  .nt-doc h3 { font-size: 1.15rem; font-weight: 800; margin: 20px 0 8px; color: #0891b2; }
+  .dark .nt-doc h3 { color: #67e8f9; }
+  .nt-doc h4, .nt-doc h5 { font-size: 1rem; font-weight: 800; margin: 16px 0 6px; }
+  .nt-doc p { margin: 0 0 10px; }
+  .nt-doc .nt-center { text-align: center; }
+  .nt-doc ul, .nt-doc ol { margin: 0 0 12px; padding-left: 24px; }
+  .nt-doc ul { list-style: disc; } .nt-doc ol { list-style: decimal; }
+  .nt-doc li { margin: 3px 0; }
+  .nt-doc .nt-l1 { margin-left: 20px; list-style-type: circle; } .nt-doc .nt-l2 { margin-left: 40px; list-style-type: square; }
+  .nt-doc .nt-l3, .nt-doc .nt-l4 { margin-left: 60px; }
+  .nt-doc img { max-width: 100%; height: auto; border-radius: 10px; margin: 8px 0; background: #fff; }
+  .nt-doc mark { background: rgba(250,204,21,.35); color: inherit; border-radius: 3px; padding: 0 2px; }
+  .nt-doc .nt-table { overflow-x: auto; margin: 8px 0 14px; }
+  .nt-doc table { border-collapse: collapse; font-size: .9rem; min-width: 60%; }
+  .nt-doc td { border: 1px solid rgba(100,116,139,.35); padding: 6px 9px; vertical-align: top; }
+  .nt-doc tr:first-child td { background: rgba(6,182,212,.1); font-weight: 700; }
+  .nt-img-skip { font-size: .8rem; opacity: .6; }
+  #hint-notes-btn { margin-top: 10px; padding: 7px 12px; border-radius: 10px; font-size: .8rem; font-weight: 700; background: rgba(6,182,212,.14); color: #0e7490; border: 1px solid rgba(6,182,212,.35); }
+  .dark #hint-notes-btn { color: #67e8f9; }
+  @media (max-width: 760px) {
+   #notes-modal { padding: 0; }
+   .nt-panel { height: 100%; border-radius: 0; }
+   .nt-list { width: 100%; border-right: 0; }
+   .nt-panel.is-reading .nt-list { display: none; }
+   .nt-panel:not(.is-reading) .nt-reader { display: none; }
+   .nt-panel:not(.is-reading) .nt-list:empty + .nt-reader { display: block; }
+   .nt-back { display: inline-flex; }
+   .nt-reader { padding: 14px 16px 40px; }
+  }
+ .home-sec-label { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; opacity: .6; padding: 2px 4px 0; }
   .home-primary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   @media (max-width: 639px) { .home-primary-grid { grid-template-columns: 1fr; } }
   .home-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -1151,6 +1246,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
  <span id="hint-ref-tag" class="text-[11px] font-mono text-amber-700/80 dark:text-amber-300/80"></span>
  </div>
  <p id="hint-text" class="text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-200"></p>
+ <button type="button" id="hint-notes-btn" class="hidden" onclick="notesOpenForCurrentQuestion()">📚 Ver mis apuntes de este tema</button>
  </div>
 
  <!-- Personal Note Box -->
@@ -13821,6 +13917,9 @@ const SUBJECTS_DB = {
  ]
  }
 };
+// Asignaturas creadas desde tus apuntes (guardadas en este dispositivo)
+(function () { try { const cs = JSON.parse(localStorage.getItem('asir_custom_subjects_v1') || '{}'); Object.keys(cs || {}).forEach(k => { const v = cs[k]; if (!SUBJECTS_DB[k] && v && v.custom && Array.isArray(v.questions) && v.questions.length) SUBJECTS_DB[k] = v; }); } catch (e) { /* almacenamiento no disponible */ } })();
+
 
 // ============================================================================
 // DIAGRAMAS SVG INTEGRADOS PARA PREGUNTAS CON EXHIBIT
@@ -17595,13 +17694,13 @@ function renderCustomHeaderDropdowns() {
  <span class="text-lg shrink-0">${s.icon}</span>
  <div class="min-w-0">
  <div class="text-xs font-extrabold truncate">${s.shortName}</div>
- <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${subjMetaDesc[s.id] || s.fullName}</div>
+ <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${subjMetaDesc[s.id] || (s.custom ? `${s.questions.length} preguntas • Creada desde tus apuntes • Mód. 1–${s.maxAllModule}` : s.fullName)}</div>
  </div>
  </div>
  ${isSelected ? '<span class="text-cyan-600 dark:text-cyan-400 font-extrabold text-xs shrink-0">✓</span>' : ''}
  </button>
  `;
- }).join('');
+ }).join('') + `<button type="button" onclick="closeAllHeaderDropdowns(); toggleSubjectBuilder(true);" class="w-full text-left px-3 py-2.5 rounded-xl transition text-xs font-extrabold text-cyan-700 dark:text-cyan-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-dashed border-cyan-500/40 mt-1">✨ Nueva asignatura desde tus apuntes</button>`;
  }
 
  const uAvatar = document.getElementById('header-user-avatar');
@@ -19434,6 +19533,8 @@ function appHomeGo(action) {
  if (action === 'progress') { toggleUserProfileModal(true); return; }
  if (action === 'topics') { toggleModuleStatsModal(true); return; }
  if (action === 'cheats') { toggleCheatSheetModal(true); return; }
+ if (action === 'notes') { toggleNotesModal(true); return; }
+ if (action === 'builder') { toggleSubjectBuilder(true); return; }
  if (action === 'settings') { toggleAppSettingsModal(true); return; }
  if (action === 'help') { toggleHelpModal(true); return; }
  // Selector propio dentro de Inicio (el desplegable de la cabecera queda tapado por Inicio
@@ -19459,8 +19560,8 @@ function appHomePickerHtml() {
  if (appHomePicker === 'subject') {
   const cur = getCurrentSubjectConfig().id;
   return `<div class="home-picker" role="listbox" aria-label="Elegir asignatura">${Object.values(SUBJECTS_DB).map(s =>
-   `<button type="button" class="home-pick ${s.id === cur ? 'is-on' : ''}" onclick="appHomePick('subject','${safeAttrId(s.id)}')"><span class="home-pick-ic">${s.icon}</span><span class="home-pick-txt"><b>${escapeHtml(s.shortName)}</b><small>${s.questions.length} preguntas</small></span>${s.id === cur ? '<span class="home-pick-ok">✓</span>' : ''}</button>`
-  ).join('')}</div>`;
+   `<button type="button" class="home-pick ${s.id === cur ? 'is-on' : ''}" onclick="appHomePick('subject','${safeAttrId(s.id)}')"><span class="home-pick-ic">${s.icon}</span><span class="home-pick-txt"><b>${escapeHtml(s.shortName)}</b><small>${s.questions.length} preguntas${s.custom ? ' · tus apuntes' : ''}</small></span>${s.id === cur ? '<span class="home-pick-ok">✓</span>' : ''}</button>`
+  ).join('')}<button type="button" class="home-pick home-pick-new" onclick="appHomePicker = null; renderAppHome(); toggleSubjectBuilder(true);">✨ Nueva asignatura desde tus apuntes</button></div>`;
  }
  const up = getUserProfile();
  const cfg = getCurrentSubjectConfig();
@@ -19605,6 +19706,20 @@ function renderAppHome() {
    ${tile('cheats', '📖', 'Chuletas', 'Siglas, puertos, comandos', 'is-compact')}
    ${tile('questions', '🗂️', 'Todas las preguntas', 'Ir a la sesión actual', 'is-compact')}
   </div>
+  <div class="home-sec-label">Mis apuntes</div>
+  <button type="button" class="home-notes" onclick="appHomeGo('notes')">
+   <span class="home-notes-ic">📚</span>
+   <span class="home-notes-txt"><b>Mis apuntes</b><span>${(() => { const n = typeof notesCountForCurrent === 'function' ? notesCountForCurrent() : null; return n ? `${n} apunte${n > 1 ? 's' : ''} de ${escapeHtml(cfg.shortName)}, ordenados por ${cfg.id === 'aso' ? 'tema' : 'módulo'}` : 'Añade tus .docx y se ordenan solos por temas'; })()}</span></span>
+   <span class="home-notes-go">Abrir →</span>
+  </button>
+  <div class="home-sec-label">Tus asignaturas</div>
+  <button type="button" class="home-notes home-builder" onclick="appHomeGo('builder')">
+   <span class="home-notes-ic">✨</span>
+   <span class="home-notes-txt"><b>Nueva asignatura desde tus apuntes</b><span>Sube tus .docx y Nodo crea los módulos y las preguntas</span></span>
+   <span class="home-notes-go">Crear →</span>
+   <span class="home-builder-badge">BETA</span>
+  </button>
+  ${cfg.custom ? `<button type="button" class="home-del-subj" onclick="sbDeleteSubject('${safeAttrId(cfg.id)}')">🗑️ Eliminar la asignatura «${escapeHtml(cfg.shortName)}»</button>` : ''}
   <div class="home-foot-actions">
    <button type="button" class="home-foot-btn" onclick="appHomeGo('settings')">⚙️ ${IS_ANDROID_APP ? 'Ajustes de la app' : 'Ajustes'}</button>
    <button type="button" class="home-foot-btn" onclick="appHomeGo('help')">❓ Ayuda</button>
@@ -19615,6 +19730,12 @@ function renderAppHome() {
 function apkHandleBack() {
  const dd = ['user-dropdown-menu', 'subject-dropdown-menu'].some(id => { const d = document.getElementById(id); return d && !d.classList.contains('hidden'); });
  if (dd) { closeAllHeaderDropdowns(); return true; }
+ if (typeof isSubjectBuilderOpen === 'function' && isSubjectBuilderOpen()) { toggleSubjectBuilder(false); return true; }
+ const notesM = document.getElementById('notes-modal');
+ if (notesM && !notesM.classList.contains('hidden')) {
+  if (notesSelectedId && window.matchMedia('(max-width: 760px)').matches) { notesBackToList(); return true; }
+  toggleNotesModal(false); return true;
+ }
  const settings = document.getElementById('app-settings-modal');
  if (settings && !settings.classList.contains('hidden')) { toggleAppSettingsModal(false); return true; }
  const ids = ['app-confirm-modal', 'exhibit-zoom-modal', 'import-backup-modal', 'submit-exam-modal', 'confirm-modal',
@@ -19862,6 +19983,1417 @@ if (document.readyState === 'loading') {
 } else {
  initApp();
 }
+
+</script>
+
+<!-- MIS APUNTES -->
+<div id="notes-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="nt-title">
+ <div class="nt-panel">
+  <div class="nt-head">
+   <div class="min-w-0">
+    <h3 id="nt-title">📚 Mis apuntes</h3>
+    <p id="nt-sub"></p>
+   </div>
+   <div class="nt-head-actions">
+    <label class="nt-btn nt-btn-primary" title="Añadir uno o varios apuntes en formato Word (.docx)">➕ Añadir .docx
+     <input id="nt-file" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple class="hidden" onchange="notesImportFiles(this.files); this.value='';">
+    </label>
+    <button type="button" class="nt-close" onclick="toggleNotesModal(false)" aria-label="Cerrar apuntes">✕</button>
+   </div>
+  </div>
+  <div class="nt-body">
+   <aside id="nt-list" class="nt-list"></aside>
+   <section id="nt-reader" class="nt-reader"></section>
+  </div>
+ </div>
+</div>
+<script>
+// ============================================================================
+// MIS APUNTES: importar .docx, ordenarlos por tema/módulo y leerlos sin conexión
+// (se guardan en IndexedDB de este dispositivo, separados por usuario y asignatura)
+// ============================================================================
+const NOTES_DB_NAME = 'nodo_apuntes_v1';
+const NOTES_MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+let notesDocs = [];          // apuntes de la asignatura y usuario actuales
+let notesOwnerLoaded = null; // "usuario|asignatura" cargado en notesDocs
+let notesSelectedId = null;
+let notesBusy = false;
+
+function notesOwner() {
+ return `${getUserProfile().id}|${getCurrentSubjectConfig().id}`;
+}
+
+function notesDbOpen() {
+ return new Promise((resolve, reject) => {
+  if (!window.indexedDB) { reject(new Error('Este dispositivo no permite guardar apuntes (sin IndexedDB).')); return; }
+  const req = indexedDB.open(NOTES_DB_NAME, 1);
+  req.onupgradeneeded = () => {
+   const store = req.result.createObjectStore('docs', { keyPath: 'id' });
+   store.createIndex('owner', 'owner', { unique: false });
+  };
+  req.onsuccess = () => resolve(req.result);
+  req.onerror = () => reject(req.error);
+ });
+}
+
+async function notesDbRun(mode, fn) {
+ const db = await notesDbOpen();
+ return new Promise((resolve, reject) => {
+  const tx = db.transaction('docs', mode);
+  const store = tx.objectStore('docs');
+  let result;
+  Promise.resolve(fn(store)).then(r => { result = r; });
+  tx.oncomplete = () => { db.close(); resolve(result); };
+  tx.onerror = () => { db.close(); reject(tx.error); };
+  tx.onabort = () => { db.close(); reject(tx.error || new Error('Operación cancelada (¿sin espacio?)')); };
+ });
+}
+
+function notesReq(req) {
+ return new Promise((resolve, reject) => { req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error); });
+}
+
+async function notesLoad(force = false) {
+ const owner = notesOwner();
+ if (!force && notesOwnerLoaded === owner) return notesDocs;
+ try {
+  const docs = await notesDbRun('readonly', store => notesReq(store.index('owner').getAll(owner)));
+  notesDocs = (docs || []).sort(notesCompare);
+ } catch (e) {
+  notesDocs = [];
+ }
+ notesOwnerLoaded = owner;
+ return notesDocs;
+}
+
+function notesCompare(a, b) {
+ const ma = a.module || 9999, mb = b.module || 9999;
+ return ma - mb || (a.addedAt - b.addedAt) || (a.order - b.order);
+}
+
+function notesModuleLabel(m) {
+ const cfg = getCurrentSubjectConfig();
+ if (!m) return 'Sin tema asignado';
+ return (cfg.moduleNames && cfg.moduleNames[m]) || `${cfg.id === 'aso' ? 'Tema' : 'Módulo'} ${m}`;
+}
+
+function notesModuleTag(m) {
+ return m ? (getCurrentSubjectConfig().id === 'aso' ? 'T' : 'M') + m : '—';
+}
+
+// Detecta "Tema 3", "Módulo 12", "T3", "M5", "UD 4"... dentro de los límites de la asignatura.
+// Un número suelto ("3. Redes") solo cuenta en el nombre del archivo (allowBareNumber), porque
+// dentro de un documento suele ser la numeración de sus apartados, no el tema.
+function notesDetectModule(text, allowBareNumber = false) {
+ const max = getSubjectMaxModule(getCurrentSubjectConfig().id) || 99;
+ const t = String(text || '').replace(/[_]+/g, ' ');
+ const pats = [
+  /\b(?:tema|m[óo]dulo|module|unidad(?:\s+did[áa]ctica)?|ud|mod|cap[íi]tulo)\.?\s*[-:#nº°]*\s*(\d{1,2})(?!\d|[.,]\d)/i,
+  /(?:^|[\s(\[-])(?:t|m)\s?(\d{1,2})(?![\d.,])/i
+ ];
+ if (allowBareNumber) pats.push(/^\s*(\d{1,2})\s*[.\-–:)]\s*\S/);
+ for (const re of pats) {
+  const m = t.match(re);
+  if (m) { const n = parseInt(m[1], 10); if (n >= 1 && n <= max) return n; }
+ }
+ return 0;
+}
+
+// Si no pone el número, busca el tema cuyo nombre se parece más al título (palabras clave en común)
+const NOTES_STOP = new Set(('para como entre sobre desde hasta este esta estos estas pero porque cuando donde tiene tienen ' +
+ 'tema temas modulo módulo module apuntes introduccion introducción unidad parte capitulo capítulo with from that this ' +
+ 'their your what which the and los las del una unos unas que por con sin sus más mas muy todo toda todos todas').split(' '));
+function notesWords(text) {
+ const raw = String(text || '');
+ const acronyms = (raw.match(/\b[A-Z][A-Z0-9]{1,5}\b/g) || []).map(a => '#' + a.toLowerCase()); // DNS, GPO, RAID… valen doble
+ return raw.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !NOTES_STOP.has(w))
+  .map(w => w.replace(/(es|s)$/, '')).concat(acronyms);
+}
+function notesGuessModuleByName(text) {
+ const cfg = getCurrentSubjectConfig();
+ const subjectWords = new Set(notesWords(`${cfg.shortName} ${cfg.fullName}`));
+ const words = new Set(notesWords(text).filter(w => !subjectWords.has(w)));
+ if (!words.size || !cfg.moduleNames) return 0;
+ let best = 0, bestScore = 0, tie = false;
+ Object.entries(cfg.moduleNames).forEach(([m, name]) => {
+  const nameWords = new Set(notesWords(name));
+  let score = 0;
+  words.forEach(w => { if (nameWords.has(w)) score += w.startsWith('#') ? 2 : 1; });
+  if (score > bestScore) { best = parseInt(m, 10); bestScore = score; tie = false; }
+  else if (score === bestScore && score > 0) tie = true;
+ });
+ return bestScore >= 2 && !tie ? best : 0;
+}
+function notesModuleFor(text, allowBareNumber = false) {
+ return notesDetectModule(text, allowBareNumber) || notesGuessModuleByName(text);
+}
+
+// Clasificador por contenido: compara el apartado con lo que la asignatura ya sabe de cada tema
+// (nombre del tema, preguntas, explicaciones, pistas y chuletas), dando más peso a las palabras raras.
+let notesIdx = null, notesIdxSid = null;
+function notesIndex() {
+ const cfg = getCurrentSubjectConfig();
+ if (notesIdxSid === cfg.id && notesIdx) return notesIdx;
+ const mods = {};
+ const add = (m, text, w) => {
+  if (!(m >= 1)) return;
+  const c = mods[m] = mods[m] || new Map();
+  notesWords(text).forEach(x => c.set(x, (c.get(x) || 0) + w));
+ };
+ Object.entries(cfg.moduleNames || {}).forEach(([m, n]) => add(parseInt(m, 10), n, 4));
+ (cfg.questions || []).forEach(q => add(parseInt(q.module, 10), [q.topic, q.q, (q.opts || []).join(' '), q.exp, q.hint,
+  (q.choices || []).join(' '), (q.pairs || []).map(p => p.prompt).join(' ')].join(' '), 1));
+ (cfg.cheatSheet || []).forEach(c => { const m = String(c.mod || '').match(/\d+/); if (m) add(parseInt(m[0], 10), `${c.term} ${c.desc}`, 1); });
+ const df = new Map();
+ Object.values(mods).forEach(c => c.forEach((_, w) => df.set(w, (df.get(w) || 0) + 1)));
+ const M = Object.keys(mods).length;
+ const subjectWords = new Set(notesWords(`${cfg.shortName} ${cfg.fullName}`));
+ notesIdx = { mods, df, M, subjectWords };
+ notesIdxSid = cfg.id;
+ return notesIdx;
+}
+function notesClassify(headText, bodyText) {
+ const { mods, df, M, subjectWords } = notesIndex();
+ if (!M) return { m: 0, conf: 0 };
+ const sw = new Map();
+ notesWords(headText).forEach(w => sw.set(w, (sw.get(w) || 0) + 4));
+ notesWords(String(bodyText || '').slice(0, 30000)).forEach(w => sw.set(w, (sw.get(w) || 0) + 1));
+ const scores = Object.entries(mods).map(([m, c]) => {
+  let s = 0;
+  sw.forEach((f, w) => {
+   if (subjectWords.has(w)) return;
+   const cm = c.get(w);
+   if (cm) s += Math.log(1 + f) * Math.log((M + 1) / (df.get(w) || 1)) * Math.log(1 + cm);
+  });
+  return [parseInt(m, 10), s];
+ }).sort((a, b) => b[1] - a[1]);
+ const [b1, b2] = [scores[0], scores[1] || [0, 0]];
+ if (!b1 || b1[1] < 2) return { m: 0, conf: 0 };
+ return { m: b1[0], conf: b1[1] / Math.max(b2[1], 0.01) };
+}
+function notesBlocksText(bs) {
+ return bs.map(b => b.heading ? b.text : String(b.html || '').replace(/<img[^>]*>/g, ' ').replace(/<[^>]+>/g, ' ')
+  .replace(/&[a-z#0-9]+;/gi, ' ')).join(' ');
+}
+
+// ---------- lectura de .docx (zip + WordprocessingML) ----------
+async function notesUnzip(buf) {
+ const dv = new DataView(buf);
+ let eocd = -1;
+ for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 65557); i--) {
+  if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+ }
+ if (eocd < 0) throw new Error('El archivo no es un .docx válido.');
+ const count = dv.getUint16(eocd + 10, true);
+ let off = dv.getUint32(eocd + 16, true);
+ const entries = {};
+ const dec = new TextDecoder();
+ for (let k = 0; k < count; k++) {
+  if (dv.getUint32(off, true) !== 0x02014b50) break;
+  const method = dv.getUint16(off + 10, true);
+  const csize = dv.getUint32(off + 20, true);
+  const usize = dv.getUint32(off + 24, true);
+  const nlen = dv.getUint16(off + 28, true), elen = dv.getUint16(off + 30, true), clen = dv.getUint16(off + 32, true);
+  const lho = dv.getUint32(off + 42, true);
+  const name = dec.decode(new Uint8Array(buf, off + 46, nlen));
+  entries[name] = { method, csize, usize, lho };
+  off += 46 + nlen + elen + clen;
+ }
+ return {
+  entries,
+  async bytes(name) {
+   const e = entries[name];
+   if (!e) return null;
+   const ln = dv.getUint16(e.lho + 26, true), le = dv.getUint16(e.lho + 28, true);
+   const data = new Uint8Array(buf, e.lho + 30 + ln + le, e.csize);
+   if (e.method === 0) return data;
+   if (e.method !== 8) throw new Error('Compresión no soportada en el .docx');
+   if (typeof DecompressionStream === 'undefined') throw new Error('Este dispositivo no puede descomprimir .docx (actualiza Android System WebView).');
+   const out = await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+   return new Uint8Array(out);
+  },
+  async text(name) {
+   const b = await this.bytes(name);
+   return b ? new TextDecoder('utf-8').decode(b) : null;
+  }
+ };
+}
+
+function notesXml(str) {
+ if (!str) return null;
+ const d = new DOMParser().parseFromString(str, 'application/xml');
+ return d.getElementsByTagName('parsererror').length ? null : d;
+}
+function nKids(el, name) { return el ? Array.from(el.childNodes).filter(n => n.nodeType === 1 && (!name || n.localName === name)) : []; }
+function nKid(el, name) { return nKids(el, name)[0] || null; }
+function nAttr(el, name) { return el ? (el.getAttribute('w:' + name) || el.getAttribute(name)) : null; }
+function nOn(el) { if (!el) return false; const v = nAttr(el, 'val'); return v === null || !/^(false|0|off|none)$/i.test(v); }
+function nDesc(el, name) { return el ? Array.from(el.getElementsByTagNameNS('*', name)) : []; }
+
+function notesBytesToB64(bytes) {
+ let s = '';
+ for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+ return btoa(s);
+}
+
+async function notesParseDocx(file) {
+ const zip = await notesUnzip(await file.arrayBuffer());
+ const doc = notesXml(await zip.text('word/document.xml'));
+ if (!doc) throw new Error('No encuentro el texto del documento (¿es un .docx de Word?).');
+
+ // Estilos: qué estilo es un título y de qué nivel
+ const headingOf = {};
+ const titleOf = {};
+ const styles = notesXml(await zip.text('word/styles.xml'));
+ if (styles) {
+  nDesc(styles, 'style').forEach(st => {
+   const id = nAttr(st, 'styleId');
+   const name = (nAttr(nKid(st, 'name'), 'val') || '').toLowerCase();
+   let lvl = 0;
+   const m = name.match(/(?:heading|t[íi]tulo|encabezado|titre|überschrift)\s*(\d)/);
+   if (m) lvl = parseInt(m[1], 10);
+   else if (/^(title|t[íi]tulo)$/.test(name)) lvl = 1;
+   const ol = nKid(nKid(st, 'pPr'), 'outlineLvl');
+   if (!lvl && ol) { const v = parseInt(nAttr(ol, 'val'), 10); if (v >= 0 && v < 6) lvl = v + 1; }
+   if (id && lvl) headingOf[id] = Math.min(lvl, 4);
+   if (id && /^(title|t[íi]tulo)$/.test(name)) titleOf[id] = true;
+  });
+ }
+
+ // Numeración: viñetas o listas numeradas
+ const numFmt = {};
+ const numbering = notesXml(await zip.text('word/numbering.xml'));
+ if (numbering) {
+  const abs = {};
+  nDesc(numbering, 'abstractNum').forEach(a => {
+   const lv = {};
+   nKids(a, 'lvl').forEach(l => { lv[nAttr(l, 'ilvl')] = nAttr(nKid(l, 'numFmt'), 'val') || 'bullet'; });
+   abs[nAttr(a, 'abstractNumId')] = lv;
+  });
+  nDesc(numbering, 'num').forEach(n => {
+   const a = abs[nAttr(nKid(n, 'abstractNumId'), 'val')];
+   if (a) numFmt[nAttr(n, 'numId')] = a;
+  });
+ }
+
+ // Imágenes
+ const images = {};
+ const rels = notesXml(await zip.text('word/_rels/document.xml.rels'));
+ let skippedImages = 0;
+ if (rels) {
+  for (const r of nDesc(rels, 'Relationship')) {
+   if (!/\/image$/.test(r.getAttribute('Type') || '') || r.getAttribute('TargetMode') === 'External') continue;
+   const target = (r.getAttribute('Target') || '').replace(/^\.?\//, '');
+   const path = target.startsWith('word/') ? target : 'word/' + target.replace(/^(\.\.\/)+/, '');
+   const e = zip.entries[path];
+   if (!e) continue;
+   if (e.usize > NOTES_MAX_IMAGE_BYTES) { images[r.getAttribute('Id')] = null; skippedImages++; continue; }
+   const ext = (path.split('.').pop() || '').toLowerCase();
+   const mime = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', bmp: 'image/bmp', webp: 'image/webp', svg: 'image/svg+xml' }[ext];
+   if (!mime) { images[r.getAttribute('Id')] = null; continue; }
+   try { images[r.getAttribute('Id')] = `data:${mime};base64,${notesBytesToB64(await zip.bytes(path))}`; }
+   catch (err) { images[r.getAttribute('Id')] = null; }
+  }
+ }
+
+ const blocks = [];
+ let list = null; // { tag, html }
+ const closeList = () => { if (list) { blocks.push({ html: `<${list.tag}>${list.html}</${list.tag}>` }); list = null; } };
+
+ const imgHtml = el => {
+  let h = '';
+  nDesc(el, 'blip').forEach(b => {
+   const id = b.getAttribute('r:embed') || b.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'embed');
+   if (id in images) h += images[id] ? `<img src="${images[id]}" alt="">` : '<span class="nt-img-skip">[imagen no incluida]</span>';
+  });
+  nDesc(el, 'imagedata').forEach(b => {
+   const id = b.getAttribute('r:id');
+   if (id && images[id]) h += `<img src="${images[id]}" alt="">`;
+  });
+  return h;
+ };
+
+ const runHtml = r => {
+  let t = '';
+  nKids(r).forEach(c => {
+   const ln = c.localName;
+   if (ln === 't') t += escapeHtml(c.textContent);
+   else if (ln === 'tab') t += ' &emsp;';
+   else if (ln === 'br' || ln === 'cr') t += '<br>';
+   else if (ln === 'noBreakHyphen') t += '‑';
+   else if (ln === 'sym') t += '•';
+   else if (ln === 'drawing' || ln === 'pict' || ln === 'object') t += imgHtml(c);
+  });
+  if (!t) return '';
+  const pr = nKid(r, 'rPr');
+  if (pr) {
+   if (nOn(nKid(pr, 'b'))) t = `<b>${t}</b>`;
+   if (nOn(nKid(pr, 'i'))) t = `<i>${t}</i>`;
+   const u = nKid(pr, 'u'); if (u && nAttr(u, 'val') !== 'none') t = `<u>${t}</u>`;
+   if (nOn(nKid(pr, 'strike'))) t = `<s>${t}</s>`;
+   const va = nAttr(nKid(pr, 'vertAlign'), 'val');
+   if (va === 'superscript') t = `<sup>${t}</sup>`; else if (va === 'subscript') t = `<sub>${t}</sub>`;
+   if (nKid(pr, 'highlight')) t = `<mark>${t}</mark>`;
+  }
+  return t;
+ };
+
+ const inlineHtml = p => nKids(p).map(c => {
+  const ln = c.localName;
+  if (ln === 'r') return runHtml(c);
+  if (['hyperlink', 'smartTag', 'ins', 'sdt', 'sdtContent', 'fldSimple', 'customXml'].includes(ln)) return inlineHtml(c);
+  return '';
+ }).join('');
+
+ const paraText = p => nDesc(p, 't').map(t => t.textContent).join('').trim();
+
+ const tableHtml = tbl => {
+  const rows = nKids(tbl, 'tr').map(tr => {
+   const cells = nKids(tr, 'tc').map(tc => {
+    const inner = nKids(tc).filter(x => x.localName === 'p' || x.localName === 'tbl')
+     .map(x => x.localName === 'tbl' ? tableHtml(x) : inlineHtml(x)).filter(Boolean).join('<br>');
+    const span = parseInt(nAttr(nKid(nKid(tc, 'tcPr'), 'gridSpan'), 'val'), 10);
+    return `<td${span > 1 ? ` colspan="${span}"` : ''}>${inner}</td>`;
+   }).join('');
+   return `<tr>${cells}</tr>`;
+  }).join('');
+  return `<div class="nt-table"><table>${rows}</table></div>`;
+ };
+
+ const walk = parent => nKids(parent).forEach(el => {
+  const ln = el.localName;
+  if (ln === 'sdt') { walk(nKid(el, 'sdtContent') || el); return; }
+  if (ln === 'tbl') { closeList(); blocks.push({ html: tableHtml(el) }); return; }
+  if (ln !== 'p') return;
+  const pPr = nKid(el, 'pPr');
+  const styleId = nAttr(nKid(pPr, 'pStyle'), 'val');
+  let lvl = headingOf[styleId] || 0;
+  const ol = nKid(pPr, 'outlineLvl');
+  if (!lvl && ol) { const v = parseInt(nAttr(ol, 'val'), 10); if (v >= 0 && v < 6) lvl = Math.min(v + 1, 4); }
+  const html = inlineHtml(el);
+  const text = paraText(el);
+  if (lvl && text) {
+   closeList();
+   blocks.push({ heading: lvl, text, html: escapeHtml(text), title: !!titleOf[styleId] });
+   return;
+  }
+  if (!html.replace(/<br>|&emsp;|\s/g, '')) { return; }
+  const numPr = nKid(pPr, 'numPr');
+  if (numPr) {
+   const numId = nAttr(nKid(numPr, 'numId'), 'val');
+   const ilvl = parseInt(nAttr(nKid(numPr, 'ilvl'), 'val'), 10) || 0;
+   if (numId && numId !== '0') {
+    const fmt = (numFmt[numId] && numFmt[numId][String(ilvl)]) || 'bullet';
+    const tag = fmt === 'bullet' || fmt === 'none' ? 'ul' : 'ol';
+    if (!list || list.tag !== tag) { closeList(); list = { tag, html: '' }; }
+    list.html += `<li class="nt-l${Math.min(ilvl, 4)}">${html}</li>`;
+    return;
+   }
+  }
+  closeList();
+  const jc = nAttr(nKid(pPr, 'jc'), 'val');
+  blocks.push({ html: `<p${jc === 'center' ? ' class="nt-center"' : ''}>${html}</p>` });
+ });
+
+ walk(nDesc(doc, 'body')[0]);
+ closeList();
+ return { blocks, skippedImages };
+}
+
+// Divide en un apunte por tema cuando el documento trae varios títulos «Tema 1», «Tema 2»…
+function notesSplit(blocks, fileName) {
+ const baseTitle = fileName.replace(/\.docx$/i, '').replace(/[_]+/g, ' ').trim();
+ const headings = blocks.filter(b => b.heading);
+ const build = (bs, title, module, order) => {
+  let n = 0;
+  const toc = [];
+  const html = bs.map(b => {
+   if (!b.heading) return b.html;
+   const id = `nt-h${order}-${n++}`;
+   toc.push({ lvl: b.heading, text: b.text, id });
+   return `<h${b.heading + 1} id="${id}">${b.html}</h${b.heading + 1}>`;
+  }).join('\n');
+  return { title, module, order, html, toc };
+ };
+ if (headings.length) {
+  // Nivel de corte: el título más alto que aparece al menos dos veces
+  const levels = [1, 2, 3, 4].filter(l => headings.filter(h => h.heading === l).length >= 2);
+  const top = levels.length ? levels[0] : Math.min(...headings.map(h => h.heading));
+  const sections = [];
+  let cur = { head: null, blocks: [] };
+  blocks.forEach(b => {
+   if (b.heading === top) { if (cur.head || cur.blocks.length) sections.push(cur); cur = { head: b, blocks: [b] }; }
+   else cur.blocks.push(b);
+  });
+  sections.push(cur);
+
+  // Modo secuencia: documentos con pestañas («Pestaña: 5. …») o con títulos «Módulo N».
+  // Dentro de cada módulo la numeración («Tema 1», «1.», …) vuelve a empezar: cada reinicio = siguiente módulo.
+  const max = getSubjectMaxModule(getCurrentSubjectConfig().id) || 99;
+  const TAB_RE = /^\W*pesta[ñn]a\s*:?\s*(\d{1,2})(?!\d)/i;
+  const MOD_RE = /\b(?:m[óo]dulo|module|unidad(?:\s+did[áa]ctica)?|ud)\.?\s*[-:#nº°]*\s*(\d{1,2})(?!\d)/i;
+  const TEMA_RE = /\btema\.?\s*[-:#nº°]*\s*(\d{1,2})(?!\d)/i;
+  const NUM_RE = /^\W*(\d{1,2})(?:\s*[.)\-–:]\s+|\s+)(?=\D)/;
+  const textOf = s => (s.head ? s.head.text : '');
+  const tabSeq = sections.map(s => textOf(s).match(TAB_RE)).filter(Boolean).map(m => parseInt(m[1], 10)).filter(n => n >= 1 && n <= max);
+  const hasModMarkers = sections.some(s => MOD_RE.test(textOf(s)));
+  if (tabSeq.length >= 2 || hasModMarkers) {
+   const out = [];
+   const intro = [];
+   let tabIdx = -1, module = 0, prev = 0;
+   const advance = () => { tabIdx++; module = tabIdx < tabSeq.length ? tabSeq[tabIdx] : Math.min(max, module + 1); };
+   sections.forEach(s => {
+    const t = textOf(s);
+    if (!s.head || TAB_RE.test(t)) { intro.push(...s.blocks); return; }
+    const mm = t.match(MOD_RE);
+    if (mm && parseInt(mm[1], 10) >= 1 && parseInt(mm[1], 10) <= max) {
+     module = parseInt(mm[1], 10);
+     const j = tabSeq.indexOf(module, Math.max(0, tabIdx));
+     if (j >= 0) tabIdx = j;
+     prev = 0;
+    } else {
+     const nm = t.match(TEMA_RE) || t.match(NUM_RE);
+     if (nm) {
+      const n = parseInt(nm[1], 10);
+      if (module === 0 || n <= prev) advance();
+      prev = n;
+     } else if (module === 0) { intro.push(...s.blocks); return; }
+    }
+    if (s.blocks.length <= 1) return; // título sin contenido (p. ej. «Módulo 3: Windows OS»)
+    out.push(build(s.blocks, t, module, out.length));
+   });
+   if (intro.length && intro.some(b => !b.heading)) out.unshift(build(intro, 'Índice y portada', 0, -1));
+   if (out.length) return out;
+  }
+
+  const fileModule = notesModuleFor(baseTitle, true);
+  // Por apartado: número explícito («Tema 5») o, si no, el tema cuyo contenido más se parece.
+  // Con poca seguridad, se queda en el tema del apartado anterior (los apuntes suelen ir en orden).
+  let carry = 0;
+  const secModules = sections.map(s => {
+   if (!s.head) return 0;
+   const explicit = notesDetectModule(s.head.text) || notesGuessModuleByName(s.head.text);
+   if (explicit) { carry = explicit; return explicit; }
+   const c = notesClassify(s.head.text, notesBlocksText(s.blocks));
+   if (c.m && (c.conf >= 1.1 || !carry)) { carry = c.m; return c.m; }
+   return carry;
+  });
+  const distinct = new Set(secModules.filter(Boolean));
+  if (sections.length >= 2 && distinct.size >= 2) {
+   const out = [];
+   let lastModule = 0;
+   sections.forEach((s, i) => {
+    const m = secModules[i];
+    if (m) lastModule = m;
+    const target = m || lastModule || fileModule;
+    if (!s.head && out.length === 0 && sections[i + 1]) { sections[i + 1].blocks = s.blocks.concat(sections[i + 1].blocks); return; }
+    out.push(build(s.blocks, s.head ? s.head.text : baseTitle, target, out.length));
+   });
+   return out;
+  }
+ }
+ const firstHeading = headings[0] ? headings[0].text : '';
+ const module = notesModuleFor(baseTitle, true) || notesDetectModule(firstHeading) ||
+  (c => (c.conf >= 1.2 ? c.m : 0))(notesClassify(`${baseTitle} ${firstHeading}`, notesBlocksText(blocks)));
+ return [build(blocks, baseTitle || firstHeading || 'Apuntes', module, 0)];
+}
+
+async function notesImportFiles(fileList) {
+ const files = Array.from(fileList || []);
+ if (!files.length || notesBusy) return;
+ notesBusy = true;
+ notesRender();
+ const owner = notesOwner();
+ const added = [];
+ const errors = [];
+ let skippedImages = 0;
+ for (const f of files) {
+  if (!/\.docx$/i.test(f.name)) { errors.push(`${f.name}: solo se admiten archivos .docx`); continue; }
+  try {
+   const parsed = await notesParseDocx(f);
+   skippedImages += parsed.skippedImages;
+   if (!parsed.blocks.length) { errors.push(`${f.name}: está vacío`); continue; }
+   const now = Date.now() + added.length;
+   notesSplit(parsed.blocks, f.name).forEach(part => {
+    added.push({ id: `nt_${now}_${Math.random().toString(36).slice(2, 8)}`, owner, fileName: f.name, addedAt: now, ...part });
+   });
+  } catch (e) {
+   errors.push(`${f.name}: ${e.message || e}`);
+  }
+ }
+ try {
+  if (added.length) await notesDbRun('readwrite', store => { added.forEach(d => store.put(d)); });
+ } catch (e) {
+  errors.push(`No se pudieron guardar: ${e.message || e}`);
+  added.length = 0;
+ }
+ notesBusy = false;
+ await notesLoad(true);
+ if (added.length) notesSelectedId = added[0].id;
+ notesRender();
+ if (typeof renderAppHome === 'function' && typeof isAppHomeOpen === 'function' && isAppHomeOpen()) renderAppHome();
+ const unassigned = added.filter(d => !d.module).length;
+ if (added.length) {
+  showToast(`📚 ${added.length} apunte${added.length > 1 ? 's' : ''} añadido${added.length > 1 ? 's' : ''}` +
+   (unassigned ? ` · ${unassigned} sin tema: elígelo arriba` : '') + (skippedImages ? ` · ${skippedImages} imagen(es) muy grandes omitidas` : ''), 5000);
+ }
+ if (errors.length) showToast('⚠️ ' + errors.join(' · '), 7000);
+}
+
+async function notesSetModule(id, module) {
+ const d = notesDocs.find(x => x.id === id);
+ if (!d) return;
+ d.module = parseInt(module, 10) || 0;
+ await notesDbRun('readwrite', store => { store.put(d); });
+ notesDocs.sort(notesCompare);
+ notesRender();
+ updateHintNotesButton();
+}
+
+async function notesRename(id) {
+ const d = notesDocs.find(x => x.id === id);
+ if (!d) return;
+ const v = window.prompt('Nuevo título del apunte', d.title);
+ if (v === null || !v.trim()) return;
+ d.title = v.trim().slice(0, 140);
+ await notesDbRun('readwrite', store => { store.put(d); });
+ notesRender();
+}
+
+async function notesDelete(id) {
+ const d = notesDocs.find(x => x.id === id);
+ if (!d) return;
+ const ok = await showConfirmDialog({ title: `¿Eliminar «${d.title}»?`, message: 'Se borrará este apunte de la app. Tu archivo .docx original no se toca.', confirmText: 'Eliminar apunte' });
+ if (!ok) return;
+ await notesDbRun('readwrite', store => { store.delete(id); });
+ if (notesSelectedId === id) notesSelectedId = null;
+ await notesLoad(true);
+ notesRender();
+ updateHintNotesButton();
+ if (typeof isAppHomeOpen === 'function' && isAppHomeOpen()) renderAppHome();
+}
+
+function notesSelect(id) {
+ notesSelectedId = id;
+ notesRender();
+ const r = document.getElementById('nt-reader');
+ if (r) r.scrollTop = 0;
+}
+
+function notesBackToList() {
+ notesSelectedId = null;
+ notesRender();
+}
+
+function notesJump(hid) {
+ const el = document.getElementById(hid);
+ if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function notesRender() {
+ const modal = document.getElementById('notes-modal');
+ if (!modal || modal.classList.contains('hidden')) return;
+ const cfg = getCurrentSubjectConfig();
+ document.getElementById('nt-sub').textContent = `${cfg.icon} ${cfg.shortName} · ${getUserProfile().userName}`;
+ const listEl = document.getElementById('nt-list');
+ const readerEl = document.getElementById('nt-reader');
+ const panel = modal.querySelector('.nt-panel');
+ const max = getSubjectMaxModule(cfg.id);
+
+ if (notesBusy) {
+  listEl.innerHTML = '<div class="nt-empty"><div class="nt-spin"></div>Leyendo tus apuntes…</div>';
+  readerEl.innerHTML = '';
+  panel.classList.remove('is-reading');
+  return;
+ }
+
+ if (!notesDocs.length) {
+  panel.classList.remove('is-reading');
+  listEl.innerHTML = '';
+  readerEl.innerHTML = `<div class="nt-empty nt-empty-big">
+   <div class="nt-empty-ic">📚</div>
+   <b>Aún no tienes apuntes de ${escapeHtml(cfg.shortName)}</b>
+   <p>Pulsa <b>«Añadir .docx»</b> y elige uno o varios archivos de Word. Se ordenan solos por ${cfg.id === 'aso' ? 'tema' : 'módulo'}:</p>
+   <ul>
+    <li>Por el nombre del archivo: <code>Tema 3 - DHCP.docx</code>, <code>M5_Protocolos.docx</code>…</li>
+    <li>Por sus títulos: si un mismo documento tiene «Tema 1», «Tema 2»… se divide en un apunte por tema.</li>
+    <li>Si no lo detecta, lo dejas en «Sin tema asignado» y lo eliges tú.</li>
+   </ul>
+   <p class="nt-muted">Se guardan solo en este dispositivo.</p>
+  </div>`;
+  return;
+ }
+
+ const groups = {};
+ notesDocs.forEach(d => { (groups[d.module || 0] = groups[d.module || 0] || []).push(d); });
+ const order = Object.keys(groups).map(Number).sort((a, b) => (a || 9999) - (b || 9999));
+ const covered = order.filter(m => m).length;
+ listEl.innerHTML = `<div class="nt-cover">${covered} de ${max} ${cfg.id === 'aso' ? 'temas' : 'módulos'} con apuntes</div>` + order.map(m => `
+  <div class="nt-group">
+   <div class="nt-group-head"><span class="nt-tag">${notesModuleTag(m)}</span><span>${escapeHtml(notesModuleLabel(m))}</span></div>
+   ${groups[m].map(d => `<button type="button" class="nt-item ${d.id === notesSelectedId ? 'is-on' : ''}" onclick="notesSelect('${d.id}')">
+     <span class="nt-item-title">${escapeHtml(d.title)}</span>
+     <span class="nt-item-sub">${escapeHtml(d.fileName)}</span>
+    </button>`).join('')}
+  </div>`).join('');
+
+ const d = notesDocs.find(x => x.id === notesSelectedId);
+ if (!d) {
+  panel.classList.remove('is-reading');
+  readerEl.innerHTML = '<div class="nt-empty">Elige un apunte de la lista para leerlo.</div>';
+  return;
+ }
+ panel.classList.add('is-reading');
+ const opts = ['<option value="0">Sin tema asignado</option>'];
+ for (let i = 1; i <= max; i++) opts.push(`<option value="${i}" ${d.module === i ? 'selected' : ''}>${escapeHtml(notesModuleLabel(i))}</option>`);
+ const toc = (d.toc || []).filter(h => h.lvl <= 3);
+ readerEl.innerHTML = `
+  <div class="nt-read-head">
+   <button type="button" class="nt-back" onclick="notesBackToList()">← Apuntes</button>
+   <h4 class="nt-read-title">${escapeHtml(d.title)}</h4>
+   <div class="nt-read-tools">
+    <select class="nt-select" aria-label="Tema del apunte" onchange="notesSetModule('${d.id}', this.value)">${opts.join('')}</select>
+    <button type="button" class="nt-btn" onclick="notesRename('${d.id}')">✏️ Renombrar</button>
+    <button type="button" class="nt-btn nt-btn-danger" onclick="notesDelete('${d.id}')">🗑️ Eliminar</button>
+   </div>
+  </div>
+  ${toc.length > 2 ? `<details class="nt-toc"><summary>Índice (${toc.length})</summary>${toc.map(h => `<button type="button" class="nt-toc-l${h.lvl}" onclick="notesJump('${h.id}')">${escapeHtml(h.text)}</button>`).join('')}</details>` : ''}
+  <article class="nt-doc">${d.html}</article>`;
+ const on = listEl.querySelector('.nt-item.is-on');
+ if (on) on.scrollIntoView({ block: 'nearest' });
+}
+
+async function toggleNotesModal(show, opts = {}) {
+ const modal = document.getElementById('notes-modal');
+ if (!modal) return;
+ if (!show) { modal.classList.add('hidden'); modal.classList.remove('flex'); return; }
+ modal.classList.remove('hidden');
+ modal.classList.add('flex');
+ await notesLoad();
+ if (opts.module) {
+  const first = notesDocs.find(x => x.module === opts.module);
+  notesSelectedId = first ? first.id : null;
+ } else if (!notesDocs.find(x => x.id === notesSelectedId)) {
+  notesSelectedId = null;
+ }
+ notesRender();
+}
+
+let notesHomeRefreshPending = false;
+function notesCountForCurrent() {
+ if (notesOwnerLoaded === notesOwner()) return notesDocs.length;
+ // Aún no cargados para este usuario/asignatura: se cargan y se repinta Inicio
+ if (!notesHomeRefreshPending) {
+  notesHomeRefreshPending = true;
+  notesLoad().then(() => {
+   notesHomeRefreshPending = false;
+   if (typeof isAppHomeOpen === 'function' && isAppHomeOpen()) renderAppHome();
+  });
+ }
+ return null;
+}
+
+function notesOpenForCurrentQuestion() {
+ try {
+  const st = getState();
+  const qId = st.filteredIds[st.currentIndex];
+  const q = getCurrentSubjectConfig().questions.find(x => x.id === qId);
+  toggleNotesModal(true, { module: q ? q.module : 0 });
+ } catch (e) { toggleNotesModal(true); }
+}
+
+async function updateHintNotesButton() {
+ const btn = document.getElementById('hint-notes-btn');
+ if (!btn) return;
+ try {
+  await notesLoad();
+  const st = getState();
+  const qId = st.filteredIds[st.currentIndex];
+  const q = getCurrentSubjectConfig().questions.find(x => x.id === qId);
+  const has = q && notesDocs.some(d => d.module === q.module);
+  btn.classList.toggle('hidden', !has);
+  if (has) btn.textContent = `📚 Ver mis apuntes del ${getCurrentSubjectConfig().id === 'aso' ? 'tema' : 'módulo'} ${q.module}`;
+ } catch (e) { btn.classList.add('hidden'); }
+}
+
+(function initNotesHooks() {
+ const hint = document.getElementById('hint-box');
+ if (hint && window.MutationObserver) {
+  new MutationObserver(() => { if (!hint.classList.contains('hidden')) updateHintNotesButton(); })
+   .observe(hint, { attributes: true, attributeFilter: ['class'] });
+ }
+ // Al cambiar de usuario o asignatura, recarga los apuntes para Inicio
+ if (typeof switchSubject === 'function') {
+  const base = switchSubject;
+  switchSubject = function () { const r = base.apply(this, arguments); notesLoad().then(() => { if (isAppHomeOpen()) renderAppHome(); }); return r; };
+ }
+ if (typeof switchUser === 'function') {
+  const baseU = switchUser;
+  switchUser = function () { const r = baseU.apply(this, arguments); notesLoad().then(() => { if (isAppHomeOpen()) renderAppHome(); }); return r; };
+ }
+})();
+
+</script>
+<script>
+// ============================================================================
+// NUEVA ASIGNATURA DESDE TUS APUNTES (beta)
+// Lee uno o varios .docx, saca los módulos de sus títulos, guarda los apuntes
+// ordenados y genera preguntas tipo test sin conexión a partir de:
+//  · definiciones «Concepto: explicación» y «El X es un/una …»
+//  · siglas «ABC (Algo Bonito Completo)»
+// La asignatura se guarda en este dispositivo (localStorage).
+// ============================================================================
+const SB_STORE_KEY = 'asir_custom_subjects_v1';
+const SB_ICONS = ['📘', '💻', '🔧', '🧩', '🗄️', '📡', '🧪', '🧠', '📐', '⚙️'];
+let sbDraft = null;   // { name, icon, saveNotes, analysis, files }
+let sbBusy = false;
+
+function sbLoadAll() {
+ try { const o = JSON.parse(localStorage.getItem(SB_STORE_KEY) || '{}'); return o && typeof o === 'object' ? o : {}; }
+ catch (e) { return {}; }
+}
+function sbIsCustom(sid) { return !!(SUBJECTS_DB[sid] && SUBJECTS_DB[sid].custom); }
+
+// ---------- utilidades de texto ----------
+const SB_GENERIC = new Set(('ejemplo|ejemplos|uso|usos|tipo|tipos|funcion|funciones|caracteristicas|caracteristica|nota|notas|importante|ojo|curiosidad|' +
+ 'ventaja|ventajas|desventaja|desventajas|problema|conexion|ubicacion|conecta|tecnologia|origen|compatibilidad|version|versiones|' +
+ 'formato|formatos|formula|regla|reglas|resumen|definicion|revolucion|refresco|dato clave|etiquetado|presion|analogia|objetivo|' +
+ 'cuidado|recuerda|consejo|consejos|conclusion|idea clave|clave|pros|contras|nivel|niveles|requisitos|pasos|paso|solucion|causa|causas|' +
+ 'consecuencia|consecuencias|proceso|procedimiento|descripcion|explicacion|detalle|detalles|nombre|fecha|autor|fuente|fuentes|observacion|' +
+ 'herramientas clave|tipos de pruebas|regla de oro|uso tipico|aplicacion|aplicaciones|ejemplo estrella|mision|truco|el truco|nota de tecnico|' +
+ 'la formula del rendimiento|formula del rendimiento|el secreto|secreto|cuidado|atencion|aviso|en resumen|por que').split('|').map(w => w.replace(/^(?:el|la|los|las) /, '')));
+
+function sbNorm(s) {
+ return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9ñ+#./ -]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function sbStripLead(t) {
+ return String(t || '')
+  .replace(/^[\s•●▪–—\-*·>]+/, '')
+  .replace(/^(?:[←-⯿☀-➿️‍⃣]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDC00-\uDFFF])+\s*/, '')
+  .trim();
+}
+function sbStripNum(t) {
+ return sbStripLead(t)
+  .replace(/^(?:bloque|tema|unidad(?:\s+did[áa]ctica)?|ud|m[óo]dulo|cap[íi]tulo|parte|lecci[óo]n|pesta[ñn]a)\s*:?\s*(?=\d|[IVX]{1,5}\b)/i, '')
+  .replace(/^(?:\d{1,3}(?:\.\d{1,3})*|[A-Za-z])\s*[.:)\-–](?:\s+|$)/, '')
+  .replace(/^(?:[IVX]{1,5})\s*[.:)\-–]\s+/, '')
+  .trim();
+}
+// Cómo escribe el texto cada palabra: siglas (CPU, NVMe) y nombres propios (Neumann).
+// Solo cuenta si esa palabra casi nunca aparece en minúsculas (así «PLACA» enfatizada no cuenta).
+let sbCaseForm = {};
+let sbLowWords = new Set();
+function sbLearnCase(texts) {
+ const forms = {}, low = {};
+ texts.forEach(t => {
+  const letters = t.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, '');
+  if (!letters || letters.replace(/[^A-ZÁÉÍÓÚÜÑ]/g, '').length / letters.length > 0.5) return; // texto todo en mayúsculas: no enseña nada
+  t.split(/(?<=[.:;!?¿¡(])\s+/).forEach(seg => {
+   (seg.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+/g) || []).forEach((w, i) => {
+    const k = w.toLowerCase();
+    if (w === k) { low[k] = (low[k] || 0) + 1; return; }
+    if (i === 0 && /^[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+$/.test(w)) return; // inicio de frase
+    forms[k] = forms[k] || {};
+    forms[k][w] = (forms[k][w] || 0) + 1;
+   });
+  });
+ });
+ sbCaseForm = {};
+ sbLowWords = new Set(Object.keys(low));
+ Object.keys(forms).forEach(k => {
+  const [best, n] = Object.entries(forms[k]).sort((a, b) => b[1] - a[1])[0];
+  const isAcr = /[A-ZÁÉÍÓÚÜÑ].*[A-ZÁÉÍÓÚÜÑ0-9]/.test(best) && best.length <= 8;
+  if ((low[k] || 0) === 0 && (isAcr || n >= 2) || n > 3 * (low[k] || 0) && n >= 3) sbCaseForm[k] = best;
+ });
+}
+function sbNiceCase(text) {
+ text = String(text || '').replace(/[\s.:;,]+$/, '').trim();
+ const letters = text.replace(/\([^)]*\)/g, ' ').replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, '');
+ const ups = letters.replace(/[^A-ZÁÉÍÓÚÜÑ]/g, '').length;
+ if (!letters.length || ups / letters.length < 0.7) return text;
+ const SMALL = new Set(['de', 'la', 'el', 'y', 'en', 'los', 'las', 'del', 'con', 'por', 'sin', 'un', 'una', 'al', 'lo', 'su', 'no', 'si', 'vs', 'o', 'a', 'e', 'que', 'es', 'tu', 'mi']);
+ const out = text.replace(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+/g, w => {
+  if (w !== w.toUpperCase() || !/[A-ZÁÉÍÓÚÜÑ]/.test(w)) return w; // ya viene con mayúsculas y minúsculas
+  const k = w.toLowerCase();
+  if (sbCaseForm[k]) return sbCaseForm[k];
+  if (w.length <= 3 && !SMALL.has(k) && !sbLowWords.has(k)) return w; // sigla corta (PSU, ADC…)
+  return k;
+ });
+ return out.replace(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/, c => c.toUpperCase());
+}
+function sbShort(text, max = 170) {
+ let t = String(text || '').trim();
+ const parts = t.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡(])/);
+ let s = parts[0];
+ if (s.length < 45 && parts[1]) s += ' ' + parts[1];
+ if (s.length > max) { s = s.slice(0, max); s = s.slice(0, Math.max(s.lastIndexOf(' '), max - 25)) + '…'; }
+ return s;
+}
+function sbEsc(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function sbMask(desc, term) {
+ const pieces = new Set();
+ const core = term.replace(/\([^)]*\)/g, ' ').trim();
+ if (core.length >= 3) pieces.add(core);
+ (term.match(/\(([^)]+)\)/g) || []).forEach(p => { const v = p.slice(1, -1).trim(); if (v.length >= 3) pieces.add(v); });
+ let out = desc;
+ [...pieces].sort((a, b) => b.length - a.length).forEach(p => { out = out.replace(new RegExp(`(^|[^\\wÁÉÍÓÚÑáéíóúñ])${sbEsc(p)}(?=$|[^\\wÁÉÍÓÚÑáéíóúñ])`, 'gi'), '$1____'); });
+ return out;
+}
+function sbShuffle(a) { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+
+// Elementos de texto (párrafos y viñetas con su nivel) de una lista de bloques
+function sbItems(blocks) {
+ const items = [];
+ let topic = '';
+ const box = document.createElement('div');
+ blocks.forEach(b => {
+  if (b.heading) { items.push({ heading: b.heading, text: b.text }); return; }
+  box.innerHTML = b.html;
+  const lis = box.querySelectorAll('li');
+  if (lis.length) {
+   lis.forEach(li => {
+    const m = (li.className || '').match(/nt-l(\d)/);
+    items.push({ text: li.textContent.replace(/\s+/g, ' ').trim(), level: m ? parseInt(m[1], 10) : 0, li: true });
+   });
+  } else if (!box.querySelector('table')) {
+   const t = box.textContent.replace(/\s+/g, ' ').trim();
+   if (t) items.push({ text: t, level: -1, li: false });
+  }
+ });
+ return items.filter(i => i.heading || i.text);
+}
+
+// ---------- análisis de los documentos ----------
+function sbSplitFile(file) {
+ const { blocks, name } = file;
+ const heads = blocks.filter(b => b.heading && !b.title);
+ const counts = {};
+ heads.forEach(h => { counts[h.heading] = (counts[h.heading] || 0) + 1; });
+ const L = [1, 2, 3, 4].find(l => counts[l] >= 2 && counts[l] <= 60) || null;
+ const baseName = name.replace(/\.docx$/i, '').replace(/[_]+/g, ' ').trim();
+ if (!L) return { modules: [{ name: sbNiceCase(sbStripNum(baseName) || baseName), unit: '', blocks }], intro: [] };
+ const modules = [];
+ const intro = [];
+ let unit = '';
+ let cur = null;
+ blocks.forEach(b => {
+  if (b.heading && (b.title || b.heading < L)) {
+   cur = null;
+   unit = sbNiceCase(sbStripNum(b.text) || b.text);
+   intro.push(b);
+   return;
+  }
+  if (b.heading === L) {
+   cur = { name: sbNiceCase(sbStripNum(b.text) || b.text), unit, blocks: [b] };
+   modules.push(cur);
+   return;
+  }
+  if (cur) cur.blocks.push(b); else intro.push(b);
+ });
+ return { modules: modules.filter(m => m.blocks.some(b => !b.heading)), intro };
+}
+
+function sbExtractDefs(items, modNum) {
+ const defs = [];
+ let topic = '';
+ const used = new Set();
+ const DEF_RE = /^(.{2,80}?)\s*:\s+(.{20,})$/;
+ const ES_RE = /^(?:(?:El|La|Los|Las|Un|Una)\s+)?([A-ZÁÉÍÓÚÑ0-9][^,.;:]{1,60}?)\s+(?:es|son)\s+((?:un|una|el|la|los|las|unos|unas)\s+.{20,})$/;
+ for (let i = 0; i < items.length; i++) {
+  const it = items[i];
+  if (it.heading) { topic = sbNiceCase(sbStripNum(it.text) || it.text); continue; }
+  if (used.has(i)) continue;
+  const text = sbStripLead(it.text);
+  let term = null, desc = null;
+  // «Concepto:» sin explicación y con explicación en las líneas siguientes (sub-viñetas o el párrafo siguiente)
+  if (/^[^:]{2,70}:$/.test(text)) {
+   const kids = [];
+   for (let j = i + 1; j < items.length; j++) {
+    const n = items[j];
+    if (n.heading) break;
+    const deeper = it.li ? (n.li && n.level > it.level) : (j === i + 1 && !/:$/.test(n.text) && !/^[^:]{2,80}:\s+\S/.test(sbStripLead(n.text)));
+    if (!deeper) break;
+    kids.push(j);
+    if (!it.li) break;
+   }
+   const kidDefs = kids.filter(j => /^[^:]{2,80}:\s+\S/.test(sbStripLead(items[j].text))).length;
+   if (kids.length && !(kids.length >= 2 && kidDefs >= kids.length / 2)) {
+    term = text.slice(0, -1);
+    desc = kids.map(j => sbStripLead(items[j].text)).join(' · ');
+    kids.forEach(j => used.add(j));
+   }
+  }
+  if (!term) {
+   const m = text.match(DEF_RE);
+   if (m && !/https?$/i.test(m[1])) { term = m[1]; desc = m[2]; }
+  }
+  if (!term && !it.li) {
+   const m = text.match(ES_RE);
+   if (m) { term = m[1]; desc = m[2].charAt(0).toUpperCase() + m[2].slice(1); }
+  }
+  if (!term) continue;
+  term = sbStripNum(term).replace(/\s+/g, ' ').trim();
+  desc = desc.replace(/\s+/g, ' ').trim();
+  const nt = sbNorm(term.replace(/\([^)]*\)/g, ''));
+  const words = term.split(/\s+/).length;
+  if (!nt || nt.length < 2 || words > 9 || /\?$/.test(term) || !/[A-Za-zÁÉÍÓÚÑáéíóúñ]/.test(term)) continue;
+  const ntBare = nt.replace(/^(?:el|la|los|las|un|una) /, '');
+  if (SB_GENERIC.has(nt) || SB_GENERIC.has(ntBare) || SB_GENERIC.has(sbNorm(term).replace(/^(?:el|la|los|las|un|una) /, ''))) continue;
+  if (/\((?:evoluci[oó]n|cables|resumen|historia)\)$/i.test(term)) continue;
+  if ((term.match(/\(/g) || []).length !== (term.match(/\)/g) || []).length) continue; // frase cortada
+  if (/^(en|para|por|con|si|cuando|como|seg[uú]n|aunque|pero|porque|es|son|esto|esta|este|eso|aqu[ií]|as[ií]|antes|despu[eé]s|ahora|tambi[eé]n|adem[aá]s)\b/i.test(term)) continue;
+  if (/\s(es|son|era|eran|tiene|tienen)\s/i.test(` ${term} `)) continue;
+  if (words <= 3 && /^(tipos?|ejemplos?|usos?|caracteristicas?|ventajas?|desventajas?|funcion(es)?|partes|niveles|pasos|herramientas)\b/.test(nt)) continue;
+  if (desc.length < 25 || desc.split(/\s+/).length < 4) continue;
+  defs.push({ term, desc, norm: nt, module: modNum, topic });
+ }
+ return defs;
+}
+
+function sbExtractAcronyms(text, modNum, out) {
+ const SKIP = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'y', 'e', 'of', 'the', 'and', 'for', 'a', 'en', 'para', 'por', 'o', 'to']);
+ const add = (acr, exp) => {
+  exp = exp.replace(/\s+/g, ' ').trim();
+  if (out.some(a => a.acr === acr)) return;
+  out.push({ acr, exp, module: modNum });
+ };
+ // ABC (Algo Bonito Completo)
+ const re1 = /(?:^|[^\wÁÉÍÓÚÑ])([A-Z][A-Za-z0-9\/\-&+]{1,9})\s*\(([^()]{6,70})\)/g;
+ let m;
+ while ((m = re1.exec(text))) {
+  const acr = m[1], exp = m[2].trim();
+  const ups = acr.replace(/[^A-Z]/g, '').length;
+  if (ups < 2 || ups / acr.replace(/[^A-Za-z]/g, '').length < 0.6) continue;
+  const ws = exp.split(/\s+/).filter(w => !SKIP.has(w.toLowerCase()));
+  const L2 = acr.replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 2);
+  if (ws.length < 2 || ws.slice(0, 2).map(w => (w[0] || '').toUpperCase()).join('') !== L2) continue;
+  if (/[$=\\]/.test(exp)) continue;
+  if (/\d/.test(exp) && !/[A-Za-z]{3}/.test(exp)) continue;
+  add(acr, exp);
+ }
+ // Algo Bonito Completo (ABC)
+ const re2 = /\(([A-Z][A-Z0-9]{1,6})\)/g;
+ while ((m = re2.exec(text))) {
+  const acr = m[1];
+  const before = text.slice(Math.max(0, m.index - 90), m.index).trim().split(/\s+/);
+  const letters = acr.replace(/[0-9]/g, '');
+  const picked = [];
+  let k = before.length - 1;
+  while (k >= 0 && picked.filter(w => !SKIP.has(w.toLowerCase())).length < letters.length) { picked.unshift(before[k]); k--; }
+  const sig = picked.filter(w => !SKIP.has(w.toLowerCase()));
+  if (sig.length !== letters.length) continue;
+  if (sig.map(w => (w.replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/, '')[0] || '').toUpperCase()).join('') !== letters.toUpperCase()) continue;
+  add(acr, picked.join(' ').replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/, ''));
+ }
+}
+
+function sbAnalyze(files) {
+ const box = document.createElement('div');
+ const texts = [];
+ files.forEach(f => f.blocks.forEach(b => { if (!b.heading) { box.innerHTML = b.html; box.querySelectorAll('li,p,td').forEach(e => texts.push(e.textContent)); } }));
+ sbLearnCase(texts);
+
+ const modules = [];
+ const intro = [];
+ files.forEach(f => {
+  const r = sbSplitFile(f);
+  r.modules.forEach(m => modules.push({ ...m, file: f.name }));
+  if (r.intro.some(b => !b.heading)) intro.push({ file: f.name, blocks: r.intro });
+ });
+ // Nombres repetidos: añadir la unidad
+ const seen = {};
+ modules.forEach(m => { const k = sbNorm(m.name); seen[k] = (seen[k] || 0) + 1; });
+ modules.forEach((m, i) => {
+  m.n = i + 1;
+  if (seen[sbNorm(m.name)] > 1 && m.unit) m.name = `${m.name} (${m.unit})`;
+  m.items = sbItems(m.blocks);
+  m.text = m.items.map(x => x.text).join(' ');
+ });
+
+ // Definiciones (sin repetir concepto) y siglas
+ let defs = [];
+ const termCount = {};
+ modules.forEach(m => sbExtractDefs(m.items, m.n).forEach(d => { termCount[d.norm] = (termCount[d.norm] || 0) + 1; defs.push(d); }));
+ const kept = new Set();
+ defs = defs.filter(d => {
+  if (termCount[d.norm] >= 3 || kept.has(d.norm)) return false;
+  kept.add(d.norm);
+  return true;
+ });
+ const acrs = [];
+ modules.forEach(m => sbExtractAcronyms(m.text, m.n, acrs));
+
+ const questions = sbBuildQuestions(modules, defs, acrs);
+ return { modules, intro, defs, acrs, questions };
+}
+
+// ---------- generación de preguntas ----------
+function sbBuildQuestions(modules, defs, acrs) {
+ const qs = [];
+ const modName = n => (modules[n - 1] || {}).name || `Módulo ${n}`;
+ const hintOf = (n, topic) => `Apuntes Mód. ${n} (${modName(n)}${topic && sbNorm(topic) !== sbNorm(modName(n)) ? ' › ' + topic : ''})`;
+ const allTerms = defs.map(d => d.term);
+ const pickOthers = (pool, n, avoid) => {
+  const out = [];
+  const seen = new Set(avoid.map(sbNorm));
+  for (const v of pool) {
+   const k = sbNorm(v);
+   if (!k || seen.has(k)) continue;
+   seen.add(k);
+   out.push(v);
+   if (out.length === n) break;
+  }
+  return out;
+ };
+ const termPool = d => {
+  const same = sbShuffle(defs.filter(x => x.module === d.module && x !== d).map(x => x.term));
+  const near = sbShuffle(defs.filter(x => Math.abs(x.module - d.module) <= 2 && x.module !== d.module).map(x => x.term));
+  return [...same, ...near, ...sbShuffle(allTerms)];
+ };
+ const descPool = d => {
+  const same = sbShuffle(defs.filter(x => x.module === d.module && x !== d));
+  const rest = sbShuffle(defs.filter(x => x.module !== d.module));
+  return [...same, ...rest].map(x => sbShort(sbMask(x.desc, x.term), 160));
+ };
+
+ // 1) Definición → concepto y concepto → definición (alternando)
+ defs.forEach((d, i) => {
+  const masked = sbMask(d.desc, d.term);
+  const where = d.topic ? `«${d.topic}»` : `«${modName(d.module)}»`;
+  if (i % 2 === 0 || masked.length > 260) {
+   const others = pickOthers(termPool(d), 3, [d.term]);
+   if (others.length < 3) return;
+   qs.push({ type: 'single', q: `En tus apuntes de ${where}, ¿a qué concepto corresponde esta descripción?\n«${sbShort(masked, 260)}»`,
+    opts: [d.term, ...others], ans: [0], module: d.module, topic: d.topic || modName(d.module),
+    exp: `${d.term}: ${d.desc}`.slice(0, 600), hint: `${hintOf(d.module, d.topic)}: busca «${d.term}».` });
+  } else {
+   const right = sbShort(masked, 160);
+   const others = pickOthers(descPool(d), 3, [right]);
+   if (others.length < 3) return;
+   qs.push({ type: 'single', q: `Según tus apuntes de ${where}, ¿qué describe correctamente «${d.term}»?`,
+    opts: [right, ...others], ans: [0], module: d.module, topic: d.topic || modName(d.module),
+    exp: `${d.term}: ${d.desc}`.slice(0, 600), hint: `${hintOf(d.module, d.topic)}.` });
+  }
+ });
+
+ // 2) Siglas
+ if (acrs.length >= 4) {
+  acrs.forEach(a => {
+   const others = pickOthers(sbShuffle(acrs.filter(x => x !== a).map(x => x.exp)), 3, [a.exp]);
+   if (others.length < 3) return;
+   qs.push({ type: 'single', q: `¿Qué significan las siglas ${a.acr}?`, opts: [a.exp, ...others], ans: [0],
+    module: a.module, topic: 'Siglas', exp: `${a.acr} = ${a.exp}.`, hint: `${hintOf(a.module, '')}: aparece como «${a.acr} (${a.exp})» o al revés.` });
+  });
+ }
+
+ // 3) Emparejar (4 conceptos del mismo módulo) y 4) ¿Cuáles pertenecen a este módulo?
+ modules.forEach(m => {
+  const md = defs.filter(d => d.module === m.n);
+  const usable = sbShuffle(md.filter(d => sbShort(d.desc, 400).length <= 400));
+  for (let g = 0; g + 4 <= usable.length && g < 8; g += 4) {
+   const grp = usable.slice(g, g + 4);
+   if (new Set(grp.map(d => d.norm)).size < 4) continue;
+   qs.push({ type: 'match', q: `Empareja cada descripción con su concepto (${m.name}).`,
+    choices: grp.map(d => d.term), pairs: grp.map(d => ({ prompt: sbShort(sbMask(d.desc, d.term), 130), ans: d.term })),
+    module: m.n, topic: m.name, exp: grp.map(d => `• ${d.term}: ${sbShort(d.desc, 200)}`).join('\n'), hint: `${hintOf(m.n, '')}.` });
+  }
+  if (md.length >= 2 && modules.length >= 3) {
+   const two = sbShuffle(md).slice(0, 2);
+   const modText = sbNorm(m.text);
+   const outsiders = sbShuffle(defs.filter(d => d.module !== m.n && Math.abs(d.module - m.n) >= 2 && !modText.includes(d.norm)));
+   const others = pickOthers(outsiders.map(d => d.term), 3, two.map(d => d.term));
+   if (others.length === 3) {
+    qs.push({ type: 'multi', select: 2, q: `¿Cuáles de estos conceptos se explican en «${m.name}»? (Elige dos.)`,
+     opts: [...two.map(d => d.term), ...others], ans: [0, 1], module: m.n, topic: m.name,
+     exp: two.map(d => `• ${d.term}: ${sbShort(d.desc, 200)}`).join('\n'), hint: `${hintOf(m.n, '')}.` });
+   }
+  }
+ });
+
+ // Orden por módulo y numeración
+ const order = { single: 0, multi: 1, match: 2 };
+ qs.sort((a, b) => a.module - b.module || (order[a.type] - order[b.type]));
+ // Opciones desordenadas (la correcta no siempre en la A)
+ qs.forEach(q => {
+  if (q.opts) {
+   const idx = sbShuffle(q.opts.map((_, i) => i));
+   const right = new Set(q.ans);
+   q.opts = idx.map(i => q.opts[i]);
+   q.ans = idx.map((i, k) => (right.has(i) ? k : -1)).filter(k => k >= 0);
+  }
+  if (q.choices) { q.choices = sbShuffle(q.choices); q.pairs = sbShuffle(q.pairs); }
+ });
+ return qs.map((q, i) => ({ id: i + 1, ...q, q: `${i + 1}. ${q.q}` }));
+}
+
+function sbBuildSubject(draft) {
+ const a = draft.analysis;
+ const name = draft.name.trim().slice(0, 60) || 'Mi asignatura';
+ const id = 'u_' + (fileSafeName(name, 'asig').slice(0, 18)) + '_' + Date.now().toString(36);
+ const moduleNames = {};
+ a.modules.forEach(m => { moduleNames[m.n] = `Módulo ${m.n}: ${m.name}`; });
+ const units = [...new Set(a.modules.map(m => m.unit).filter(Boolean))];
+ const catOf = m => (m.unit ? 'u' + (units.indexOf(m.unit) + 1) : 'mods');
+ const cheatSheet = a.modules.map(m => {
+  const md = a.defs.filter(d => d.module === m.n).slice(0, 10);
+  const ac = a.acrs.filter(x => x.module === m.n).slice(0, 6);
+  const lines = md.map(d => `• ${d.term}: ${sbShort(d.desc, 150)}`);
+  if (ac.length) lines.push('• Siglas: ' + ac.map(x => `${x.acr} = ${x.exp}`).join(' | '));
+  return lines.length ? { cat: catOf(m), term: m.name, mod: `Mód. ${m.n}`, desc: lines.join('\n') } : null;
+ }).filter(Boolean);
+ const cats = [{ id: 'all', label: 'Todas' }];
+ if (units.length) units.forEach((u, i) => cats.push({ id: 'u' + (i + 1), label: u.length > 26 ? u.slice(0, 25) + '…' : u }));
+ if (!units.length || a.modules.some(m => !m.unit)) cats.push({ id: 'mods', label: 'Módulos' });
+ return {
+  id, custom: true, createdAt: Date.now(), sourceFiles: draft.files.map(f => f.name),
+  shortName: name.length > 28 ? name.slice(0, 27) + '…' : name, fullName: `${name} (desde tus apuntes)`,
+  icon: draft.icon, hasStudiedScopeToggle: false,
+  defaultMaxModule: a.modules.length, maxAllModule: a.modules.length,
+  moduleNames, questions: a.questions, cheatSheet, cheatSheetCategories: cats
+ };
+}
+
+// Apuntes por módulo para «Mis apuntes»
+function sbBuildNotes(subject, analysis, owner) {
+ const now = Date.now();
+ const build = (bs, title, module, order) => {
+  let n = 0;
+  const toc = [];
+  const html = bs.map(b => {
+   if (!b.heading) return b.html;
+   const hid = `nt-h${order}-${n++}`;
+   toc.push({ lvl: b.heading, text: b.text, id: hid });
+   return `<h${b.heading + 1} id="${hid}">${b.html}</h${b.heading + 1}>`;
+  }).join('\n');
+  return { id: `nt_${now}_${order}_${Math.random().toString(36).slice(2, 7)}`, owner, fileName: '', addedAt: now, title, module, order, html, toc };
+ };
+ const out = analysis.modules.map((m, i) => ({ ...build(m.blocks, m.name, m.n, i), fileName: m.file }));
+ analysis.intro.forEach((it, i) => out.push({ ...build(it.blocks, `Índice y portada${analysis.intro.length > 1 ? ' · ' + it.file.replace(/\.docx$/i, '') : ''}`, 0, -1 - i), fileName: it.file }));
+ return out;
+}
+
+// ---------- interfaz ----------
+function sbEnsureStyles() {
+ if (document.getElementById('sb-styles')) return;
+ const st = document.createElement('style');
+ st.id = 'sb-styles';
+ st.textContent = `
+  #sb-modal { position: fixed; inset: 0; z-index: 59; align-items: center; justify-content: center; padding: 16px; background: rgba(2,6,23,.75); backdrop-filter: blur(4px); }
+  #sb-modal.hidden { display: none; } #sb-modal.flex { display: flex; }
+  #sb-modal .nt-panel { max-width: 820px; }
+  .sb-body { flex: 1; overflow-y: auto; padding: 18px 20px 24px; }
+  .sb-intro { max-width: 620px; margin: 24px auto; line-height: 1.55; }
+  .sb-intro h4 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+  .sb-intro ul { margin: 10px 0 16px 18px; list-style: disc; font-size: .92rem; }
+  .sb-intro li { margin: 4px 0; }
+  .sb-pick { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 14px; background: #0891b2; color: #fff; font-weight: 800; cursor: pointer; }
+  .sb-pick:hover { background: #06b6d4; }
+  .sb-muted { font-size: .8rem; opacity: .65; }
+  .sb-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .sb-row label { font-size: .78rem; font-weight: 700; opacity: .75; width: 100%; }
+  .sb-name { flex: 1; min-width: 220px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(100,116,139,.4); background: transparent; color: inherit; font-size: .95rem; font-weight: 700; }
+  .sb-icons { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sb-ic { width: 40px; height: 40px; border-radius: 12px; font-size: 1.25rem; border: 1px solid rgba(100,116,139,.3); cursor: pointer; background: transparent; }
+  .sb-ic.is-on { border-color: #06b6d4; background: rgba(6,182,212,.15); }
+  .sb-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 6px 0 16px; }
+  .sb-stat { border: 1px solid rgba(100,116,139,.3); border-radius: 14px; padding: 10px 12px; text-align: center; }
+  .sb-stat b { display: block; font-size: 1.35rem; font-weight: 800; color: #06b6d4; }
+  .sb-stat span { font-size: .75rem; opacity: .7; }
+  .sb-mods { border: 1px solid rgba(100,116,139,.3); border-radius: 14px; overflow: hidden; margin-bottom: 16px; }
+  .sb-mod { display: flex; align-items: center; gap: 10px; padding: 8px 12px; font-size: .86rem; border-top: 1px solid rgba(100,116,139,.18); }
+  .sb-mod:first-child { border-top: 0; }
+  .sb-mod-n { font-family: ui-monospace, monospace; font-size: .75rem; color: #06b6d4; background: rgba(6,182,212,.12); border-radius: 8px; padding: 2px 7px; flex-shrink: 0; }
+  .sb-mod-name { flex: 1; min-width: 0; }
+  .sb-mod-unit { display: block; font-size: .7rem; opacity: .55; }
+  .sb-mod-q { font-size: .75rem; opacity: .7; flex-shrink: 0; }
+  .sb-mod-q.is-zero { color: #f59e0b; opacity: 1; }
+  .sb-sample { border: 1px dashed rgba(100,116,139,.4); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; font-size: .86rem; white-space: pre-line; }
+  .sb-sample ol { list-style: upper-alpha; margin: 6px 0 0 20px; white-space: normal; }
+  .sb-sample li.ok { color: #10b981; font-weight: 700; }
+  .sb-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 14px; position: sticky; bottom: -24px; padding: 12px 0 14px; background: #fff; box-shadow: 0 -10px 14px -6px rgba(0,0,0,.12); }
+  .dark .sb-actions { background: #0b1222; box-shadow: 0 -10px 14px -6px rgba(0,0,0,.6); }
+  .sb-check { display: flex; align-items: center; gap: 8px; font-size: .86rem; margin-bottom: 8px; }
+  .home-builder { position: relative; }
+  .home-builder .home-builder-badge { position: absolute; top: 10px; right: 12px; font-size: .62rem; font-weight: 800; letter-spacing: .06em; padding: 2px 7px; border-radius: 999px; background: rgba(168,85,247,.18); color: #c084fc; }
+  .home-del-subj { display: block; margin: 8px auto 0; font-size: .78rem; opacity: .7; text-decoration: underline; background: none; color: inherit; cursor: pointer; }
+  .home-del-subj:hover { opacity: 1; color: #f43f5e; }
+ `;
+ document.head.appendChild(st);
+}
+function sbEnsureModal() {
+ sbEnsureStyles();
+ if (document.getElementById('sb-modal')) return;
+ const m = document.createElement('div');
+ m.id = 'sb-modal';
+ m.className = 'hidden';
+ m.innerHTML = `
+  <div class="nt-panel" role="dialog" aria-modal="true" aria-labelledby="sb-title">
+   <div class="nt-head">
+    <div><h3 id="sb-title">✨ Nueva asignatura desde tus apuntes</h3><p>Beta · Nodo crea los módulos y las preguntas a partir de tus .docx, sin internet</p></div>
+    <div class="nt-head-actions"><button type="button" class="nt-close" onclick="toggleSubjectBuilder(false)" aria-label="Cerrar">✕</button></div>
+   </div>
+   <div class="sb-body" id="sb-body"></div>
+   <input id="sb-file" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple class="hidden" onchange="sbPickFiles(this.files); this.value='';">
+  </div>`;
+ document.body.appendChild(m);
+}
+
+function toggleSubjectBuilder(show) {
+ sbEnsureModal();
+ const m = document.getElementById('sb-modal');
+ if (show) {
+  if (!sbBusy) sbDraft = null;
+  sbRender();
+  m.classList.remove('hidden'); m.classList.add('flex');
+ } else {
+  m.classList.add('hidden'); m.classList.remove('flex');
+ }
+}
+function isSubjectBuilderOpen() { const m = document.getElementById('sb-modal'); return !!(m && !m.classList.contains('hidden')); }
+
+function sbRender() {
+ const body = document.getElementById('sb-body');
+ if (!body) return;
+ if (sbBusy) { body.innerHTML = `<div class="sb-intro"><h4>⏳ Leyendo tus apuntes…</h4><p class="sb-muted">Buscando títulos, definiciones y siglas.</p></div>`; return; }
+ if (!sbDraft) {
+  body.innerHTML = `
+   <div class="sb-intro">
+    <h4>Crea una asignatura con tus propios apuntes</h4>
+    <p>Elige uno o varios archivos de Word (.docx). Nodo:</p>
+    <ul>
+     <li>usa los <b>títulos</b> del documento como <b>módulos</b> (Título 1, Título 2…);</li>
+     <li>guarda los apuntes ordenados en <b>Mis apuntes</b>;</li>
+     <li>genera preguntas tipo test con tus <b>definiciones</b> («Concepto: explicación») y tus <b>siglas</b> («SAI (Sistema de Alimentación Ininterrumpida)»).</li>
+    </ul>
+    <label class="sb-pick" for="sb-file">📄 Elegir apuntes (.docx)</label>
+    <p class="sb-muted" style="margin-top:14px">Antes de crearla verás cuántos módulos y preguntas salen. Todo se queda en este dispositivo.</p>
+   </div>`;
+  return;
+ }
+ const a = sbDraft.analysis;
+ const perMod = {};
+ a.questions.forEach(q => { perMod[q.module] = (perMod[q.module] || 0) + 1; });
+ const samples = [a.questions.find(q => q.type === 'single' && /corresponde/.test(q.q)), a.questions.find(q => q.type === 'single' && /describe/.test(q.q)), a.questions.find(q => /siglas/.test(q.q))].filter(Boolean);
+ const sampleHtml = q => `<div class="sb-sample"><b>${escapeHtml(q.q.replace(/^\d+\.\s*/, ''))}</b><ol>${q.opts.map((o, i) => `<li class="${q.ans.includes(i) ? 'ok' : ''}">${escapeHtml(o)}</li>`).join('')}</ol><div class="sb-muted" style="margin-top:6px">Mód. ${q.module} · las opciones se barajan al estudiar</div></div>`;
+ body.innerHTML = `
+  <div class="sb-row"><label for="sb-name">Nombre de la asignatura</label>
+   <input id="sb-name" class="sb-name" maxlength="60" value="${escapeHtml(sbDraft.name)}" oninput="sbDraft.name=this.value">
+  </div>
+  <div class="sb-row"><label>Icono</label><div class="sb-icons">${SB_ICONS.map(ic => `<button type="button" class="sb-ic ${ic === sbDraft.icon ? 'is-on' : ''}" onclick="sbDraft.icon='${ic}'; sbRender();">${ic}</button>`).join('')}</div></div>
+  <div class="sb-stats">
+   <div class="sb-stat"><b>${a.modules.length}</b><span>módulos</span></div>
+   <div class="sb-stat"><b>${a.questions.length}</b><span>preguntas</span></div>
+   <div class="sb-stat"><b>${a.defs.length}</b><span>definiciones</span></div>
+   <div class="sb-stat"><b>${a.acrs.length}</b><span>siglas</span></div>
+  </div>
+  ${a.questions.length < 4 ? `<p style="color:#f59e0b;font-weight:700;margin-bottom:12px">⚠️ Salen muy pocas preguntas. Funciona mejor con apuntes que tengan títulos y definiciones del tipo «Concepto: explicación».</p>` : ''}
+  <div class="sb-muted" style="margin-bottom:6px">Módulos detectados (de los títulos de ${escapeHtml(sbDraft.files.map(f => f.name).join(', '))})</div>
+  <div class="sb-mods">${a.modules.map(m => `<div class="sb-mod"><span class="sb-mod-n">M${m.n}</span><span class="sb-mod-name">${escapeHtml(m.name)}${m.unit ? `<span class="sb-mod-unit">${escapeHtml(m.unit)}</span>` : ''}</span><span class="sb-mod-q ${perMod[m.n] ? '' : 'is-zero'}">${perMod[m.n] || 0} preg.</span></div>`).join('')}</div>
+  ${samples.length ? `<div class="sb-muted" style="margin-bottom:6px">Ejemplos de preguntas generadas</div>${samples.map(sampleHtml).join('')}` : ''}
+  <label class="sb-check"><input type="checkbox" ${sbDraft.saveNotes ? 'checked' : ''} onchange="sbDraft.saveNotes=this.checked"> Guardar también los apuntes en «Mis apuntes», ordenados por módulo</label>
+  <div class="sb-actions">
+   <label class="nt-btn" for="sb-file">↺ Elegir otros archivos</label>
+   <button type="button" class="nt-btn nt-btn-primary" ${a.questions.length < 4 ? 'disabled style="opacity:.5"' : ''} onclick="sbCreate()">✅ Crear asignatura</button>
+  </div>`;
+}
+
+async function sbPickFiles(fileList) {
+ const files = Array.from(fileList || []).filter(f => /\.docx$/i.test(f.name));
+ if (!files.length) { showToast('⚠️ Elige archivos .docx de Word'); return; }
+ sbBusy = true;
+ sbRender();
+ const parsed = [];
+ const errors = [];
+ for (const f of files) {
+  try {
+   const p = await notesParseDocx(f);
+   if (p.blocks.length) parsed.push({ name: f.name, blocks: p.blocks });
+   else errors.push(`${f.name}: está vacío`);
+  } catch (e) { errors.push(`${f.name}: ${e.message || e}`); }
+ }
+ sbBusy = false;
+ if (!parsed.length) { sbDraft = null; sbRender(); showToast('⚠️ ' + (errors.join(' · ') || 'No se pudo leer'), 6000); return; }
+ let analysis;
+ try { analysis = sbAnalyze(parsed); }
+ catch (e) { sbDraft = null; sbRender(); showToast('⚠️ No pude analizar los apuntes: ' + (e.message || e), 6000); return; }
+ const base = parsed[0].name.replace(/\.docx$/i, '').replace(/[_]+/g, ' ')
+  .replace(/\s*[-–—]\s*(apuntes?|temario|resumen)(\s+(completos?|finales?|de\s+clase))?\s*$/i, '')
+  .replace(/^\s*(apuntes?|temario|resumen)\s*(de\s+|[:\-–]\s*)?/i, '').replace(/\s*\(\d+\)\s*$/, '').trim();
+ sbDraft = { name: base || 'Mi asignatura', icon: SB_ICONS[0], saveNotes: true, analysis, files: parsed.map(p => ({ name: p.name })) };
+ sbRender();
+ if (errors.length) showToast('⚠️ ' + errors.join(' · '), 6000);
+}
+
+async function sbCreate() {
+ if (!sbDraft || sbBusy) return;
+ const subject = sbBuildSubject(sbDraft);
+ const all = sbLoadAll();
+ all[subject.id] = subject;
+ try { localStorage.setItem(SB_STORE_KEY, JSON.stringify(all)); }
+ catch (e) { showToast('⚠️ No hay espacio para guardar la asignatura en este dispositivo.', 6000); return; }
+ SUBJECTS_DB[subject.id] = subject;
+ sbSyncSelects();
+ let notesSaved = 0;
+ if (sbDraft.saveNotes) {
+  try {
+   const docs = sbBuildNotes(subject, sbDraft.analysis, `${getUserProfile().id}|${subject.id}`);
+   await notesDbRun('readwrite', store => { docs.forEach(d => store.put(d)); });
+   notesSaved = docs.length;
+  } catch (e) { showToast('⚠️ La asignatura se creó, pero no pude guardar los apuntes: ' + (e.message || e), 6000); }
+ }
+ sbDraft = null;
+ toggleSubjectBuilder(false);
+ switchSubject(subject.id);
+ if (typeof isAppHomeOpen === 'function' && isAppHomeOpen()) renderAppHome();
+ showToast(`✨ «${subject.shortName}» creada: ${subject.questions.length} preguntas en ${subject.maxAllModule} módulos` + (notesSaved ? ` · ${notesSaved} apuntes guardados` : ''), 6000);
+}
+
+async function sbDeleteSubject(sid) {
+ const s = SUBJECTS_DB[sid];
+ if (!s || !s.custom) return;
+ const ok = await showConfirmDialog({ title: `¿Eliminar «${s.shortName}»?`, message: 'Se borrarán la asignatura, sus preguntas, tu progreso en ella y sus apuntes guardados en la app. Tus archivos .docx originales no se tocan.', confirmText: 'Eliminar asignatura' });
+ if (!ok) return;
+ Object.values(appStore.users || {}).forEach(u => {
+  if (u.activeSubject === sid) u.activeSubject = 'aso';
+  if (u.subjects) delete u.subjects[sid];
+  if (u.sessions) delete u.sessions[sid];
+ });
+ const all = sbLoadAll();
+ delete all[sid];
+ localStorage.setItem(SB_STORE_KEY, JSON.stringify(all));
+ try {
+  await notesDbRun('readwrite', store => new Promise(res => {
+   const req = store.openCursor();
+   req.onsuccess = () => { const c = req.result; if (!c) { res(); return; } if (String(c.value.owner || '').endsWith('|' + sid)) c.delete(); c.continue(); };
+   req.onerror = () => res();
+  }));
+ } catch (e) { /* sin apuntes */ }
+ switchSubject('aso');
+ delete SUBJECTS_DB[sid];
+ sbSyncSelects();
+ saveState();
+ renderCustomHeaderDropdowns();
+ if (typeof isAppHomeOpen === 'function' && isAppHomeOpen()) renderAppHome();
+ showToast(`🗑️ «${s.shortName}» eliminada`);
+}
+
+// Añade las asignaturas creadas a los desplegables fijos (nuevo usuario, ajustes…)
+function sbSyncSelects() {
+ ['new-user-subject-select', 'app-default-subject-select'].concat(Array.from(document.querySelectorAll('select')).filter(s => s.querySelector('option[value="aso"]') && s.querySelector('option[value="cyberops"]')).map(s => s.id)).forEach(id => {
+  const sel = id && document.getElementById(id);
+  if (!sel) return;
+  sel.querySelectorAll('option[data-custom]').forEach(o => { if (!SUBJECTS_DB[o.value]) o.remove(); });
+  Object.values(SUBJECTS_DB).filter(s => s.custom).forEach(s => {
+   if (sel.querySelector(`option[value="${s.id}"]`)) return;
+   const o = document.createElement('option');
+   o.value = s.id; o.dataset.custom = '1'; o.textContent = `${s.icon} ${s.shortName}`;
+   sel.appendChild(o);
+  });
+ });
+}
+function sbInit() { sbEnsureStyles(); sbSyncSelects(); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sbInit); else sbInit();
 
 </script>
 </body>

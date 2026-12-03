@@ -139,7 +139,13 @@ public class MainActivity extends Activity {
                 Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
                 intent.setType("*/*");
-                startActivityForResult(Intent.createChooser(intent, "Seleccionar archivo de respaldo"),
+                boolean multiple = fileChooserParams != null
+                        && fileChooserParams.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE;
+                if (multiple) intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                String[] accept = fileChooserParams != null ? fileChooserParams.getAcceptTypes() : null;
+                boolean docx = accept != null && java.util.Arrays.toString(accept).contains("docx");
+                startActivityForResult(Intent.createChooser(intent,
+                                docx ? "Seleccionar apuntes (.docx)" : "Seleccionar archivo de respaldo"),
                         FILE_CHOOSER_REQUEST_CODE);
                 return true;
             }
@@ -470,8 +476,14 @@ public class MainActivity extends Activity {
         if (requestCode == FILE_CHOOSER_REQUEST_CODE) {
             if (filePathCallback == null) return;
             Uri[] results = null;
-            if (resultCode == Activity.RESULT_OK && data != null && data.getData() != null) {
-                results = new Uri[]{data.getData()};
+            if (resultCode == Activity.RESULT_OK && data != null) {
+                if (data.getClipData() != null && data.getClipData().getItemCount() > 0) {
+                    int n = data.getClipData().getItemCount();
+                    results = new Uri[n];
+                    for (int i = 0; i < n; i++) results[i] = data.getClipData().getItemAt(i).getUri();
+                } else if (data.getData() != null) {
+                    results = new Uri[]{data.getData()};
+                }
             }
             filePathCallback.onReceiveValue(results);
             filePathCallback = null;
