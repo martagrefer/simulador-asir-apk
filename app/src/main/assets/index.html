@@ -679,6 +679,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
   .home-pick-txt small { font-size: .75rem; opacity: .8; }
   .home-pick-ok { font-weight: 800; }
   .home-pick-new { justify-content: center; border: 1px dashed rgba(255,255,255,.35); font-weight: 700; font-size: .85rem; }
+  .home-hero-btns { display: flex; gap: 8px; flex-shrink: 0; }
   .home-gear { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.3); border-radius: 14px; width: 46px; height: 46px; font-size: 1.35rem; flex-shrink: 0; transition: background .15s ease, transform .12s ease; }
   .home-gear:hover { background: rgba(255,255,255,.28); }
   .home-gear:active { transform: scale(.95); }
@@ -736,6 +737,64 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
   .dark .home-plan-pill.is-fail { color: #fda4af; }
   .home-plan-go { font-weight: 800; opacity: .55; font-size: .9rem; }
   .home-plan-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  /* v2.10: Planificación de la asignatura */
+  .home-sched { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; border-radius: 20px; padding: 14px 16px; color: inherit;
+   background: rgba(var(--pA-500r, 6, 182, 212),.08); border: 1px solid rgba(var(--pA-500r, 6, 182, 212),.3); transition: transform .12s ease, border-color .15s ease; }
+  .home-sched:hover { border-color: var(--pA-500, #06b6d4); }
+  .home-sched:active { transform: scale(.985); }
+  .home-sched:focus-visible { outline: 2px solid var(--pA-500, #06b6d4); outline-offset: 2px; }
+  .home-sched-days { flex: none; min-width: 64px; text-align: center; padding: 6px 8px; border-radius: 14px; background: var(--pA-600, #0891b2); color: #fff; line-height: 1.05; }
+  .home-sched-days b { display: block; font-size: 1.45rem; font-weight: 800; }
+  .home-sched-days small { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; opacity: .9; }
+  .home-sched-days.is-none { background: rgba(var(--pN-500r, 100, 116, 139),.18); color: inherit; font-size: 1.6rem; padding: 8px; }
+  .home-sched-txt { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+  .home-sched-txt b { font-size: 1rem; }
+  .home-sched-txt > span { font-size: .82rem; opacity: .78; }
+  .home-sched-go { font-weight: 800; font-size: .85rem; color: var(--pA-700, #0e7490); white-space: nowrap; }
+  .dark .home-sched-go { color: var(--pA-300, #67e8f9); }
+  .pl-sec { border-radius: 16px; padding: 14px; background: var(--pN-50, #f8fafc); border: 1px solid var(--pN-200, #e2e8f0); }
+  .dark .pl-sec { background: rgba(var(--pN-800r, 30, 41, 59),.4); border-color: var(--pN-800, #1e293b); }
+  .pl-sec h4 { font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; color: var(--pN-600, #475569); display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .dark .pl-sec h4 { color: var(--pN-300, #cbd5e1); }
+  .pl-sec h4 small { font-size: .72rem; font-weight: 600; text-transform: none; letter-spacing: 0; opacity: .8; }
+  .pl-date { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .pl-date input { padding: 8px 10px; border-radius: 12px; border: 1px solid var(--pN-300, #cbd5e1); background: #fff; color: inherit; font-weight: 700; }
+  .dark .pl-date input { background: var(--pN-900, #0f172a); border-color: var(--pN-700, #334155); color-scheme: dark; }
+  .pl-count { font-size: .9rem; font-weight: 700; }
+  .pl-note { font-size: .8rem; opacity: .78; line-height: 1.45; margin-top: 8px; }
+  .pl-bar { height: 8px; border-radius: 99px; background: rgba(var(--pN-500r, 100, 116, 139),.22); overflow: hidden; margin: 6px 0 2px; }
+  .pl-bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--pA-500, #06b6d4), #10b981); }
+  .pl-week { border-radius: 14px; padding: 10px 12px; background: #fff; border: 1px solid var(--pN-200, #e2e8f0); }
+  .dark .pl-week { background: var(--pN-900, #0f172a); border-color: var(--pN-800, #1e293b); }
+  .pl-week + .pl-week { margin-top: 8px; }
+  .pl-week.is-now { border: 2px solid var(--pA-500, #06b6d4); }
+  .pl-week.is-late { border-color: rgba(244,63,94,.5); }
+  .pl-week-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: .8rem; font-weight: 800; margin-bottom: 6px; }
+  .pl-week-h span { font-weight: 600; opacity: .7; font-size: .74rem; }
+  .pl-week-now { font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: 2px 7px; border-radius: 999px; background: var(--pA-500, #06b6d4); color: #fff; margin-left: 6px; }
+  .pl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pl-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 5px 10px; border-radius: 10px; font-size: .8rem; font-weight: 600; color: inherit;
+   background: rgba(var(--pA-500r, 6, 182, 212),.1); border: 1px solid rgba(var(--pA-500r, 6, 182, 212),.25); text-align: left; }
+  .pl-chip:hover { border-color: var(--pA-500, #06b6d4); }
+  .pl-chip b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .74rem; color: var(--pA-700, #0e7490); flex: none; }
+  .dark .pl-chip b { color: var(--pA-300, #67e8f9); }
+  .pl-chip em { font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pl-chip.is-review { background: rgba(var(--pB-500r, 99, 102, 241),.1); border-color: rgba(var(--pB-500r, 99, 102, 241),.28); }
+  .pl-topics { display: flex; flex-direction: column; gap: 6px; max-height: 340px; overflow-y: auto; padding-right: 2px; }
+  .pl-topic { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: #fff; border: 1px solid var(--pN-200, #e2e8f0); cursor: pointer; }
+  .dark .pl-topic { background: var(--pN-900, #0f172a); border-color: var(--pN-800, #1e293b); }
+  .pl-topic.is-done { background: rgba(16,185,129,.08); border-color: rgba(16,185,129,.35); }
+  .pl-topic input { width: 20px; height: 20px; accent-color: #10b981; flex: none; }
+  .pl-topic-name { flex: 1; min-width: 0; font-size: .86rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pl-topic-name b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .74rem; color: var(--pA-700, #0e7490); margin-right: 6px; }
+  .dark .pl-topic-name b { color: var(--pA-300, #67e8f9); }
+  .pl-topic.is-done .pl-topic-name { opacity: .75; }
+  .pl-auto { font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; padding: 2px 7px; border-radius: 999px; background: rgba(16,185,129,.16); color: #047857; flex: none; }
+  .dark .pl-auto { color: #6ee7b7; }
+  .pl-btn { padding: 7px 12px; border-radius: 12px; font-size: .8rem; font-weight: 700; background: rgba(var(--pN-500r, 100, 116, 139),.14); color: inherit; }
+  .pl-btn:hover { background: rgba(var(--pN-500r, 100, 116, 139),.24); }
+  .pl-btn.is-primary { background: var(--pA-600, #0891b2); color: #fff; }
+  .pl-btn.is-primary:hover { background: var(--pA-500, #06b6d4); }
  
   /* ---------- Mis apuntes ---------- */
   .home-notes { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 16px 18px; border-radius: 20px;
@@ -1897,6 +1956,18 @@ html[data-pal="grafito"].dark{--pA-400:#d4d4d8;--pA-300:#e4e4e7;--pA-600:#52525b
   </div>
  </div>
 
+ <!-- v2.10: Planificación de la asignatura (fecha de examen, temas estudiados y plan por semanas) -->
+ <div id="planner-modal" role="dialog" aria-modal="true" aria-labelledby="planner-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl">
+   <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+    <h3 id="planner-title" class="text-lg font-bold">🗓️ Planificación</h3>
+    <button type="button" aria-label="Cerrar" onclick="togglePlannerModal(false)" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+   </div>
+   <div id="planner-body" class="p-5 overflow-y-auto space-y-4"></div>
+  </div>
+ </div>
 
  <!-- MODAL: Help & Complete User Guide -->
  <div id="help-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
@@ -1924,6 +1995,22 @@ html[data-pal="grafito"].dark{--pA-400:#d4d4d8;--pA-300:#e4e4e7;--pA-600:#52525b
  <div class="p-4 rounded-2xl bg-gradient-to-r from-cyan-500/10 to-indigo-500/10 border border-cyan-500/30">
  <p class="font-semibold text-slate-900 dark:text-white mb-1">👋 ¡Bienvenido/a a Nodo for ASIR, tu app de estudio de 2º ASIR!</p>
  <p class="text-xs text-slate-600 dark:text-slate-300">Esta herramienta funciona 100% en tu navegador sin necesidad de conexión ni servidores externos. Todo tu progreso se guarda automáticamente en local en tu dispositivo.</p>
+ </div>
+
+ <!-- v2.10: Planificación y paletas -->
+ <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+ <div class="p-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 space-y-1.5">
+ <h4 class="font-bold text-slate-900 dark:text-white">🗓️ Planificación del examen (Inicio de cada asignatura)</h4>
+ <ul class="list-disc pl-4 text-xs space-y-1">
+ <li>Pon la <strong>fecha del examen</strong> y verás cuántos días te quedan.</li>
+ <li>Marca los temas que ya has estudiado. También se marcan <strong>solos</strong> cuando en prácticas y simulacros llegas al <strong>75 % de acierto</strong> en un tema (con al menos la mitad de sus preguntas corregidas).</li>
+ <li>Los temas pendientes se reparten <strong>por semanas</strong> hasta el examen. Si quedan 3 semanas o más, la última es de repaso y simulacros. Toca un tema para practicarlo.</li>
+ </ul>
+ </div>
+ <div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 space-y-1.5">
+ <h4 class="font-bold text-slate-900 dark:text-white">🎨 Paletas de colores</h4>
+ <p class="text-xs">En <strong>⚙️ Ajustes → Experiencia</strong> puedes elegir entre 10 paletas (Menta, Turquesa, Océano, Lavanda…). Funcionan en modo claro y oscuro. El verde, el rojo y el ámbar siguen marcando aciertos, fallos y avisos.</p>
+ </div>
  </div>
 
  <!-- Grid of Sections -->
@@ -19043,6 +19130,227 @@ function renderReviewPanel() {
   </div>`;
 }
 
+// ============================================================================
+// v2.10: PLANIFICACIÓN DE LA ASIGNATURA — fecha de examen, temas estudiados
+// (a mano o solos al llegar al 75 %) y reparto por semanas de los pendientes.
+// Se guarda en el perfil de la asignatura: sp.planner = { examDate, studied }
+// ============================================================================
+const PLAN_AUTO_PCT = 75;
+function plGet() {
+ const sp = getSubjProfile();
+ if (!sp.planner || typeof sp.planner !== 'object') sp.planner = { examDate: '', studied: {} };
+ if (!sp.planner.studied || typeof sp.planner.studied !== 'object') sp.planner.studied = {};
+ return sp.planner;
+}
+function plIsStudied(pl, m) { const s = pl.studied[m]; return !!(s && !s.off); }
+// Para marcarlo solo hace falta haber corregido al menos la mitad de sus preguntas (mínimo 3)
+function plMinEval(total) { return Math.min(total, Math.max(3, Math.ceil(total * 0.5))); }
+function plMeetsAuto(r) { return r.pct !== null && r.pct >= PLAN_AUTO_PCT && r.evaluated >= plMinEval(r.total); }
+function plSortMods(mods) { return mods.slice().sort((a, b) => String(a.module).localeCompare(String(b.module), undefined, { numeric: true })); }
+function plAutoSync() {
+ const pl = plGet();
+ const added = [];
+ computeModuleReview().forEach(r => {
+  const s = pl.studied[r.module];
+  if (s && !s.off) return;
+  // Si lo desmarcaste a mano, solo vuelve a marcarse con respuestas posteriores
+  if (s && s.off && !(r.lastTs > (Date.parse(s.at) || 0))) return;
+  if (plMeetsAuto(r)) {
+   pl.studied[r.module] = { at: new Date().toISOString(), auto: true, pct: r.pct };
+   added.push(r);
+  }
+ });
+ return added;
+}
+function plToday() { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+function plParse(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+function plDaysLeft(pl) { const d = plParse(pl.examDate); return d ? Math.round((d - plToday()) / 86400000) : null; }
+function plFmt(d) { return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }).replace('.', ''); }
+
+// Reparte los temas pendientes (en orden) entre las semanas que quedan; si quedan
+// 3 semanas o más, la última se reserva para repaso general y simulacros.
+function plSchedule(pl, mods) {
+ const days = plDaysLeft(pl);
+ const pending = plSortMods(mods).filter(r => !plIsStudied(pl, r.module));
+ if (days === null || days <= 0) return { days, pending, weeks: [] };
+ const today = plToday();
+ const W = Math.ceil(days / 7);
+ const S = Math.max(1, W - (W >= 3 ? 1 : 0));
+ const weeks = [];
+ for (let i = 0; i < W; i++) {
+  const start = new Date(today); start.setDate(start.getDate() + i * 7);
+  const end = new Date(today); end.setDate(end.getDate() + Math.min(i * 7 + 6, days - 1));
+  weeks.push({ i, start, end, topics: [] });
+ }
+ pending.forEach((r, k) => { weeks[Math.floor(k * S / pending.length)].topics.push(r); });
+ return { days, pending, weeks };
+}
+
+let plToastQueue = [];
+let plToastTimer = null;
+const _plBaseRecordQuestionEvaluation = recordQuestionEvaluation;
+recordQuestionEvaluation = function(qId, scoreOrBool) {
+ const out = _plBaseRecordQuestionEvaluation.apply(this, arguments);
+ try {
+  const added = plAutoSync();
+  if (added.length) {
+   plToastQueue.push(...added);
+   clearTimeout(plToastTimer);
+   plToastTimer = setTimeout(() => {
+    const list = plToastQueue; plToastQueue = [];
+    showToast(list.length === 1
+     ? `✅ ${reviewModuleTag(list[0].module)} ${list[0].name}: marcado como estudiado (${formatPctEs(list[0].pct)})`
+     : `✅ Temas ${list.map(r => reviewModuleTag(r.module)).join(', ')} marcados como estudiados (≥ ${PLAN_AUTO_PCT}%)`, 5000);
+    const pm = document.getElementById('planner-modal');
+    if (pm && !pm.classList.contains('hidden')) renderPlanner();
+   }, 400);
+  }
+ } catch (e) { /* la planificación nunca debe romper la corrección */ }
+ return out;
+};
+
+function plRefresh() {
+ saveState();
+ renderPlanner();
+ if (isAppHomeOpen()) renderAppHome();
+}
+function plToggle(m, on) {
+ const pl = plGet();
+ pl.studied[m] = on ? { at: new Date().toISOString(), auto: false } : { off: true, at: new Date().toISOString() };
+ plRefresh();
+}
+function plSetDate(v) {
+ const pl = plGet();
+ pl.examDate = plParse(v) ? v : '';
+ plRefresh();
+}
+function plPickDate() {
+ const i = document.getElementById('pl-date-in');
+ if (!i) return;
+ try { if (typeof i.showPicker === 'function') { i.showPicker(); return; } } catch (e) { /* sigue abajo */ }
+ i.style.cssText = ''; i.focus(); i.click();
+}
+function plPractice(m) { togglePlannerModal(false); rvPracticeModule(m); }
+function plReview() { togglePlannerModal(false); appHomeGo('exam'); }
+
+function togglePlannerModal(show) {
+ const m = document.getElementById('planner-modal');
+ if (!m) return;
+ if (!show) { m.classList.add('hidden'); m.classList.remove('flex'); return; }
+ if (plAutoSync().length) saveState();
+ renderPlanner();
+ m.classList.remove('hidden');
+ m.classList.add('flex');
+}
+
+function plCountText(d) {
+ if (d === null) return 'Sin fecha de examen';
+ if (d < 0) return `El examen fue hace ${-d} día${d === -1 ? '' : 's'}`;
+ if (d === 0) return '¡El examen es hoy! Mucha suerte 💪';
+ const w = Math.ceil(d / 7);
+ return `Faltan ${d} día${d === 1 ? '' : 's'} · ${w} semana${w === 1 ? '' : 's'} de estudio`;
+}
+
+function renderPlanner() {
+ const box = document.getElementById('planner-body');
+ if (!box) return;
+ const cfg = getCurrentSubjectConfig();
+ const pl = plGet();
+ const mods = plSortMods(computeModuleReview());
+ const done = mods.filter(r => plIsStudied(pl, r.module)).length;
+ const sch = plSchedule(pl, mods);
+ const d = sch.days;
+ const title = document.getElementById('planner-title');
+ if (title) title.textContent = `🗓️ Planificación · ${cfg.shortName}`;
+ const unit = cfg.id === 'aso' ? 'tema' : 'módulo';
+
+ const chip = r => `<button type="button" class="pl-chip" onclick="plPractice(${escapeHtml(JSON.stringify(r.module))})" title="Practicar este ${unit}"><b>${reviewModuleTag(r.module)}</b><em>${escapeHtml(r.name)}</em>${r.pct !== null ? `<span class="home-plan-pill ${r.pct >= PLAN_AUTO_PCT ? 'is-ok' : 'is-warn'}">${formatPctEs(r.pct)}</span>` : ''}</button>`;
+ let weeksHtml;
+ if (d === null) weeksHtml = `<p class="pl-note">Pon arriba la fecha del examen y te repartiré por semanas los ${sch.pending.length} ${unit}s que te quedan por estudiar.</p>`;
+ else if (d <= 0) weeksHtml = `<p class="pl-note">${d === 0 ? 'Hoy toca examen: repasa tus fallos y las chuletas, sin empezar temas nuevos.' : 'Si tienes otra convocatoria, cambia la fecha y se rehace el plan.'}</p>`;
+ else if (!sch.pending.length) weeksHtml = `<p class="pl-note">🎉 Tienes todos los ${unit}s marcados como estudiados. Hasta el examen toca repasar: simulacros y tus fallos.</p>
+   <div class="pl-chips" style="margin-top:8px"><button type="button" class="pl-chip is-review" onclick="plReview()">📝 Hacer un simulacro</button></div>`;
+ else weeksHtml = sch.weeks.map(w => {
+   const range = w.start.getTime() === w.end.getTime() ? plFmt(w.start) : `${plFmt(w.start)} – ${plFmt(w.end)}`;
+   const body = w.topics.length
+    ? `<div class="pl-chips">${w.topics.map(chip).join('')}</div>`
+    : `<div class="pl-chips"><button type="button" class="pl-chip is-review" onclick="plReview()">🔁 Repaso general y simulacros</button></div>`;
+   return `<div class="pl-week ${w.i === 0 ? 'is-now' : ''}">
+    <div class="pl-week-h"><b>Semana ${w.i + 1}${w.i === 0 ? '<span class="pl-week-now">Ahora</span>' : ''}</b><span>${escapeHtml(range)}</span></div>
+    ${body}
+   </div>`;
+  }).join('') + `<p class="pl-note">El plan se reajusta solo: lo que marques como estudiado sale del reparto y lo que no te dé tiempo pasa a las semanas siguientes.</p>`;
+
+ const topicsHtml = mods.length ? mods.map(r => {
+  const on = plIsStudied(pl, r.module);
+  const s = pl.studied[r.module];
+  const need = plMinEval(r.total);
+  const pill = r.pct === null
+   ? '<span class="home-plan-pill">Sin evaluar</span>'
+   : (!on && r.pct >= PLAN_AUTO_PCT && r.evaluated < need
+    ? `<span class="home-plan-pill is-ok">${formatPctEs(r.pct)} · ${r.evaluated}/${need} corregidas</span>`
+    : `<span class="home-plan-pill ${r.pct >= PLAN_AUTO_PCT ? 'is-ok' : 'is-warn'}">${formatPctEs(r.pct)}</span>`);
+  return `<label class="pl-topic ${on ? 'is-done' : ''}">
+   <input type="checkbox" ${on ? 'checked' : ''} onchange="plToggle(${escapeHtml(JSON.stringify(r.module))}, this.checked)" aria-label="Marcar ${escapeHtml(reviewModuleTag(r.module))} como estudiado">
+   <span class="pl-topic-name"><b>${reviewModuleTag(r.module)}</b>${escapeHtml(r.name)}</span>
+   ${on && s && s.auto ? '<span class="pl-auto" title="Marcado solo al llegar al 75 % de acierto">auto</span>' : ''}${pill}
+  </label>`;
+ }).join('') : `<p class="pl-note">Esta asignatura aún no tiene ${unit}s con preguntas.</p>`;
+
+ box.innerHTML = `
+  <section class="pl-sec">
+   <h4>📅 Fecha del examen</h4>
+   <div class="pl-date">
+    <input type="date" id="pl-date-in" value="${escapeHtml(pl.examDate || '')}" min="${getTodayDateStr()}" onchange="plSetDate(this.value)" aria-label="Fecha del examen"${pl.examDate ? '' : ' style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none"'}>
+    ${pl.examDate ? '' : '<button type="button" class="pl-btn is-primary" onclick="plPickDate()">📅 Elegir fecha</button>'}
+    <span class="pl-count">${escapeHtml(plCountText(d))}</span>
+    ${pl.examDate ? '<button type="button" class="pl-btn" onclick="plSetDate(\'\')">Quitar fecha</button>' : ''}
+   </div>
+  </section>
+  <section class="pl-sec">
+   <h4>🗂️ Plan por semanas <small>${sch.pending.length} pendiente${sch.pending.length === 1 ? '' : 's'}</small></h4>
+   ${weeksHtml}
+  </section>
+  <section class="pl-sec">
+   <h4>✅ ${unit === 'tema' ? 'Temas' : 'Módulos'} estudiados <small>${done}/${mods.length}</small></h4>
+   <div class="pl-bar" role="progressbar" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="${mods.length}"><span style="width:${mods.length ? (done / mods.length * 100) : 0}%"></span></div>
+   <p class="pl-note" style="margin:4px 0 10px">Márcalos a mano o deja que se marquen solos: cuando en prácticas y simulacros llegas al ${PLAN_AUTO_PCT}% de acierto en un ${unit} (con al menos la mitad de sus preguntas corregidas).</p>
+   <div class="pl-topics">${topicsHtml}</div>
+  </section>`;
+}
+
+function plannerHomeCardHtml() {
+ const pl = plGet();
+ if (plAutoSync().length) saveState();
+ const mods = computeModuleReview();
+ const total = mods.length;
+ const done = mods.filter(r => plIsStudied(pl, r.module)).length;
+ const sch = plSchedule(pl, mods);
+ const d = sch.days;
+ let daysBox, title, sub;
+ if (d === null) {
+  daysBox = '<span class="home-sched-days is-none" aria-hidden="true">🗓️</span>';
+  title = 'Planifica tu examen';
+  sub = `Pon la fecha y te reparto los temas por semanas · ${done}/${total} estudiados`;
+ } else if (d < 0) {
+  daysBox = '<span class="home-sched-days is-none" aria-hidden="true">🏁</span>';
+  title = 'Examen pasado';
+  sub = '¿Tienes otra convocatoria? Cambia la fecha y se rehace el plan';
+ } else {
+  daysBox = `<span class="home-sched-days"><b>${d}</b><small>${d === 1 ? 'día' : 'días'}</small></span>`;
+  title = d === 0 ? '¡Hoy es el examen! 💪' : `Examen el ${plFmt(plParse(pl.examDate))}`;
+  const wk = sch.weeks[0];
+  sub = `${done}/${total} estudiados` + (d === 0 ? ' · ¡Mucha suerte!'
+   : (wk && wk.topics.length ? ` · Esta semana: ${wk.topics.map(r => reviewModuleTag(r.module)).join(', ')}` : ' · Toca repasar con simulacros'));
+ }
+ return `<button type="button" class="home-sched" onclick="appHomeGo('planner')">
+   ${daysBox}
+   <span class="home-sched-txt"><b>${escapeHtml(title)}</b><span>${escapeHtml(sub)}</span>
+    <span class="home-progress"><span style="width:${total ? (done / total * 100) : 0}%"></span></span></span>
+   <span class="home-sched-go">${d === null ? 'Planificar →' : 'Ver plan →'}</span>
+  </button>`;
+}
+
 const _baseRenderUserProfileModal = renderUserProfileModal;
 renderUserProfileModal = function() {
  _baseRenderUserProfileModal();
@@ -19630,6 +19938,7 @@ function appHomeGo(action) {
  if (action === 'notes') { toggleNotesModal(true); return; }
  if (action === 'builder') { toggleSubjectBuilder(true); return; }
  if (action === 'settings') { toggleAppSettingsModal(true); return; }
+ if (action === 'planner') { togglePlannerModal(true); return; }
  if (action === 'help') { toggleHelpModal(true); return; }
  // Selector propio dentro de Inicio (el desplegable de la cabecera queda tapado por Inicio
  // y además se cerraba al instante con el mismo toque)
@@ -19755,7 +20064,7 @@ function renderAppHome() {
       <button type="button" class="home-chip ${appHomePicker === 'user' ? 'is-open' : ''}" onclick="appHomeGo('user')" aria-expanded="${appHomePicker === 'user'}">👤 Cambiar usuario ${appHomePicker === 'user' ? '▴' : '▾'}</button>
      </div>
     </div>
-    <button type="button" class="home-gear" onclick="appHomeGo('settings')" aria-label="${IS_ANDROID_APP ? 'Ajustes de la app' : 'Ajustes'}">⚙️</button>
+    <span class="home-hero-btns"><button type="button" class="home-gear" onclick="toggleTheme(); this.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙'" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">${document.documentElement.classList.contains('dark') ? '☀️' : '🌙'}</button><button type="button" class="home-gear" onclick="appHomeGo('settings')" aria-label="${IS_ANDROID_APP ? 'Ajustes de la app' : 'Ajustes'}">⚙️</button></span>
    </div>
    ${appHomePickerHtml()}
    <div class="home-goal">
@@ -19781,6 +20090,7 @@ function renderAppHome() {
     <span class="home-continue-text"><b>${inExam ? 'Continuar simulacro' : 'Continuar donde lo dejaste'}</b><span>${escapeHtml(st.sessionLabel || '')} · ${answered}/${st.sessionIds.length} respondidas</span>
      <span class="home-progress"><span style="width:${pctSess}%"></span></span></span>
    </button>` : ''}
+  ${plannerHomeCardHtml()}
   <div class="home-plan">
    <div class="home-plan-head">
     <span>📅 Plan de repaso de hoy</span>
@@ -19829,6 +20139,8 @@ function apkHandleBack() {
  }
  const settings = document.getElementById('app-settings-modal');
  if (settings && !settings.classList.contains('hidden')) { toggleAppSettingsModal(false); return true; }
+ const plannerM = document.getElementById('planner-modal');
+ if (plannerM && !plannerM.classList.contains('hidden')) { togglePlannerModal(false); return true; }
  const ids = ['app-confirm-modal', 'exhibit-zoom-modal', 'import-backup-modal', 'submit-exam-modal', 'confirm-modal',
   'setup-modal', 'nav-modal', 'module-stats-modal', 'user-profile-modal', 'cheatsheet-modal', 'help-modal', 'tour-card'];
  if (ids.some(id => { const m = document.getElementById(id); return m && !m.classList.contains('hidden'); })) {
@@ -19942,6 +20254,7 @@ document.addEventListener('keydown', (e) => {
   toggleCheatSheetModal(false);
   toggleHelpModal(false);
   toggleAppSettingsModal(false);
+  togglePlannerModal(false);
   if (isTourOpen) endInteractiveTour(true);
   closeSetupModal();
   toggleNavModal(false);
@@ -19970,7 +20283,7 @@ document.addEventListener('keydown', (e) => {
  const openModalIds = [
   'setup-modal', 'nav-modal', 'module-stats-modal', 'user-profile-modal',
   'cheatsheet-modal', 'help-modal', 'submit-exam-modal', 'import-backup-modal',
-  'confirm-modal', 'exhibit-zoom-modal', 'app-confirm-modal', 'app-settings-modal'
+  'confirm-modal', 'exhibit-zoom-modal', 'app-confirm-modal', 'app-settings-modal', 'planner-modal'
  ];
  if (openModalIds.some(id => {
   const el = document.getElementById(id);
@@ -21932,7 +22245,7 @@ function renderSubjectsHome() {
       <button type="button" class="home-chip ${appHomePicker === 'user' ? 'is-open' : ''}" onclick="appHomeGo('user')" aria-expanded="${appHomePicker === 'user'}">👤 ${escapeHtml(up.userName)} · Cambiar usuario ${appHomePicker === 'user' ? '▴' : '▾'}</button>
      </div>
     </div>
-    <button type="button" class="home-gear" onclick="appHomeGo('settings')" aria-label="${IS_ANDROID_APP ? 'Ajustes de la app' : 'Ajustes'}">⚙️</button>
+    <span class="home-hero-btns"><button type="button" class="home-gear" onclick="toggleTheme(); this.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙'" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">${document.documentElement.classList.contains('dark') ? '☀️' : '🌙'}</button><button type="button" class="home-gear" onclick="appHomeGo('settings')" aria-label="${IS_ANDROID_APP ? 'Ajustes de la app' : 'Ajustes'}">⚙️</button></span>
    </div>
    ${appHomePicker === 'user' ? appHomePickerHtml() : ''}
   </div>
