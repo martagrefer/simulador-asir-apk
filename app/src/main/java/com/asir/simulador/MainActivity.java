@@ -48,6 +48,8 @@ public class MainActivity extends Activity {
     static final String ACTION_PLAN = "com.asir.simulador.ACTION_PLAN";
     static final String ACTION_FAILS = "com.asir.simulador.ACTION_FAILS";
     static final String ACTION_EXAM50 = "com.asir.simulador.ACTION_EXAM50";
+    static final String ACTION_UPDATE = "com.asir.simulador.ACTION_UPDATE";
+    private static final String KEY_NOTIF_ASKED = "notif_permission_asked";
 
     private static final int FILE_CHOOSER_REQUEST_CODE = 1001;
     private static final int NOTIF_PERMISSION_REQUEST_CODE = 1002;
@@ -59,6 +61,7 @@ public class MainActivity extends Activity {
     private UpdateManager updateManager;
     private ValueCallback<Uri[]> filePathCallback;
     private boolean pageReady = false;
+    private boolean pendingUpdateCheck = false; // abierta desde la notificación de actualización
     private final List<String> pendingJs = new ArrayList<>();
 
     /** Intercepta las descargas blob: del simulador (exportaciones .json/.md) y las entrega a Android. */
@@ -125,7 +128,8 @@ public class MainActivity extends Activity {
                     pageReady = true;
                     for (String js : pendingJs) view.evaluateJavascript(js, null);
                     pendingJs.clear();
-                    updateManager.autoCheck(); // ¿hay versión nueva publicada?
+                    if (pendingUpdateCheck) { pendingUpdateCheck = false; updateManager.check(true); }
+                    else updateManager.autoCheck(); // ¿hay versión nueva publicada?
                 }, 600);
             }
         });
@@ -154,6 +158,18 @@ public class MainActivity extends Activity {
         webView.loadUrl("file:///android_asset/index.html");
         handleIntent(getIntent());
         ReminderScheduler.schedule(this); // por si se actualizó la app o cambió la hora
+        UpdateCheckReceiver.schedule(this); // comprobación diaria de actualizaciones (12:00)
+        askNotificationPermissionOnce();
+    }
+
+    /** Android 13+: pide una vez el permiso de notificaciones (avisos de actualización y recordatorio). */
+    private void askNotificationPermissionOnce() {
+        if (Build.VERSION.SDK_INT < 33) return;
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) return;
+        android.content.SharedPreferences p = ReminderScheduler.prefs(this);
+        if (p.getBoolean(KEY_NOTIF_ASKED, false)) return;
+        p.edit().putBoolean(KEY_NOTIF_ASKED, true).apply();
+        requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, NOTIF_PERMISSION_REQUEST_CODE);
     }
 
     @Override
@@ -179,6 +195,11 @@ public class MainActivity extends Activity {
             runJs("apkRunAction('fails')");
         } else if (ACTION_EXAM50.equals(action)) {
             runJs("apkRunAction('exam50')");
+        } else if (ACTION_UPDATE.equals(action)) {
+            // Desde la notificación: muestra el aviso de la versión nueva con su botón de descarga
+            if (pageReady && updateManager != null) updateManager.check(true);
+            else pendingUpdateCheck = true;
+            setIntent(new Intent(this, MainActivity.class).setAction(Intent.ACTION_MAIN));
         } else if (Intent.ACTION_VIEW.equals(action) || Intent.ACTION_SEND.equals(action)) {
             Uri uri = Intent.ACTION_VIEW.equals(action) ? intent.getData() : intent.getParcelableExtra(Intent.EXTRA_STREAM);
             if (uri == null) return;

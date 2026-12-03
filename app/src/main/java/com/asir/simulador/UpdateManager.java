@@ -79,35 +79,14 @@ final class UpdateManager {
         new Thread(() -> {
             JSONObject res;
             try {
-                HttpURLConnection c = (HttpURLConnection) new URL(
-                        "https://api.github.com/repos/" + repo + "/releases/latest").openConnection();
-                c.setConnectTimeout(10000);
-                c.setReadTimeout(15000);
-                c.setRequestProperty("Accept", "application/vnd.github+json");
-                c.setRequestProperty("User-Agent", "NodoASIR-Android");
-                int code = c.getResponseCode();
-                if (code == 404) {
+                JSONObject rel = fetchLatest(activity);
+                if (rel == null) {
                     res = result("none", null, null, null, current, manual); // aún no hay ninguna Release
-                } else if (code != 200) {
-                    res = result("error", null, null, null, current, manual);
                 } else {
-                    JSONObject rel = new JSONObject(readAll(c.getInputStream()));
-                    String tag = rel.optString("tag_name", "");
-                    String version = tag.replaceFirst("^[vV]", "");
-                    String notes = rel.optString("body", "");
-                    String apkUrl = null;
-                    JSONArray assets = rel.optJSONArray("assets");
-                    if (assets != null) {
-                        for (int i = 0; i < assets.length(); i++) {
-                            JSONObject a = assets.getJSONObject(i);
-                            if (a.optString("name", "").toLowerCase().endsWith(".apk")) {
-                                apkUrl = a.optString("browser_download_url", null);
-                                break;
-                            }
-                        }
-                    }
+                    String version = rel.optString("version");
+                    String apkUrl = rel.optString("url", null);
                     boolean newer = apkUrl != null && compareVersions(version, current) > 0;
-                    res = result(newer ? "available" : "none", version, notes, apkUrl, current, manual);
+                    res = result(newer ? "available" : "none", version, rel.optString("notes", ""), apkUrl, current, manual);
                 }
                 ReminderScheduler.prefs(activity).edit().putLong(KEY_LAST_CHECK, System.currentTimeMillis()).apply();
             } catch (Exception e) {
@@ -115,6 +94,39 @@ final class UpdateManager {
             }
             deliver(res);
         }).start();
+    }
+
+    /**
+     * Lee la última Release de GitHub. Devuelve {version, notes, url} (url = APK adjunta, puede faltar),
+     * null si todavía no hay ninguna Release, o lanza una excepción si falla la conexión.
+     * Se llama desde un hilo en segundo plano (la app abierta o la comprobación diaria).
+     */
+    static JSONObject fetchLatest(Context ctx) throws Exception {
+        String repo = ctx.getString(R.string.update_repo).trim();
+        if (repo.isEmpty()) return null;
+        HttpURLConnection c = (HttpURLConnection) new URL(
+                "https://api.github.com/repos/" + repo + "/releases/latest").openConnection();
+        c.setConnectTimeout(10000);
+        c.setReadTimeout(15000);
+        c.setRequestProperty("Accept", "application/vnd.github+json");
+        c.setRequestProperty("User-Agent", "NodoASIR-Android");
+        int code = c.getResponseCode();
+        if (code == 404) return null;
+        if (code != 200) throw new IllegalStateException("HTTP " + code);
+        JSONObject rel = new JSONObject(readAll(c.getInputStream()));
+        String version = rel.optString("tag_name", "").replaceFirst("^[vV]", "");
+        JSONObject out = new JSONObject().put("version", version).put("notes", rel.optString("body", ""));
+        JSONArray assets = rel.optJSONArray("assets");
+        if (assets != null) {
+            for (int i = 0; i < assets.length(); i++) {
+                JSONObject a = assets.getJSONObject(i);
+                if (a.optString("name", "").toLowerCase().endsWith(".apk")) {
+                    out.put("url", a.optString("browser_download_url", null));
+                    break;
+                }
+            }
+        }
+        return out;
     }
 
     /** Descarga la APK con el gestor de descargas y, al terminar, abre el instalador de Android. */
