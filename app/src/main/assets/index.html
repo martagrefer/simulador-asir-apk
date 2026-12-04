@@ -24717,10 +24717,17 @@ html.dark #res-module-breakdown > div{border-bottom-color:var(--pN-700) !importa
 #res-module-breakdown .font-mono.text-cyan-600,html.dark #res-module-breakdown .font-mono.dark\:text-cyan-400{font-family:var(--serif) !important;font-weight:600}
 #res-module-breakdown > div > div.w-full{height:4px !important;border-radius:0 !important}
 #res-module-breakdown > div > div.w-full > div{border-radius:0 !important}
-/* Simulacro en móvil: con el cronómetro a la vista se oculta el icono y el % del perfil para que quepa el nombre de la asignatura */
-@media (max-width:420px){
+/* Simulacro en móvil: con el cronómetro a la vista se compacta la fila de arriba para que se lea el nombre de la asignatura.
+   Se ocultan el icono de marca, el % del perfil, el nombre y la flecha del perfil (queda la inicial, que sigue abriendo el menú)
+   y el icono del reloj (queda la cuenta atrás). */
+@media (max-width:480px){
  header.sticky:has(#timer-badge.flex) #brand-icon{display:none !important}
  header.sticky:has(#timer-badge.flex) #user-selector-pill > button:nth-of-type(2){display:none !important}
+ header.sticky:has(#timer-badge.flex) #header-user-name,
+ header.sticky:has(#timer-badge.flex) #user-dropdown-chevron,
+ header.sticky:has(#timer-badge.flex) #timer-badge > svg{display:none !important}
+ header.sticky:has(#timer-badge.flex) #timer-badge{padding-left:6px !important;padding-right:6px !important}
+ header.sticky:has(#timer-badge.flex) #subject-selector{padding-left:8px !important;padding-right:8px !important}
 }
 /* Glosario: entradas con filetes (sin tarjetas), término en Literata y bloques como rótulos de acento */
 .gl-item{border:0 !important;border-bottom:1px solid rgba(var(--pN-500r),.25) !important;border-radius:0 !important;padding:12px 2px !important;margin-bottom:0 !important}
