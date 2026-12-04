@@ -1999,7 +1999,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl">
  <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
  <h3 class="text-lg font-extrabold flex items-center gap-2">
- <span>📋 Confirmar entrega del Simulacro</span>
+ <span>Confirmar entrega del simulacro</span>
  </h3>
  <button aria-label="Cerrar" onclick="closeSubmitExamModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -2020,7 +2020,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
  </div>
  <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30">
  <div class="text-2xl font-extrabold font-mono text-cyan-600 dark:text-cyan-400" id="submit-exam-flagged-count">0</div>
- <div class="text-[11px] font-semibold text-cyan-700 dark:text-cyan-300 mt-0.5">🚩 Marcadas</div>
+ <div class="text-[11px] font-semibold text-cyan-700 dark:text-cyan-300 mt-0.5">Marcadas</div>
  </div>
  </div>
 
@@ -19726,7 +19726,9 @@ applySessionSetup = function() {
 function getWrongWhyItems(q, ansOverride) {
  if (!q || typeof WRONG_WHY === 'undefined') return [];
  const cfg = getCurrentSubjectConfig();
- const bank = WRONG_WHY[cfg.id === 'aso' ? 'aso' : 'sec'] || {};
+ // Cada banco tiene sus explicaciones; Redes (y cualquier otra incluida) no usa las de Seguridad
+ const bankKey = cfg.id === 'aso' ? 'aso' : String(cfg.id).startsWith('cyberops') ? 'sec' : cfg.id;
+ const bank = WRONG_WHY[bankKey] || {};
  const ww = (cfg.custom && typeof sbWrongWhy === 'function') ? sbWrongWhy(cfg, q) : (bank[String(q.id)] || {});
  const st = getState();
  const userAns = ansOverride !== undefined ? ansOverride : st.answers[q.id];
@@ -23772,13 +23774,17 @@ async function csExpandFromNotes(opts) {
    if (!ok) return null;
   }
   // Añadir las preguntas al banco de la asignatura
-  let nQ = 0;
+  let nQ = 0, nInSession = 0;
   if (newQs.length && subj) {
    let maxId = (subj.questions || []).reduce((m, q) => Math.max(m, Number(q.id) || 0), 0);
    const now = Date.now();
    const added = newQs.map(q => { maxId++; return { ...q, id: maxId, q: `${maxId}. ${String(q.q).replace(/^\d+\.\s*/, '')}`, fromNotesAt: now, ...(subj.custom ? {} : { _beAdded: true }) }; });
+   const prevIds = (subj.questions || []).map(q => q.id);
    subj.questions = [...(subj.questions || []), ...added];
-   if (typeof sePersist === 'function' ? sePersist(subj) : true) nQ = added.length;
+   if (typeof sePersist === 'function' ? sePersist(subj) : true) {
+    nQ = added.length;
+    try { nInSession = seAddToOpenSessions(cfg.id, prevIds, added.map(q => q.id)); } catch (e) { nInSession = 0; }
+   }
   }
   const list = csAutoList();
   const now = Date.now();
@@ -23801,11 +23807,51 @@ async function csExpandFromNotes(opts) {
   }
   glRender();
   const res = { questions: nQ, cheats: newCheats.length + Object.keys(acrByMod).length, glossary: nGl };
-  if (!auto) showToast(`✅ Añadido: ${csExpandSummary(res) || 'nada nuevo'}`, 4500);
+  if (!auto) showToast(`✅ Añadido: ${csExpandSummary(res) || 'nada nuevo'}${nInSession ? ` · ya entran en tu práctica abierta` : ''}`, 4500);
   return res;
  } finally {
   csExpanding = false;
  }
+}
+
+// Las preguntas nuevas entran también en las prácticas abiertas de esa asignatura (de todos los perfiles),
+// mezcladas entre las que quedan por hacer. Solo en prácticas con el banco completo; los simulacros y las
+// sesiones parciales (un tema, fallos, nunca vistas…) no se tocan. Devuelve cuántas entran en la sesión activa.
+function seAddToOpenSessions(sid, prevIds, newIds) {
+ if (!newIds || !newIds.length) return 0;
+ const prev = prevIds.map(Number);
+ const active = getState();
+ let nActive = 0;
+ Object.values(appStore.users || {}).forEach(u => {
+  const ss = u.sessions && u.sessions[sid];
+  if (!ss || ss.mode === 'exam' || !Array.isArray(ss.sessionIds) || !ss.sessionIds.length) return;
+  const have = new Set(ss.sessionIds.map(Number));
+  if (!prev.every(id => have.has(id))) return;
+  const fresh = newIds.filter(id => !have.has(Number(id)));
+  if (!fresh.length) return;
+  const fil = Array.isArray(ss.filteredIds) ? ss.filteredIds : [];
+  const curId = fil[ss.currentIndex || 0];
+  const pos = ss.sessionIds.indexOf(curId);
+  fresh.forEach(id => {
+   const from = pos + 1;
+   const at = from + Math.floor(Math.random() * (ss.sessionIds.length - from + 1));
+   ss.sessionIds.splice(at, 0, id);
+  });
+  ss.practiceCompleted = false;
+  if (ss === active) {
+   nActive = fresh.length;
+   applyFilters();
+   const i = active.filteredIds.indexOf(curId);
+   if (i >= 0) { active.currentIndex = i; saveState(); renderAll(); }
+  } else if (fil.length) {
+   const fset = new Set(fil.map(Number));
+   ss.filteredIds = ss.sessionIds.filter(id => fset.has(Number(id)) || fresh.includes(id));
+   const j = ss.filteredIds.indexOf(curId);
+   ss.currentIndex = j >= 0 ? j : 0;
+  }
+ });
+ saveState();
+ return nActive;
 }
 
 Object.assign(window, { openGlossary, closeGlossary, glImportMd, glExportMd, glDelete, csExpandFromNotes, csDeleteAuto });
@@ -24369,6 +24415,199 @@ html.dark .home-theme-sw{border-color:var(--pN-600)}
 .home-theme-sw:not(.is-dark) .tsw-sun{background:var(--pA-600);color:#FBF8F2}
 html.dark .home-theme-sw.is-dark .tsw-moon{background:var(--pA-500);color:var(--pN-950)}
 html.dark .home-theme-sw .tsw-o{color:var(--pN-400)}
+/* Móvil: asignaturas separadas (sin el relleno de la línea central en modo oscuro) */
+@media (max-width:620px){
+html .sh-grid,html.dark .sh-grid{background:none !important;row-gap:14px !important}
+html .sh-grid > .sh-card:not(.sh-new){border-bottom:1px solid var(--pN-200) !important;padding-bottom:20px !important}
+html.dark .sh-grid > .sh-card:not(.sh-new){border-bottom-color:var(--pN-700) !important}
+}
+/* ===== v2.15 Práctica y simulacro con el estilo «cuaderno» =====
+   Sin tarjeta alrededor de la pregunta, filetes finos, etiquetas de texto en vez de pastillas,
+   un solo botón relleno (Comprobar / Finalizar) y el resto con contorno. */
+body{background-color:var(--pN-100)}
+html.dark body{background-color:var(--pN-950)}
+/* Cabecera */
+header.sticky .rounded-xl{border-radius:9px !important}
+header.sticky button{font-weight:500 !important}
+#btn-setup{background:transparent !important;border:1px solid var(--pA-600) !important;color:var(--pA-700) !important}
+html.dark #btn-setup{border-color:var(--pA-400) !important;color:var(--pA-300) !important}
+#btn-setup svg{color:inherit !important}
+button[onclick="toggleTheme()"]:not(.home-theme-sw){background:transparent !important;border:1px solid var(--pN-300) !important}
+html.dark button[onclick="toggleTheme()"]:not(.home-theme-sw){border-color:var(--pN-700) !important}
+#icon-sun{color:var(--pA-400) !important}
+#icon-moon{color:var(--pN-600) !important}
+#header-global-pct{font-family:var(--serif);font-weight:500;letter-spacing:0}
+#user-selector-pill button[onclick^="toggleUserProfileModal"]{background:transparent !important;color:var(--pA-700) !important;border-left:1px solid var(--pN-300);border-radius:0 7px 7px 0 !important}
+html.dark #user-selector-pill button[onclick^="toggleUserProfileModal"]{color:var(--pA-300) !important;border-left-color:var(--pN-700)}
+#header-stats-pill{background:transparent !important;border-color:var(--pN-300) !important}
+html.dark #header-stats-pill{border-color:var(--pN-700) !important}
+#timer-badge{background:transparent !important;border-color:var(--am) !important;color:var(--am) !important;border-radius:9px !important}
+header.sticky > .w-full.h-1\.5{height:3px !important;background:var(--pN-200) !important}
+html.dark header.sticky > .w-full.h-1\.5{background:var(--pN-800) !important}
+/* Barra de filtros */
+#filter-subbar{background:transparent !important;border-color:var(--pN-200) !important}
+html.dark #filter-subbar{border-color:var(--pN-800) !important}
+#current-mode-badge{background:transparent !important;border:0 !important;padding:0 6px 0 0 !important;font-size:.7rem !important;font-weight:600 !important;letter-spacing:.12em !important;color:var(--pA-700) !important}
+html.dark #current-mode-badge{color:var(--pA-300) !important}
+#filter-subbar select,#filter-subbar input,#filter-subbar button{background-color:transparent !important;border-color:var(--pN-300) !important;border-radius:8px !important;font-weight:500 !important}
+html.dark #filter-subbar select,html.dark #filter-subbar input,html.dark #filter-subbar button{border-color:var(--pN-700) !important}
+html.dark #filter-subbar select option{background:var(--pN-900)}
+#btn-retry-failed{color:var(--ko) !important;border-color:var(--ko) !important}
+#btn-save-practice{color:var(--ok) !important;border-color:var(--ok) !important}
+#btn-top-finish-round,#btn-reopen-summary{color:var(--pA-700) !important;border-color:var(--pA-600) !important}
+html.dark #btn-top-finish-round,html.dark #btn-reopen-summary{color:var(--pA-300) !important;border-color:var(--pA-400) !important}
+/* La pregunta, sin tarjeta */
+#question-container{background:transparent !important;border:0 !important;border-radius:0 !important;overflow:visible !important}
+#question-container > div:first-child{background:transparent !important;border-color:var(--pN-200) !important;padding-left:0 !important;padding-right:0 !important;padding-top:4px !important}
+html.dark #question-container > div:first-child{border-color:var(--pN-800) !important}
+#question-container > div:nth-child(2){padding-left:0 !important;padding-right:0 !important}
+#question-container > div:last-child{background:transparent !important;border-color:var(--pN-200) !important;padding-left:0 !important;padding-right:0 !important}
+html.dark #question-container > div:last-child{border-color:var(--pN-800) !important}
+#q-index-label,#q-module-badge,#q-type-badge,#q-history-badge,#multi-counter-badge{background:transparent !important;border:0 !important;padding:0 !important;border-radius:0 !important;font-size:.78rem !important}
+#q-index-label{font-family:var(--serif) !important;font-weight:500 !important;font-size:.95rem !important;color:var(--pN-900) !important}
+html.dark #q-index-label{color:var(--pN-100) !important}
+#q-module-badge{color:var(--pA-700) !important;font-weight:600 !important}
+html.dark #q-module-badge{color:var(--pA-300) !important}
+#q-type-badge{color:var(--pN-500) !important;font-weight:500 !important}
+#q-module-badge::before,#q-type-badge::before,#q-history-badge::before{content:"·";margin-right:8px;color:var(--pN-400);font-weight:400}
+#question-container > div:first-child > div:first-child{gap:4px 8px !important}
+#question-tools-bar button{background:transparent !important;border-radius:8px !important;font-weight:500 !important}
+#multi-counter-badge{color:var(--am) !important;font-weight:600 !important;margin-right:6px}
+/* Pista, nota y explicación: margen de color a la izquierda, como anotaciones */
+#hint-box,#personal-note-box{background:transparent !important;border:0 !important;border-left:3px solid var(--am) !important;border-radius:0 !important;padding:4px 0 4px 14px !important}
+#personal-note-box{border-left-color:var(--pA-600) !important}
+html.dark #personal-note-box{border-left-color:var(--pA-400) !important}
+#personal-note-box textarea{background:var(--opt) !important;border-color:var(--optb) !important;border-radius:8px !important}
+html.dark #personal-note-box textarea{background:var(--pN-900) !important;border-color:var(--pN-700) !important}
+#personal-note-box button{background:transparent !important;border-radius:6px !important}
+#feedback-box{border-radius:10px !important}
+#exhibit-container{border-radius:10px !important;border-color:var(--pN-200) !important}
+html.dark #exhibit-container{border-color:var(--pN-800) !important}
+/* Botones del pie: navegación con contorno; Comprobar relleno */
+#btn-prev,#btn-next{background:transparent !important;border-color:var(--pN-300) !important;border-radius:10px !important;font-weight:500 !important}
+html.dark #btn-prev,html.dark #btn-next{border-color:var(--pN-700) !important}
+#btn-check,#btn-finish-exam{background:var(--pA-600) !important;color:#FBF8F2 !important;border-radius:10px !important;font-weight:600 !important}
+html.dark #btn-check,html.dark #btn-finish-exam{background:var(--pA-500) !important;color:var(--pN-950) !important}
+#btn-check:disabled,#btn-check[disabled]{opacity:.45 !important}
+#btn-finish-practice{background:transparent !important;border-color:var(--pA-600) !important;color:var(--pA-700) !important;border-radius:10px !important}
+html.dark #btn-finish-practice{border-color:var(--pA-400) !important;color:var(--pA-300) !important}
+#kbd-hints-bar kbd{background:transparent !important;border:1px solid var(--pN-300);border-radius:4px}
+html.dark #kbd-hints-bar kbd{border-color:var(--pN-700)}
+@media (pointer:coarse){#kbd-hints-bar{display:none !important}}
+/* Resultados de la tanda o del simulacro */
+#exam-results-card{background:transparent !important;border:0 !important;border-radius:0 !important;padding-left:0 !important;padding-right:0 !important}
+#exam-results-card > div:first-child{border-color:var(--pN-200) !important}
+html.dark #exam-results-card > div:first-child{border-color:var(--pN-800) !important}
+#res-mode-tag{font-size:.7rem !important;font-weight:600 !important;letter-spacing:.12em !important;color:var(--pA-700) !important}
+html.dark #res-mode-tag{color:var(--pA-300) !important}
+#res-title{font-family:var(--serif);font-weight:500 !important}
+#exam-results-card > div:first-child > div:last-child > div{background:transparent !important;border:0 !important;padding:0 !important;text-align:right !important}
+#res-percentage{font-family:var(--serif) !important;font-weight:500 !important;font-size:3rem !important;line-height:1}
+#res-grade10{font-family:var(--serif) !important;font-weight:500 !important;font-size:.95rem !important}
+#exam-results-card > div:nth-child(2) > div{background:transparent !important;border:0 !important;border-top:3px solid currentColor !important;border-radius:0 !important;text-align:left !important;padding:10px 2px 0 !important}
+#exam-results-card > div:nth-child(2) > div:nth-child(1){color:var(--ok)}
+#exam-results-card > div:nth-child(2) > div:nth-child(2){color:var(--am)}
+#exam-results-card > div:nth-child(2) > div:nth-child(3){color:var(--ko)}
+#exam-results-card > div:nth-child(2) > div:nth-child(4){color:var(--pN-400)}
+#exam-results-card > div:nth-child(2) > div > div:first-child{font-family:var(--serif);font-weight:500 !important;font-size:1.9rem !important}
+#exam-results-card > div:nth-child(2) > div:nth-child(4) > div:first-child{color:var(--pN-700) !important}
+html.dark #exam-results-card > div:nth-child(2) > div:nth-child(4) > div:first-child{color:var(--pN-200) !important}
+#exam-results-card > div:nth-child(3){background:transparent !important;border:0 !important;border-radius:0 !important;padding:0 !important}
+#res-breakdown-heading{font-size:.7rem !important;font-weight:600 !important;letter-spacing:.12em !important;color:var(--pA-700) !important}
+html.dark #res-breakdown-heading{color:var(--pA-300) !important}
+#exam-results-card > div:last-child button{background:transparent !important;border:1px solid var(--pN-300) !important;color:inherit !important;border-radius:10px !important;font-weight:500 !important}
+html.dark #exam-results-card > div:last-child button{border-color:var(--pN-700) !important}
+#res-btn-retry-failed{border-color:var(--ko) !important;color:var(--ko) !important}
+#exam-results-card > div:last-child button[onclick="openSetupModal()"]{background:var(--pA-600) !important;border-color:var(--pA-600) !important;color:#FBF8F2 !important;font-weight:600 !important}
+html.dark #exam-results-card > div:last-child button[onclick="openSetupModal()"]{background:var(--pA-500) !important;border-color:var(--pA-500) !important;color:var(--pN-950) !important}
+#empty-state{background:transparent !important;border-color:var(--pN-300) !important;border-style:dashed !important}
+html.dark #empty-state{border-color:var(--pN-700) !important}
+/* Emparejar: filas con filete en vez de cajas */
+#options-container .nopt-row{padding:12px 2px !important;border-width:0 0 1px 0 !important;border-style:solid !important;border-radius:0 !important;box-shadow:none !important}
+#options-container .nopt-row:first-child{border-top-width:1px !important}
+html:not(.dark) #options-container .nopt-row.is-idle,html.dark #options-container .nopt-row.is-idle{background:transparent !important;border-color:var(--pN-200) !important}
+html.dark #options-container .nopt-row.is-idle{border-color:var(--pN-800) !important}
+#options-container .nopt-row.is-ok,#options-container .nopt-row.is-ko{padding-left:12px !important;border-left-width:3px !important}
+#options-container.space-y-3 > .nopt-row + .nopt-row{margin-top:0 !important}
+#options-container .nopt-row > div:first-child{font-size:1rem !important}
+#options-container .nopt-row select{border-radius:8px !important;font-weight:500 !important}
+/* Rótulo de la ilustración */
+#exhibit-container > div:first-child{font-family:inherit !important;font-size:.7rem !important;font-weight:600;letter-spacing:.12em !important;color:var(--pN-500) !important}
+#exhibit-container > div:first-child svg{color:var(--pA-600) !important}
+/* Corrección: anotación con margen de color, sin caja rellena */
+#feedback-box{background:transparent !important;border-width:0 0 0 3px !important;border-style:solid !important;border-radius:0 !important;padding:2px 0 2px 14px !important}
+#feedback-box > div:first-child{font-family:var(--serif);font-weight:600 !important;font-size:1rem !important}
+#feedback-box p{font-size:.92rem !important;line-height:1.6 !important}
+/* Cabecera de la práctica como el Inicio: asignatura en Literata sin caja y accesos como enlaces ligeros */
+#subject-selector{border:0 !important;background:transparent !important;padding-left:4px !important;font-family:var(--serif) !important;font-weight:500 !important;font-size:1.25rem !important;letter-spacing:-.005em}
+@media (max-width:639px){#subject-selector{font-size:1.05rem !important}}
+#subject-selector-label .ni{display:none}
+#subject-dropdown-chevron{color:var(--pN-500) !important}
+#brand-icon{border:0 !important}
+#user-selector-pill{border-radius:9px !important}
+#header-user-name{font-weight:500 !important}
+header.sticky > div:first-child > div:last-child{border-top:0 !important;gap:2px !important;justify-content:flex-start !important;padding-top:0 !important;flex-wrap:wrap}
+#btn-cheatsheet,#btn-setup,#btn-mod-stats,#btn-map,#btn-help{flex:0 0 auto !important;border:0 !important;background:transparent !important;padding:7px 10px !important;border-radius:8px !important;font-weight:500 !important;color:var(--pN-700) !important}
+html.dark #btn-cheatsheet,html.dark #btn-setup,html.dark #btn-mod-stats,html.dark #btn-map,html.dark #btn-help{color:var(--pN-200) !important}
+#btn-cheatsheet:hover,#btn-setup:hover,#btn-mod-stats:hover,#btn-map:hover,#btn-help:hover{background:rgba(var(--pA-500r),.08) !important}
+#btn-cheatsheet svg,#btn-setup svg,#btn-mod-stats svg,#btn-map svg,#btn-help svg{color:var(--pA-600) !important}
+html.dark #btn-cheatsheet svg,html.dark #btn-setup svg,html.dark #btn-mod-stats svg,html.dark #btn-map svg,html.dark #btn-help svg{color:var(--pA-400) !important}
+#btn-setup{color:var(--pA-700) !important}
+html.dark #btn-setup{color:var(--pA-300) !important}
+@media (min-width:1024px){header.sticky > div:first-child > div:last-child{justify-content:flex-end !important}}
+/* Accesos de la cabecera separados por un filete ligero, como las asignaturas del Inicio */
+#btn-cheatsheet,#btn-setup,#btn-mod-stats,#btn-map,#btn-help{border-radius:0 !important;padding:6px 16px !important}
+#btn-setup,#btn-mod-stats,#btn-map,#btn-help{border-left:1px solid var(--pN-200) !important}
+html.dark #btn-setup,html.dark #btn-mod-stats,html.dark #btn-map,html.dark #btn-help{border-left-color:var(--pN-700) !important}
+#btn-cheatsheet{padding-left:6px !important}
+@media (max-width:639px){#btn-cheatsheet,#btn-setup,#btn-mod-stats,#btn-map,#btn-help{padding:6px 10px !important}}
+
+/* Zona de la pregunta como hoja algo más clara; la franja superior conserva el tono del Inicio */
+body{background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)) !important}
+html.dark body{background-image:linear-gradient(rgba(255,255,255,.045),rgba(255,255,255,.045)) !important}
+header.sticky,#filter-subbar{background-color:var(--pN-100) !important}
+html.dark header.sticky,html.dark #filter-subbar{background-color:var(--pN-950) !important}
+#filter-subbar{border-bottom:1px solid var(--pN-200) !important}
+html.dark #filter-subbar{border-bottom-color:var(--pN-800) !important}
+
+/* Esquinas inferiores redondeadas en la franja superior */
+#filter-subbar{border-radius:0 0 14px 14px !important}
+@media (max-width:639px){#filter-subbar{border-radius:0 0 10px 10px !important}}
+/* Franja superior como bloque redondeado sobre el fondo claro de la pantalla */
+header.sticky{width:auto !important;margin:8px 8px 0 !important;top:8px !important;border-radius:14px 14px 0 0 !important;overflow:hidden}
+#filter-subbar{margin:0 8px !important}
+@media (max-width:639px){header.sticky{margin:6px 6px 0 !important;top:6px !important;border-radius:10px 10px 0 0 !important}#filter-subbar{margin:0 6px !important}}
+
+/* Modo claro: bloque superior como hoja de papel (crema de las opciones) sobre el fondo verdoso del Inicio */
+html:not(.dark) body{background-image:none !important}
+html:not(.dark) header.sticky,html:not(.dark) #filter-subbar{background-color:var(--opt) !important}
+html:not(.dark) header.sticky{box-shadow:inset 0 1px 0 var(--pN-200),inset 1px 0 0 var(--pN-200),inset -1px 0 0 var(--pN-200) !important}
+html:not(.dark) #filter-subbar{border:1px solid var(--pN-200) !important;border-top:0 !important}
+html:not(.dark) header.sticky > .w-full.h-1\.5{background:var(--pN-200) !important}
+/* Confirmar entrega del simulacro: recuentos con filete superior, avisos como anotaciones y botones del cuaderno */
+#submit-exam-modal h3{font-family:var(--serif);font-weight:600 !important;font-size:1.2rem !important}
+#submit-exam-modal .grid > div{background:transparent !important;border:0 !important;border-top:3px solid var(--pN-300) !important;border-radius:0 !important;padding:10px 4px 4px !important}
+html.dark #submit-exam-modal .grid > div{border-top-color:var(--pN-600) !important}
+#submit-exam-modal .grid > div:nth-child(2){border-top-color:var(--am) !important}
+#submit-exam-modal .grid > div:nth-child(3){border-top-color:var(--pA-500) !important}
+#submit-exam-modal .grid > div > div:first-child{font-family:var(--serif) !important;font-weight:600 !important;font-size:1.9rem !important}
+#submit-exam-modal .grid > div:nth-child(1) > div{color:var(--pN-800) !important}
+html.dark #submit-exam-modal .grid > div:nth-child(1) > div{color:var(--pN-100) !important}
+#submit-exam-modal .grid > div:nth-child(2) > div:first-child{color:var(--am) !important}
+#submit-exam-modal .grid > div:nth-child(3) > div:first-child{color:var(--pA-600) !important}
+html.dark #submit-exam-modal .grid > div:nth-child(3) > div:first-child{color:var(--pA-400) !important}
+#submit-exam-modal .grid > div > div:last-child{font-weight:500 !important;color:var(--pN-500) !important}
+#submit-exam-warning-banner{background:transparent !important;border:0 !important;border-left:3px solid var(--am) !important;border-radius:0 !important;padding:2px 0 2px 12px !important;color:inherit !important}
+#submit-exam-modal .space-y-3 > div:last-child{background:transparent !important;border:0 !important;border-left:3px solid var(--pN-300) !important;border-radius:0 !important;padding:2px 0 2px 12px !important;color:var(--pN-700) !important}
+html.dark #submit-exam-modal .space-y-3 > div:last-child{border-left-color:var(--pN-600) !important;color:var(--pN-200) !important}
+#submit-exam-modal .flex.justify-end > button{border-radius:9px !important;font-weight:500 !important;box-shadow:none !important}
+#btn-jump-pending-exam{background:transparent !important;border:1px solid var(--am) !important;color:var(--am) !important}
+#submit-exam-modal .flex.justify-end > button[aria-label="Cerrar"]{background:transparent !important;border:1px solid var(--pN-300) !important}
+html.dark #submit-exam-modal .flex.justify-end > button[aria-label="Cerrar"]{border-color:var(--pN-600) !important}
+#submit-exam-modal .flex.justify-end > button:last-child{background:var(--pA-600) !important;color:#fff !important;border:0 !important}
+html.dark #submit-exam-modal .flex.justify-end > button:last-child{background:var(--pA-500) !important;color:var(--pN-950) !important}
+/* Al bajar, la cabecera fija se pega arriba del todo para que el texto no asome por encima */
+header.sticky{top:0 !important}
 </style>
 </body>
 </html>
