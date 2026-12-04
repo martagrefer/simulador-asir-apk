@@ -1575,12 +1575,12 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
  <!-- MODAL: Cheat Sheet & Acronyms Quick Search -->
  <div id="cheatsheet-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl">
- <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+ <div class="relative p-4 pr-12 sm:p-5 sm:pr-14 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
  <div class="min-w-0">
- <h3 class="text-base sm:text-lg font-bold flex items-center gap-2" id="cheatsheet-modal-title">📖 Buscador de Siglas y Súper Chuleta</h3>
+ <h3 class="text-base sm:text-lg font-bold flex items-center gap-2 break-words" id="cheatsheet-modal-title">📖 Buscador de Siglas y Súper Chuleta</h3>
  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Consulta rápida de conceptos, comandos, trampas y tus propias chuletas guardadas.</p>
  </div>
- <div class="flex flex-wrap items-center gap-2 shrink-0">
+ <div class="flex flex-wrap items-center gap-2 min-w-0">
  <button type="button" onclick="openGlossary()" class="px-3 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 border border-indigo-500/35 text-xs font-bold transition cursor-pointer" title="Glosario de términos y siglas de la asignatura">🔤 Glosario</button>
  <button type="button" onclick="csExpandFromNotes()" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-700 dark:text-cyan-300 border border-cyan-500/35 text-xs font-bold transition cursor-pointer" title="Vuelve a revisar «Mis apuntes» y añade las chuletas y términos que aún no estén">🔄 Ampliar desde mis apuntes</button>
  <button type="button" id="btn-export-custom-cs" onclick="exportCustomCheatSheetsMd()" class="hidden px-3 py-1.5 rounded-xl bg-slate-200/80 hover:bg-slate-300/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition flex items-center gap-1" title="Descargar tus chuletas personalizadas en formato Markdown">
@@ -1589,7 +1589,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
  <button type="button" id="btn-toggle-custom-cs-form" onclick="toggleCustomCheatSheetForm()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
  <span>➕ Añadir chuleta</span>
  </button>
- <button type="button" aria-label="Cerrar" onclick="toggleCheatSheetModal(false)" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+ <button type="button" aria-label="Cerrar" onclick="toggleCheatSheetModal(false)" class="absolute top-3 right-3 sm:top-4 sm:right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
  </button>
  </div>
