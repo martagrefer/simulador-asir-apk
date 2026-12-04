@@ -24779,6 +24779,10 @@ html.dark #module-stats-grid > div{border-bottom-color:var(--pN-700) !important}
 #module-stats-grid .shrink-0.bg-slate-200{font-family:'Inter',system-ui,sans-serif !important;font-size:.78rem !important;font-weight:500 !important;color:var(--pN-500) !important}
 #module-stats-grid > div > div.w-full{height:4px !important;border-radius:0 !important}
 #module-stats-grid > div > div.w-full > div{border-radius:0 !important}
+/* Cabecera de la pregunta (Pregunta X de Y, módulo, tipo, historial y Pista/Trampa/Nota/Marcar/Para editar) como hoja redondeada propia, con el mismo ancho que el bloque de arriba */
+#question-container > div:first-child{border:1px solid var(--pN-200) !important;border-radius:14px !important;padding:14px 18px !important;margin:4px -16px 6px !important;background:var(--opt) !important}
+html.dark #question-container > div:first-child{background:var(--pN-950) !important;border-color:var(--pN-800) !important}
+@media (max-width:639px){#question-container > div:first-child{border-radius:10px !important;padding:12px 14px !important;margin:2px -10px 6px !important}}
 </style>
 <script>document.documentElement.classList.add('nodo-ready');document.documentElement.style.background='';</script>
 </body>
