@@ -24680,6 +24680,29 @@ html.dark #app-home .home-sched-go{color:var(--pA-300)}
 @media (max-width:420px){
  header.sticky #btn-cheatsheet,header.sticky #btn-setup,header.sticky #btn-mod-stats,header.sticky #btn-map,header.sticky #btn-help{padding-left:6px !important;padding-right:6px !important}
 }
+#res-partial-pts,#res-penalty-pts{font-family:'Inter',system-ui,sans-serif !important;font-variant-numeric:tabular-nums}
+/* Resultados: desglose por módulo como lista con filetes (sin tarjetas), nombres completos y % en Literata */
+div:has(> div > #res-breakdown-heading){background:transparent !important;border:0 !important;border-top:1px solid var(--pN-200) !important;border-radius:0 !important;padding:18px 0 0 !important}
+html.dark div:has(> div > #res-breakdown-heading){border-top-color:var(--pN-700) !important}
+div:has(> #res-breakdown-heading){flex-wrap:wrap;row-gap:2px}
+#res-module-breakdown{gap:0 28px !important;padding-right:0 !important}
+#res-module-breakdown > div{background:transparent !important;border:0 !important;border-bottom:1px solid var(--pN-200) !important;border-radius:0 !important;padding:10px 0 !important}
+html.dark #res-module-breakdown > div{border-bottom-color:var(--pN-700) !important}
+#res-module-breakdown .truncate{white-space:normal !important;overflow:visible !important;text-overflow:clip !important}
+#res-module-breakdown .font-mono{font-family:'Inter',system-ui,sans-serif !important;font-variant-numeric:tabular-nums}
+#res-module-breakdown > div > div:first-child{align-items:baseline !important;gap:10px;margin-bottom:6px !important}
+#res-module-breakdown .font-mono.text-cyan-600,html.dark #res-module-breakdown .font-mono.dark\:text-cyan-400{font-family:var(--serif) !important;font-weight:600}
+#res-module-breakdown > div > div.w-full{height:4px !important;border-radius:0 !important}
+#res-module-breakdown > div > div.w-full > div{border-radius:0 !important}
+/* Simulacro en móvil: con el cronómetro a la vista se oculta el icono y el % del perfil para que quepa el nombre de la asignatura */
+@media (max-width:420px){
+ header.sticky:has(#timer-badge.flex) #brand-icon{display:none !important}
+ header.sticky:has(#timer-badge.flex) #user-selector-pill > button:nth-of-type(2){display:none !important}
+}
+/* Barra de filtros en móvil: «Tipo» e «Historial» no se aplastan cuando salen «Guardar tanda» / «Ver resultado» (esos pasan a otra fila) */
+@media (max-width:520px){
+ #filter-subbar button.ns-btn{min-width:calc(50% - 4px)}
+}
 /* Mapa de preguntas: título en Literata, módulos separados por filetes (sin tarjetas) y números en Inter */
 #nav-modal h3{font-family:var(--serif);font-weight:600 !important;font-size:1.2rem !important}
 #nav-grid{padding-top:6px !important}
