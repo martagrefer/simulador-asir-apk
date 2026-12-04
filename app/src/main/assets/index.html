@@ -1001,6 +1001,8 @@ html[data-pal="grafito"]{--pA-50:#fafafa;--pA-50r:250,250,250;--pA-100:#f4f4f5;-
 html[data-pal="grafito"].dark{--pA-400:#d4d4d8;--pA-300:#e4e4e7;--pA-600:#52525b;--pA-500:#71717a;}
 </style>
 <script>/* paleta guardada, antes de pintar */try{var _p=localStorage.getItem('nodo_palette_v1');if(_p&&_p!=='nodo')document.documentElement.setAttribute('data-pal',_p)}catch(e){}</script>
+<style>html:not(.nodo-ready) body{visibility:hidden}</style>
+<script>/* oculta la página hasta que cargan los estilos del final (evita ver un instante la apariencia antigua) */try{var _t=localStorage.getItem('cyberops_en_topics_theme');document.documentElement.style.background=(_t==='light')?'#f1efe6':'#0f172a'}catch(e){}setTimeout(function(){document.documentElement.classList.add('nodo-ready')},3500);</script>
 <script id="nodo-icons">
 /* v2.13 rediseño: iconos de línea propios (sin emojis) y limpieza de emojis en la interfaz */
 var NI_PATHS = {
@@ -24665,6 +24667,40 @@ html.dark #submit-exam-modal .flex.justify-end > button[aria-label="Cerrar"]{bor
 html.dark #submit-exam-modal .flex.justify-end > button:last-child{background:var(--pA-500) !important;color:var(--pN-950) !important}
 /* Al bajar, la cabecera fija se pega arriba del todo para que el texto no asome por encima */
 header.sticky{top:0 !important}
+/* Pulido (v2.16): «Planificar →» legible en oscuro; en móvil la tarjeta del plan y el rótulo del plan de hoy no se aprietan */
+html.dark #app-home .home-sched-go{color:var(--pA-300)}
+@media (max-width:520px){
+ #app-home .home-sched{flex-wrap:wrap;row-gap:6px}
+ #app-home .home-sched-txt{flex:1 1 0;min-width:0}
+ #app-home .home-sched-go{flex:0 0 100%;padding-left:70px}
+ #app-home .home-plan-head{flex-wrap:wrap;row-gap:2px}
+ #app-home .home-plan-hint{flex:0 0 100%}
+}
+/* Accesos de la cabecera en móvil: caben los cinco en una sola fila (la ayuda no queda sola abajo) */
+@media (max-width:420px){
+ header.sticky #btn-cheatsheet,header.sticky #btn-setup,header.sticky #btn-mod-stats,header.sticky #btn-map,header.sticky #btn-help{padding-left:6px !important;padding-right:6px !important}
+}
+/* Mapa de preguntas: título en Literata, módulos separados por filetes (sin tarjetas) y números en Inter */
+#nav-modal h3{font-family:var(--serif);font-weight:600 !important;font-size:1.2rem !important}
+#nav-grid{padding-top:6px !important}
+#nav-grid > div{background:transparent !important;border:0 !important;border-bottom:1px solid var(--pN-200) !important;border-radius:0 !important;padding:16px 0 !important}
+html.dark #nav-grid > div{border-bottom-color:var(--pN-700) !important}
+#nav-grid > div:last-child{border-bottom:0 !important}
+#nav-grid > div > div:first-child{color:inherit !important;font-family:var(--serif);font-size:1.02rem !important;font-weight:600 !important;align-items:baseline !important;gap:14px;margin-bottom:12px !important}
+#nav-grid > div > div:first-child .font-mono{font-family:'Inter',system-ui,sans-serif !important;font-size:.72rem !important;font-weight:400;white-space:nowrap;color:var(--pN-500) !important}
+#nav-grid button{font-family:'Inter',system-ui,sans-serif !important;font-weight:600 !important;font-variant-numeric:tabular-nums;border-radius:8px !important}
+/* «% por tema»: lista con filetes en vez de tarjetas apiladas, % en Literata sin cápsula, barra fina */
+#module-stats-grid{gap:0 !important;column-gap:28px !important}
+#module-stats-grid > div{background:transparent !important;border:0 !important;border-bottom:1px solid var(--pN-200) !important;border-radius:0 !important;padding:14px 2px !important;box-shadow:none !important}
+html.dark #module-stats-grid > div{border-bottom-color:var(--pN-700) !important}
+#module-stats-grid > div:hover{background:rgba(var(--pA-500r),.07) !important}
+#module-stats-grid .font-mono{font-family:'Inter',system-ui,sans-serif !important}
+#module-stats-grid > div > div:first-child > div > .font-mono{font-family:var(--serif) !important;font-weight:600}
+#module-stats-grid .shrink-0{background:transparent !important;border:0 !important;padding:0 !important;font-family:var(--serif) !important;font-size:1rem !important;font-weight:600}
+#module-stats-grid .shrink-0.bg-slate-200{font-family:'Inter',system-ui,sans-serif !important;font-size:.78rem !important;font-weight:500 !important;color:var(--pN-500) !important}
+#module-stats-grid > div > div.w-full{height:4px !important;border-radius:0 !important}
+#module-stats-grid > div > div.w-full > div{border-radius:0 !important}
 </style>
+<script>document.documentElement.classList.add('nodo-ready');document.documentElement.style.background='';</script>
 </body>
 </html>
