@@ -24681,6 +24681,14 @@ html.dark #app-home .home-sched-go{color:var(--pA-300)}
  header.sticky #btn-cheatsheet,header.sticky #btn-setup,header.sticky #btn-mod-stats,header.sticky #btn-map,header.sticky #btn-help{padding-left:6px !important;padding-right:6px !important}
 }
 #res-partial-pts,#res-penalty-pts{font-family:'Inter',system-ui,sans-serif !important;font-variant-numeric:tabular-nums}
+/* Paneles grandes (Ajustes de la asignatura, Mis apuntes, Glosario): superficie y acentos de la paleta, no azul fijo */
+html.dark .nt-panel{background:var(--pN-800) !important;border-color:var(--pN-700) !important;color:var(--pN-100) !important}
+html:not(.dark) .nt-panel{background:var(--opt) !important;border-color:var(--pN-300) !important}
+.nt-head h3{font-family:var(--serif);font-weight:600 !important}
+.se-sec > h4{font-size:.7rem !important;font-weight:600 !important;letter-spacing:.12em !important;opacity:1 !important;color:var(--pA-700)}
+html.dark .se-sec > h4{color:var(--pA-300)}
+.se-opt input[type=radio],.se-opt input[type=checkbox]{accent-color:var(--pA-500) !important}
+.se-opt .se-letter{font-family:'Inter',system-ui,sans-serif !important;font-weight:600}
 /* Resultados: desglose por módulo como lista con filetes (sin tarjetas), nombres completos y % en Literata */
 div:has(> div > #res-breakdown-heading){background:transparent !important;border:0 !important;border-top:1px solid var(--pN-200) !important;border-radius:0 !important;padding:18px 0 0 !important}
 html.dark div:has(> div > #res-breakdown-heading){border-top-color:var(--pN-700) !important}
