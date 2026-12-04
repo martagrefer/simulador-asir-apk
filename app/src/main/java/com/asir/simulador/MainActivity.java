@@ -288,6 +288,13 @@ public class MainActivity extends Activity {
             }
         }
 
+        /** Momento (ms) en que se guardó la última copia buena, o 0 si no hay. */
+        @JavascriptInterface
+        public long goodStateTime() {
+            File f = new File(getFilesDir(), "good_state.json");
+            return f.exists() ? f.lastModified() : 0L;
+        }
+
         /** Devuelve la última copia buena válida (o la anterior), o "" si no hay ninguna. */
         @JavascriptInterface
         public String loadGoodState() {

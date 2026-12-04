@@ -851,7 +851,8 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
   .nt-empty-big b { font-size: 1.05rem; }
   .nt-empty-big ul { list-style: disc; padding-left: 20px; margin: 8px 0; font-size: .88rem; }
   .nt-empty-big code { font-size: .8rem; padding: 1px 5px; border-radius: 5px; background: rgba(var(--pN-500r, 100, 116, 139),.18); }
-  .nt-empty-ic { font-size: 2.4rem; margin-bottom: 6px; }
+  .nt-empty-ic { font-size: 2.4rem; margin-bottom: 6px; color: var(--pA-400, currentColor); }
+  .nt-empty-ic .ni { width: 2.4rem; height: 2.4rem; }
   .nt-muted { font-size: .8rem; opacity: .6; }
   .nt-spin { width: 28px; height: 28px; margin: 0 auto 10px; border-radius: 50%; border: 3px solid rgba(var(--pA-500r, 6, 182, 212),.25); border-top-color: var(--pA-500, #06b6d4); animation: ntspin 1s linear infinite; }
   @keyframes ntspin { to { transform: rotate(360deg); } }
@@ -1984,7 +1985,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-400 inline-block"></span> En blanco</span>
  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-cyan-500 inline-block"></span> Respondida</span>
  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm ring-2 ring-amber-400 inline-block"></span> Marcada</span>
- <span class="flex items-center gap-1"><span>⚠️</span> Trampa</span>
+ <span class="flex items-center gap-1"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg> Trampa</span>
  </div>
  </div>
  <button aria-label="Cerrar" onclick="toggleNavModal(false)" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -15417,6 +15418,17 @@ function commitGoodState(force) {
  } catch (e) { /* no crítico */ }
 }
 
+// Texto para Ajustes: cuándo se guardó por última vez la copia buena interna
+function goodStateInfoLine() {
+ try {
+  const t = Number(AndroidBridge.goodStateTime());
+  if (!t) return 'Todavía no hay copia interna: se crea sola al estudiar y al salir de la app.';
+  const d = new Date(t);
+  const pad = n => String(n).padStart(2, '0');
+  return 'Última copia guardada: ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' a las ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + '. Se recupera sola si el guardado se daña.';
+ } catch (e) { return 'No disponible en esta versión.'; }
+}
+
 function readGoodState() {
  try {
   if (typeof window.AndroidBridge === 'undefined' || !AndroidBridge.loadGoodState) return null;
@@ -16500,6 +16512,8 @@ function confirmFinishExam() {
 function finishExam() {
  const st = getState();
  stopTimer();
+ const tbDone = document.getElementById('timer-badge');
+ if (tbDone) { tbDone.classList.add('hidden'); tbDone.classList.remove('flex'); }
  st.examSubmitted = true;
  st.resultsCardDismissed = false;
  st.sessionIds.forEach(id => {
@@ -20058,6 +20072,7 @@ function renderAppSettingsPanel() {
    <p class="set-text">${IS_ANDROID_APP
     ? 'Cada vez que sales de la app se guarda una copia de cada usuario en <strong>Descargas/SimuladorASIR/Copias automaticas</strong> (se conservan los últimos 7 días). Para pasar tu progreso a otro dispositivo usa <em>Perfil → Exportar Usuario (.json)</em>.'
     : 'Tu progreso se guarda en este navegador. Para hacer una copia o pasarlo a otro dispositivo exporta un <em>.json</em> aquí y, en el otro, impórtalo con <em>Importar .json</em>.'}</p>
+   ${IS_ANDROID_APP ? `<div class="set-row"><span>Copia interna de seguridad<small>${escapeHtml(goodStateInfoLine())}</small></span></div>` : ''}
    <div class="set-row"><span>Exportar copia de ${escapeHtml(getUserProfile().userName)}</span>
     <button type="button" class="home-btn" onclick="exportUserProfileBackup()">⬇️ Exportar .json</button></div>
    <div class="set-row"><span>Importar copia de seguridad<small>Restaura el progreso desde un archivo .json exportado antes.</small></span>
@@ -21545,7 +21560,7 @@ function notesRender() {
   panel.classList.remove('is-reading');
   listEl.innerHTML = '';
   readerEl.innerHTML = `<div class="nt-empty nt-empty-big">
-   <div class="nt-empty-ic">📚</div>
+   <div class="nt-empty-ic">${ni('books')}</div>
    <b>Aún no tienes apuntes de ${escapeHtml(cfg.shortName)}</b>
    <p>Pulsa <b>«Añadir .docx / .pdf»</b> y elige uno o varios archivos de Word o PDF. Se ordenan solos por ${cfg.id === 'aso' ? 'tema' : 'módulo'}:</p>
    <p class="nt-pdf-note"><span class="nt-beta">Beta</span> <b>PDF:</b> solo se admiten PDFs con texto seleccionable (que puedas copiar y pegar). Los escaneados o hechos de fotos necesitan OCR y no se pueden leer. Con PDF el formato puede salir menos fiel que con Word y no se importan las imágenes.</p>
@@ -24706,6 +24721,32 @@ html.dark #res-module-breakdown > div{border-bottom-color:var(--pN-700) !importa
 @media (max-width:420px){
  header.sticky:has(#timer-badge.flex) #brand-icon{display:none !important}
  header.sticky:has(#timer-badge.flex) #user-selector-pill > button:nth-of-type(2){display:none !important}
+}
+/* Glosario: entradas con filetes (sin tarjetas), término en Literata y bloques como rótulos de acento */
+.gl-item{border:0 !important;border-bottom:1px solid rgba(var(--pN-500r),.25) !important;border-radius:0 !important;padding:12px 2px !important;margin-bottom:0 !important}
+.gl-term{font-family:var(--serif);font-weight:600 !important;font-size:1.02rem;color:var(--pA-700) !important}
+html.dark .gl-term{color:var(--pA-300) !important}
+.gl-block{font-size:.7rem !important;font-weight:600 !important;letter-spacing:.12em !important;opacity:1 !important;color:var(--pA-700);margin:20px 0 4px !important}
+html.dark .gl-block{color:var(--pA-300)}
+.gl-letter{font-family:var(--serif);font-weight:600 !important;color:var(--pA-700) !important}
+html.dark .gl-letter{color:var(--pA-300) !important}
+/* Animaciones suaves: los cuadros se abren con un fundido corto y la pantalla de inicio entra con un leve desvanecimiento; se respeta «reducir movimiento» */
+@keyframes nodoFade{from{opacity:0}to{opacity:1}}
+@keyframes nodoRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fixed.inset-0:not(.hidden):not(#tour-backdrop){animation:nodoFade .16s ease-out}
+.fixed.inset-0:not(.hidden):not(#tour-backdrop) > div:first-child{animation:nodoRise .22s ease-out}
+#app-home:not(.hidden){animation:nodoFade .22s ease-out}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+/* Pie de la pantalla de asignatura en móvil: «Ajustes» y «Ayuda» juntos arriba y «Ajustes de la asignatura» debajo, a todo el ancho */
+@media (max-width:520px){
+ .home-foot-actions{gap:10px !important}
+ .home-foot-actions .home-foot-btn{flex:1 1 40%;justify-content:center}
+ .home-foot-actions .home-foot-btn:nth-child(2):not(:last-child){order:3;flex-basis:100%}
+ /* Cabecera de la pregunta: sin puntos separadores (evita un «·» suelto al inicio de línea) */
+ #q-module-badge::before,#q-type-badge::before,#q-history-badge::before{content:none !important}
+ #question-container > div:first-child > div:first-child{column-gap:14px !important}
 }
 /* Barra de filtros en móvil: «Tipo» e «Historial» no se aplastan cuando salen «Guardar tanda» / «Ver resultado» (esos pasan a otra fila) */
 @media (max-width:520px){
