@@ -1226,6 +1226,10 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
  </div>
  </div>
 
+ <button type="button" id="btn-app-settings" onclick="closeAllHeaderDropdowns(); toggleAppSettingsModal(true);" aria-label="Ajustes de la app" title="Ajustes de la app" class="p-1.5 sm:p-2 rounded-xl bg-slate-200/80 hover:bg-slate-300/80 dark:bg-slate-800 dark:hover:bg-slate-700 transition shrink-0">
+ <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-700 dark:text-slate-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9a3 3 0 100 6 3 3 0 000-6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+ </button>
+
  <button onclick="toggleTheme()" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema claro/oscuro" class="p-1.5 sm:p-2 rounded-xl bg-slate-200/80 hover:bg-slate-300/80 dark:bg-slate-800 dark:hover:bg-slate-700 transition shrink-0">
  <svg id="icon-sun" class="w-4 h-4 sm:w-5 sm:h-5 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
  <svg id="icon-moon" class="w-4 h-4 sm:w-5 sm:h-5 text-slate-700 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
@@ -24508,6 +24512,10 @@ html.dark #btn-setup{border-color:var(--pA-400) !important;color:var(--pA-300) !
 #btn-setup svg{color:inherit !important}
 button[onclick="toggleTheme()"]:not(.home-theme-sw){background:transparent !important;border:1px solid var(--pN-300) !important}
 html.dark button[onclick="toggleTheme()"]:not(.home-theme-sw){border-color:var(--pN-700) !important}
+#btn-app-settings{background:transparent !important;border:1px solid var(--pN-300) !important}
+html.dark #btn-app-settings{border-color:var(--pN-700) !important}
+#btn-app-settings svg{color:var(--pN-600) !important}
+html.dark #btn-app-settings svg{color:var(--pA-400) !important}
 #icon-sun{color:var(--pA-400) !important}
 #icon-moon{color:var(--pN-600) !important}
 #header-global-pct{font-family:var(--serif);font-weight:500;letter-spacing:0}
@@ -24656,6 +24664,11 @@ html.dark #filter-subbar{border-bottom-color:var(--pN-800) !important}
 /* Franja superior como bloque redondeado sobre el fondo claro de la pantalla */
 header.sticky{width:auto !important;margin:8px 8px 0 !important;top:8px !important;border-radius:14px 14px 0 0 !important;overflow:hidden}
 #filter-subbar{margin:0 8px !important}
+/* El menú de asignaturas sale por debajo de la cabecera: sin recorte y por encima de la fila de accesos */
+header.sticky{overflow:visible !important}
+#subject-dropdown-wrapper{z-index:60}
+#subject-dropdown-menu,#user-dropdown-menu{background:var(--opt) !important;border-color:var(--pN-200) !important}
+html.dark #subject-dropdown-menu,html.dark #user-dropdown-menu{background:var(--pN-900) !important;border-color:var(--pN-700) !important}
 @media (max-width:639px){header.sticky{margin:6px 6px 0 !important;top:6px !important;border-radius:10px 10px 0 0 !important}#filter-subbar{margin:0 6px !important}}
 
 /* Modo claro: bloque superior como hoja de papel (crema de las opciones) sobre el fondo verdoso del Inicio */
