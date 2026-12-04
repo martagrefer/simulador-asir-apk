@@ -24635,6 +24635,12 @@ html.dark #btn-setup{color:var(--pA-300) !important}
 html.dark #btn-setup,html.dark #btn-mod-stats,html.dark #btn-map,html.dark #btn-help{border-left-color:var(--pN-700) !important}
 #btn-cheatsheet{padding-left:6px !important}
 @media (max-width:639px){#btn-cheatsheet,#btn-setup,#btn-mod-stats,#btn-map,#btn-help{padding:6px 10px !important}}
+/* Móvil y tablet en vertical: los accesos se reparten a todo el ancho (sin hueco a la derecha) */
+@media (max-width:1023px){
+ header.sticky > div:first-child > div:last-child{flex-wrap:nowrap !important;gap:0 !important}
+ #btn-cheatsheet,#btn-setup,#btn-mod-stats,#btn-map,#btn-help{flex:1 1 auto !important;justify-content:center !important}
+ #btn-cheatsheet{padding-left:6px !important}
+}
 
 /* Zona de la pregunta como hoja algo más clara; la franja superior conserva el tono del Inicio */
 body{background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)) !important}
