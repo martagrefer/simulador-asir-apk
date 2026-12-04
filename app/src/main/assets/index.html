@@ -22842,7 +22842,7 @@ function seRenderQuestion(body, s) {
   <div class="se-sec"><h4>Pista</h4><input id="se-hint" class="se-in" value="${escapeHtml(q.hint || '')}"></div>
   ${seState.err ? `<div class="se-err">${escapeHtml(seState.err)}</div>` : ''}
   <div class="sb-actions">
-   <button type="button" class="nt-btn nt-btn-danger" onclick="seDeleteQuestion(${q.id})">🗑️ Eliminar pregunta</button>
+   ${(s.custom || q._beAdded) ? `<button type="button" class="nt-btn nt-btn-danger" onclick="seDeleteQuestion(${q.id})">🗑️ Eliminar pregunta</button>` : ''}
    <button type="button" class="nt-btn" onclick="seBack()">Cancelar</button>
    <button type="button" class="nt-btn nt-btn-primary" onclick="seSaveQuestion()">💾 Guardar pregunta</button>
   </div>`;
