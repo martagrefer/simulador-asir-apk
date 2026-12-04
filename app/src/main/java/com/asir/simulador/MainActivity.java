@@ -261,6 +261,56 @@ public class MainActivity extends Activity {
             }
         }
 
+        /**
+         * Última copia buena del progreso, en el almacenamiento privado de la app (fuera del WebView).
+         * Se escribe en un temporal y se renombra, así que un cierre brusco nunca deja un archivo a medias.
+         * Conserva además una generación anterior (como mucho una vez cada 6 horas).
+         */
+        @JavascriptInterface
+        public boolean saveGoodState(String json) {
+            if (json == null || json.length() < 2) return false;
+            try {
+                File dir = getFilesDir();
+                File tmp = new File(dir, "good_state.tmp");
+                File cur = new File(dir, "good_state.json");
+                File prev = new File(dir, "good_state.prev.json");
+                try (FileOutputStream out = new FileOutputStream(tmp)) {
+                    out.write(json.getBytes(StandardCharsets.UTF_8));
+                    out.getFD().sync();
+                }
+                if (cur.exists() && System.currentTimeMillis() - cur.lastModified() > 6L * 3600L * 1000L) {
+                    prev.delete();
+                    cur.renameTo(prev);
+                }
+                return tmp.renameTo(cur);
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        /** Devuelve la última copia buena válida (o la anterior), o "" si no hay ninguna. */
+        @JavascriptInterface
+        public String loadGoodState() {
+            File dir = getFilesDir();
+            String[] names = {"good_state.json", "good_state.prev.json"};
+            for (String n : names) {
+                File f = new File(dir, n);
+                if (!f.exists()) continue;
+                try (InputStream in = new java.io.FileInputStream(f)) {
+                    ByteArrayOutputStream bos = new ByteArrayOutputStream();
+                    byte[] buf = new byte[65536];
+                    int r;
+                    while ((r = in.read(buf)) > 0) bos.write(buf, 0, r);
+                    String s = new String(bos.toByteArray(), StandardCharsets.UTF_8);
+                    new JSONObject(s); // comprueba que es JSON válido
+                    return s;
+                } catch (Exception ignored) {
+                    // prueba con la siguiente
+                }
+            }
+            return "";
+        }
+
         @JavascriptInterface
         public void vibrate(String pattern) {
             Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);

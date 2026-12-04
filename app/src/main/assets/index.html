@@ -15397,9 +15397,48 @@ function recordQuestionEvaluation(qId, scoreOrBool) {
  sp.questionStats[qId] = prev;
 }
 
+// Última copia buena (solo en la app Android): se guarda fuera del WebView, en el almacenamiento privado de la app,
+// y solo si lo que hay en localStorage se lee bien y tiene progreso. Así, si el guardado se daña, se recupera sola.
+let lastGoodCommitAt = 0;
+let storageRestoredFromGood = false;
+function commitGoodState(force) {
+ try {
+  if (typeof window.AndroidBridge === 'undefined' || !AndroidBridge.saveGoodState) return;
+  const now = Date.now();
+  if (!force && now - lastGoodCommitAt < 30000) return;
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return;
+  const parsed = JSON.parse(raw);
+  if (!parsed || !parsed.users || !Object.values(parsed.users).some(u => u && userHasActivity(u))) return;
+  lastGoodCommitAt = now;
+  AndroidBridge.saveGoodState(raw);
+ } catch (e) { /* no crítico */ }
+}
+
+function readGoodState() {
+ try {
+  if (typeof window.AndroidBridge === 'undefined' || !AndroidBridge.loadGoodState) return null;
+  const s = AndroidBridge.loadGoodState();
+  if (!s) return null;
+  const p = JSON.parse(s);
+  return (p && typeof p === 'object' && p.users) ? p : null;
+ } catch (e) { return null; }
+}
+
+function keepCorruptCopy(raw) {
+ try {
+  const prefix = STORAGE_KEY + '_corrupt_backup';
+  localStorage.setItem(prefix + '_' + Date.now(), raw);
+  // conserva solo las 2 más recientes
+  const keys = Object.keys(localStorage).filter(k => k.startsWith(prefix + '_')).sort();
+  while (keys.length > 2) localStorage.removeItem(keys.shift());
+ } catch (e) { /* sin espacio */ }
+}
+
 function saveState() {
  try {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(appStore));
+  commitGoodState(false);
   return true;
  } catch (e) {
   console.warn('No se pudo guardar en localStorage:', e);
@@ -15422,10 +15461,18 @@ function loadState() {
  if (raw) {
  let parsed = null;
  try { parsed = JSON.parse(raw); } catch (parseErr) { parsed = null; }
+ if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || !parsed.users) {
+ keepCorruptCopy(raw);
+ const good = readGoodState();
+ if (good) {
+ parsed = good;
+ storageRestoredFromGood = true;
+ } else {
  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
- try { localStorage.setItem(STORAGE_KEY + '_corrupt_backup', raw); } catch (e2) { /* sin espacio */ }
  storageRecoveredFromCorrupt = true;
  parsed = {};
+ }
+ }
  }
  if (parsed.users) {
  appStore = { ...appStore, ...parsed };
@@ -15459,6 +15506,13 @@ function loadState() {
  }
  }
  });
+ } else if (readGoodState()) {
+ // No hay guardado principal pero sí una copia buena de la app: se recupera
+ appStore = { ...appStore, ...readGoodState() };
+ Object.keys(USERS_META).forEach(uid => {
+ if (!appStore.users[uid]) appStore.users[uid] = createDefaultUserAccount(uid);
+ });
+ storageRestoredFromGood = true;
  } else {
  const legMultiRaw = localStorage.getItem(LEGACY_MULTI_KEY);
  if (legMultiRaw) {
@@ -19844,6 +19898,7 @@ function apkAutoBackup() {
  if (!IS_ANDROID_APP) return;
  try {
   saveState();
+  commitGoodState(true);
   Object.values(appStore.users || {}).forEach(acc => {
    if (!acc || !userHasActivity(acc)) return;
    const payload = { exportedAt: new Date().toISOString(), app: 'Simulador ASIR Multi-Usuario (ASO + Seguridad)', automatic: true, userId: acc.id, userName: acc.userName, userAccount: acc };
@@ -20605,7 +20660,9 @@ function initApp() {
   renderAll();
   showAppHome();
   setTimeout(() => startInteractiveTour(false), 350);
-  if (storageRecoveredFromCorrupt) {
+  if (storageRestoredFromGood) {
+ setTimeout(() => showToast('Se detectó un guardado dañado y se recuperó tu progreso desde la última copia buena de la app.', 10000), 800);
+ } else if (storageRecoveredFromCorrupt) {
  setTimeout(() => showToast('⚠️ Se detectó un guardado dañado. Se conservó una copia en este navegador (clave ' + STORAGE_KEY + '_corrupt_backup) antes de empezar de cero.', 10000), 800);
  } else {
  setTimeout(maybeShowBackupReminder, 2500);
