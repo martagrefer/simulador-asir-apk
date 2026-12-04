@@ -18264,7 +18264,8 @@ function renderCustomHeaderDropdowns() {
  ${isSelected ? '<span class="text-cyan-600 dark:text-cyan-400 font-extrabold text-xs shrink-0">✓</span>' : ''}
  </button>
  `;
- }).join('') + `<button type="button" onclick="closeAllHeaderDropdowns(); toggleSubjectBuilder(true);" class="w-full text-left px-3 py-2.5 rounded-xl transition text-xs font-extrabold text-cyan-700 dark:text-cyan-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-dashed border-cyan-500/40 mt-1">✨ Nueva asignatura desde tus apuntes</button>`;
+ }).join('') + `<button type="button" onclick="closeAllHeaderDropdowns(); toggleSubjectBuilder(true);" class="w-full text-left px-3 py-2.5 rounded-xl transition text-xs font-extrabold text-cyan-700 dark:text-cyan-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-dashed border-cyan-500/40 mt-1">✨ Nueva asignatura desde tus apuntes</button>`
+ + `<div class="subj-dd-foot"><button type="button" onclick="closeAllHeaderDropdowns(); toggleAppSettingsModal(true);" class="w-full text-left px-3 py-2.5 rounded-xl transition text-xs font-semibold flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-800/80">${ni('gear')} ${IS_ANDROID_APP ? 'Ajustes de la app' : 'Ajustes'}</button></div>`;
  }
 
  const uAvatar = document.getElementById('header-user-avatar');
@@ -24656,6 +24657,15 @@ html.dark #filter-subbar{border-bottom-color:var(--pN-800) !important}
 /* Franja superior como bloque redondeado sobre el fondo claro de la pantalla */
 header.sticky{width:auto !important;margin:8px 8px 0 !important;top:8px !important;border-radius:14px 14px 0 0 !important;overflow:hidden}
 #filter-subbar{margin:0 8px !important}
+/* El menú de asignaturas sale por debajo de la cabecera: sin recorte y por encima de la fila de accesos */
+header.sticky{overflow:visible !important}
+#subject-dropdown-wrapper{z-index:60}
+#subject-dropdown-menu,#user-dropdown-menu{background:var(--opt) !important;border-color:var(--pN-200) !important}
+html.dark #subject-dropdown-menu,html.dark #user-dropdown-menu{background:var(--pN-900) !important;border-color:var(--pN-700) !important}
+#subject-dropdown-menu .subj-dd-foot{margin-top:6px;padding-top:6px;border-top:1px solid var(--pN-200)}
+html.dark #subject-dropdown-menu .subj-dd-foot{border-top-color:var(--pN-700)}
+#subject-dropdown-menu .subj-dd-foot .ni{width:16px;height:16px;color:var(--pA-600)}
+html.dark #subject-dropdown-menu .subj-dd-foot .ni{color:var(--pA-400)}
 @media (max-width:639px){header.sticky{margin:6px 6px 0 !important;top:6px !important;border-radius:10px 10px 0 0 !important}#filter-subbar{margin:0 6px !important}}
 
 /* Modo claro: bloque superior como hoja de papel (crema de las opciones) sobre el fondo verdoso del Inicio */
