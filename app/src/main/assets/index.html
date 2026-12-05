@@ -1158,8 +1158,61 @@ function niStartCleaner() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', niStartCleaner); else niStartCleaner();
 </script>
+<style id="deprecation-styles">
+/* Aviso de app deprecada (última versión de Nodo for ASIR) */
+.dep-banner{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:.5rem .75rem;flex-wrap:wrap;padding:.45rem .75rem;font-size:.78rem;line-height:1.3;text-align:center;background:#fef3c7;color:#78350f;border-bottom:1px solid #f59e0b}
+html.dark .dep-banner{background:#3b2a07;color:#fde68a;border-bottom-color:#92400e}
+.dep-banner button{font:inherit;font-weight:800;padding:.25rem .7rem;border-radius:.6rem;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;white-space:nowrap}
+#dep-modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(2,6,23,.75);backdrop-filter:blur(3px)}
+#dep-modal.dep-open{display:flex}
+#dep-modal .dep-panel{width:100%;max-width:36rem;max-height:90vh;overflow-y:auto;border-radius:1rem;padding:1.25rem 1.25rem 1rem;background:#fff;color:#0f172a;border:1px solid #e2e8f0;box-shadow:0 25px 50px -12px rgba(0,0,0,.45)}
+html.dark #dep-modal .dep-panel{background:#0f172a;color:#e2e8f0;border-color:#1e293b}
+#dep-modal .dep-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
+#dep-modal h3{margin:0;font-size:1.15rem;font-weight:800;line-height:1.3}
+#dep-modal .dep-x{flex-shrink:0;width:2.25rem;height:2.25rem;border-radius:.6rem;border:0;background:transparent;color:inherit;font-size:1.1rem;cursor:pointer;opacity:.7}
+#dep-modal .dep-lead{margin:.6rem 0 .9rem;font-size:.88rem;line-height:1.5}
+#dep-modal .dep-warn{display:block;margin-top:.4rem;padding:.5rem .7rem;border-radius:.6rem;background:#fef3c7;color:#78350f;font-size:.82rem}
+html.dark #dep-modal .dep-warn{background:#3b2a07;color:#fde68a}
+#dep-modal ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7rem}
+#dep-modal li{display:flex;gap:.7rem;padding:.75rem;border-radius:.8rem;border:1px solid #e2e8f0;font-size:.85rem;line-height:1.5}
+html.dark #dep-modal li{border-color:#1e293b}
+#dep-modal .dep-n{flex-shrink:0;width:1.7rem;height:1.7rem;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#fff;background:var(--pA-600,#0891b2)}
+#dep-modal li strong{font-weight:800}
+#dep-modal .dep-act{display:inline-flex;align-items:center;gap:.35rem;margin-top:.5rem;padding:.5rem .9rem;border-radius:.7rem;border:0;font:inherit;font-weight:800;font-size:.82rem;text-decoration:none;color:#fff;background:var(--pA-600,#0891b2);cursor:pointer}
+#dep-modal .dep-act:hover{background:var(--pA-700,#0e7490)}
+#dep-modal .dep-small{display:block;margin-top:.35rem;font-size:.76rem;opacity:.75}
+#dep-modal .dep-foot{display:flex;justify-content:flex-end;margin-top:1rem}
+#dep-modal .dep-foot button{padding:.55rem 1rem;border-radius:.7rem;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;background:transparent;color:inherit;border:1px solid #cbd5e1}
+html.dark #dep-modal .dep-foot button{border-color:#334155}
+</style>
 </head>
 <body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen max-w-full overflow-x-hidden flex flex-col transition-colors duration-200 selection:bg-cyan-500 selection:text-white">
+
+ <!-- Aviso: Nodo for ASIR queda deprecada -->
+ <div id="dep-banner" class="dep-banner" role="status">
+  <span>⚠️ <strong>Nodo for ASIR ya no recibirá actualizaciones.</strong> Pásate a la nueva app Nodo sin perder tu progreso.</span>
+  <button type="button" onclick="toggleDeprecationModal(true)">Cómo migrar</button>
+ </div>
+ <div id="dep-modal" role="dialog" aria-modal="true" aria-labelledby="dep-title" onclick="if (event.target === this) toggleDeprecationModal(false)">
+  <div class="dep-panel">
+   <div class="dep-head">
+    <h3 id="dep-title">⚠️ Nodo for ASIR queda deprecada</h3>
+    <button type="button" class="dep-x" aria-label="Cerrar aviso" onclick="toggleDeprecationModal(false)">✕</button>
+   </div>
+   <p class="dep-lead">Esta es la <strong>última versión</strong> de Nodo for ASIR: ya no recibirá actualizaciones ni temas nuevos. Todo sigue en la nueva app <strong>Nodo</strong>. Puedes cerrar este aviso y seguir usando la app mientras sacas tus datos; para volver a verlo, pulsa «Cómo migrar» en la franja de arriba.</p>
+   <ol>
+    <li><span class="dep-n">1</span><div><strong>Guarda tu progreso.</strong> Pulsa aquí para descargar tu archivo de progreso <code>.json</code>.<br>
+     <button type="button" class="dep-act" onclick="depExportProgress()">💾 Exportar mi progreso (.json)</button>
+     <span class="dep-small" id="dep-export-note">Se guarda en Descargas.</span></div></li>
+    <li><span class="dep-n">2</span><div><strong>Instala Nodo.</strong> Descarga la APK de la última versión desde las Releases oficiales e instálala.<br>
+     <a class="dep-act" href="https://github.com/martagrefer/nodo-by-mgref/releases/latest" target="_blank" rel="noopener">⬇️ Descargar Nodo</a>
+     <span class="dep-small">github.com/martagrefer/nodo-by-mgref/releases</span></div></li>
+    <li><span class="dep-n">3</span><div><strong>Pasa tus datos a Nodo.</strong> En Nodo, abre <strong>Ajustes de la app</strong> (el engranaje junto al botón de tema) y activa <strong>«Ocultar asignaturas de prueba»</strong>. Después, en esos mismos ajustes, usa <strong>«Importar .zip»</strong> con los paquetes de las asignaturas compartidos por el grupo. Por último, abre tu perfil y pulsa <strong>«Importar progreso»</strong> para cargar el archivo <code>.json</code> del paso 1.</div></li>
+   </ol>
+   <div class="dep-foot"><button type="button" onclick="toggleDeprecationModal(false)">Seguir usando Nodo for ASIR</button></div>
+  </div>
+ </div>
+
 
  <!-- Top Navigation Header -->
  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm w-full">
@@ -2112,6 +2165,10 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
  <!-- v12.4 APP: Pantalla de Inicio (solo dentro de la APK) -->
  <div id="app-home" class="hidden" role="region" aria-label="Inicio">
+  <div class="dep-banner" role="status">
+    <span>⚠️ <strong>Nodo for ASIR ya no recibirá actualizaciones.</strong> Pásate a la nueva app Nodo sin perder tu progreso.</span>
+    <button type="button" onclick="toggleDeprecationModal(true)">Cómo migrar</button>
+   </div>
   <div id="app-home-body" class="home-wrap"></div>
  </div>
 
@@ -19941,6 +19998,7 @@ function apkPlanSummary() {
 // Acciones lanzadas desde la notificación o los accesos directos del icono
 function apkRunAction(action) {
  try {
+  toggleDeprecationModal(false);
   ['setup-modal', 'nav-modal', 'module-stats-modal', 'user-profile-modal', 'cheatsheet-modal', 'help-modal'].forEach(id => {
    const m = document.getElementById(id);
    if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
@@ -20642,6 +20700,35 @@ document.addEventListener('keydown', (e) => {
  }
 });
 
+// ============================================================================
+// AVISO DE APP DEPRECADA: Nodo for ASIR deja de actualizarse; pasos para migrar a Nodo
+// ============================================================================
+function toggleDeprecationModal(show) {
+ const m = document.getElementById('dep-modal');
+ if (!m) return;
+ m.classList.toggle('dep-open', !!show);
+ if (show) {
+  try { closeAllHeaderDropdowns(); } catch (e) { /* no crítico */ }
+  try {
+   const users = Object.values(appStore.users || {}).filter(u => u && userHasActivity(u));
+   const up = getUserProfile();
+   const note = document.getElementById('dep-export-note');
+   if (note) note.textContent = `Se descarga el perfil activo (${up.userName}) en Descargas.` +
+    (users.length > 1 ? ' Si usas varios perfiles, cambia a cada uno y repite este paso.' : '');
+  } catch (e) { /* no crítico */ }
+  setTimeout(() => { const b = m.querySelector('.dep-act'); if (b) b.focus(); }, 50);
+ }
+}
+
+function depExportProgress() {
+ try { exportUserProfileBackup(); }
+ catch (e) { showToast('✕ No se pudo exportar el progreso. Prueba desde tu perfil (pulsa tu porcentaje).', 6000); }
+}
+
+document.addEventListener('keydown', e => {
+ if (e.key === 'Escape') { const m = document.getElementById('dep-modal'); if (m && m.classList.contains('dep-open')) toggleDeprecationModal(false); }
+});
+
 function initApp() {
  try {
   initTheme();
@@ -20680,13 +20767,12 @@ function initApp() {
   }
   renderAll();
   showAppHome();
-  setTimeout(() => startInteractiveTour(false), 350);
+  // Última versión: en lugar del tour y del recordatorio de copia, se abre el aviso de app deprecada
+  setTimeout(() => toggleDeprecationModal(true), 350);
   if (storageRestoredFromGood) {
  setTimeout(() => showToast('Se detectó un guardado dañado y se recuperó tu progreso desde la última copia buena de la app.', 10000), 800);
  } else if (storageRecoveredFromCorrupt) {
  setTimeout(() => showToast('⚠️ Se detectó un guardado dañado. Se conservó una copia en este navegador (clave ' + STORAGE_KEY + '_corrupt_backup) antes de empezar de cero.', 10000), 800);
- } else {
- setTimeout(maybeShowBackupReminder, 2500);
  }
  } catch (err) {
   console.error('Error initializing ASIR simulator:', err);
